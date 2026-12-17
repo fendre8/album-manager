@@ -1,0 +1,166 @@
+# Architecture
+
+Status: **initial design**, to be refined as M0/M1 land. Decisions with
+alternatives are recorded in the [ADRs](adr/README.md).
+
+## Overview
+
+```text
+ Source folder (read-only)                    Output folder
+        │                                           ▲
+        ▼                                           │
+ ┌─────────────┐   ┌──────────────┐   ┌─────────────┴──┐
+ │  Analysis   │──▶│   Planning   │──▶│     Export     │
+ │ decode, EXIF│   │ crop, naming │   │ render, encode │
+ │ faces, hash │   │ (pure logic) │   │ report, verify │
+ └─────┬───────┘   └──────┬───────┘   └────────────────┘
+       │                  │  ▲
+       ▼                  ▼  │ manual edits
+ ┌──────────────────────────────────┐
+ │  Project file (JSON): settings,  │◀── WinUI 3 app (review grid,
+ │  analysis cache, per-image edits │    crop editor, naming, export)
+ └──────────────────────────────────┘
+```
+
+The images are only ever *read* until export. Everything in between is data
+in the project.
+
+## Solution layout
+
+```text
+AlbumManager.sln
+src/
+  AlbumManager.Core/            net10.0 — no Windows, no UI, no I/O-heavy libs
+    Model/                      Project, ProjectImage, ExportProfile, FaceBox, CropRect, Flags
+    Planning/                   CropPlanner, PadPlanner, NamePlanner, DateResolver
+    Persistence/                project JSON (de)serialization, schema versioning, migrations
+  AlbumManager.Imaging/         net10.0-windows10.0.xxxxx
+    Decoding/                   JPEG/PNG/HEIC decode, EXIF/XMP/ICC read, orientation
+    Faces/                      YuNet detector, Windows FaceDetector, merge
+    Hashing/                    file hash, perceptual hash
+    Export/                     crop/pad render, colour conversion, encode, metadata write
+    Analysis/                   background analysis queue (progress, cancellation, cache)
+  AlbumManager.App/             WinUI 3, MVVM (CommunityToolkit.Mvvm)
+    Views/ ViewModels/ Services/ Strings/hu-HU, Strings/en-US (.resw)
+tests/
+  AlbumManager.Core.Tests/      unit + golden tests of the planners
+  AlbumManager.Imaging.Tests/   decode/orientation/export tests on small fixture images
+  fixtures/                     tiny, license-clean test images; golden CSVs from scripts/
+scripts/                        reference implementation (Python/PowerShell), not shipped
+```
+
+Why the split:
+
+- **Core** holds the logic that decides things (where to crop, what to name)
+  as pure functions of plain data (`width, height, faces, settings → crop`).
+  It is fast to test and is where the golden tests against the Python scripts
+  live (REQ-NF-07).
+- **Imaging** holds everything that touches pixels, native libraries or WinRT.
+  Library choices are isolated behind small interfaces (`IImageDecoder`,
+  `IFaceDetector`, `IImageEncoder`) so a library can be swapped
+  (see [ADR-0004](adr/0004-imaging-and-face-detection-libraries.md)).
+- **App** is only UI and orchestration.
+
+## Coordinates
+
+All geometry is in **upright pixel coordinates** of the source: the image
+after its EXIF orientation *and* the user's manual rotation are applied.
+Face boxes are stored as fractions of the upright image (0..1), so they
+survive a change of decode size. Crop rectangles are stored in integer
+upright pixels. A manual rotation therefore invalidates the automatic crop
+(it is re-planned) and transforms the stored face boxes.
+
+## Project file
+
+One JSON file (extension `.albumproj`), human-readable, versioned:
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "sourceFolder": "..",                 // relative to the project file when possible
+  "settings": {
+    "squareOrientation": "landscape",
+    "datePatterns": ["..."],            // user-defined regexes (REQ-NAME-02)
+    "clockOffsets": { "Canon EOS 600D": "-01:00:00" },
+    "undatedPolicy": "keepOriginalName",
+    "exportProfile": { /* see below */ }
+  },
+  "images": [
+    {
+      "file": "IMG_1261.HEIC",          // NFC-normalized relative path
+      "identity": { "size": 2481234, "modified": "2026-11-02T10:11:12Z", "sha256": "..." },
+      "state": "active",                // active | excluded | removed | unreadable
+      "analysis": {                     // cache, recomputable
+        "uprightSize": [3024, 4032], "orientation": 6,
+        "camera": "Apple iPhone 13", "category": "camera",
+        "dates": { "exifOriginal": "2025:06:14 18:30:12", "...": "..." },
+        "faces": [ { "x": 0.41, "y": 0.22, "w": 0.12, "h": 0.16, "score": 0.93, "source": "yunet" } ],
+        "phash": "..."
+      },
+      "edits": {                        // the user's decisions; absent = automatic
+        "rotation": 0,                  // 0, 90, 180, 270 on top of EXIF
+        "fit": "crop",                  // crop | pad | padTrim
+        "crop": null,                   // manual rect in upright px, or null = automatic
+        "date": null,                   // manual date
+        "name": null                    // manual output name
+      }
+    }
+  ]
+}
+```
+
+Automatic results (planned crop, planned name, flags) are **not** stored: they
+are recomputed from analysis + settings, so a better algorithm improves old
+projects for free. Only manual edits are persisted.
+
+## Export profile
+
+```jsonc
+{
+  "name": "10×15 lab",
+  "aspect": [3, 2],                     // long:short; applied per image orientation
+  "printSize": { "longMm": 152, "shortMm": 102 }, "dpi": 300,
+  "format": "jpeg", "jpegQuality": 95, "chroma": "444",   // or "keepPng"
+  "colorSpace": "srgb",                 // srgb | keepEmbedded
+  "padColor": "#000000",
+  "metadata": { "keepExif": true, "stripGps": false },
+  "outputFolder": "..."
+}
+```
+
+Built-in presets ship with the app; user profiles are stored per user and
+can be copied into a project.
+
+## Processing pipeline
+
+1. **Scan** the folder → list of files, NFC-normalized, matched against the
+   project by path + identity.
+2. **Analyse** new or changed files on a background queue with bounded
+   parallelism: decode once at a working size, read metadata, detect faces,
+   compute hashes. Results go into the cache.
+3. **Plan** (Core, synchronous, cheap): crop or pad rectangle per image,
+   flags, resolved date and output name, collision suffixes.
+4. **Review/edit** in the UI; every edit is a command (undo/redo) that updates
+   `edits` and triggers re-planning of that image (and of naming, for
+   collisions).
+5. **Export**: for each included image, decode at full resolution, apply
+   orientation + rotation, crop or pad, convert colour, encode, write to a
+   temporary name, then rename into place; write the report; verify.
+
+## Localization
+
+Windows App SDK resource files (`.resw`) under `Strings/<locale>/`, accessed
+through one localization service so view models never hold literal strings.
+Hungarian and English from the first UI commit
+([ADR-0005](adr/0005-localization-from-day-one.md)).
+
+## Testing
+
+- **Core:** xUnit; the crop and naming planners are tested against golden
+  data produced by the reference scripts (input: size + face boxes; expected:
+  crop offset and flags) — see [algorithms/crop.md](algorithms/crop.md#golden-tests).
+- **Imaging:** small fixture images committed under `tests/fixtures/`
+  (the root `.gitignore` excludes images, with an exception for that folder).
+  Fixtures must be self-made or license-clean, never personal photos.
+- **CI:** GitHub Actions on a Windows runner builds and runs all tests on every
+  pull request.
