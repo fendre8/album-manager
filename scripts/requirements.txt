@@ -1,0 +1,6 @@
+# Python 3.12 (Windows, 64 bit) - ezekkel a verziókkal futott
+pillow==13.0.0
+pillow-heif==1.9.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+openpyxl==3.1.5
