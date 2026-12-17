@@ -12,3 +12,17 @@ venv/
 *.PNG
 *.heic
 *.HEIC
+
+# Test fixtures are allowed (small, license-clean images only)
+!tests/fixtures/**
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+AppPackages/
+BundleArtifacts/
+*.pfx

@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Project documentation: vision, requirements, architecture, crop algorithm
+  specification, architecture decision records, contributing guide.
+- GitHub issue and pull request templates, Dependabot configuration.
+- Reference implementation: Python/PowerShell scripts for sorting, face-aware
+  2:3 cropping, padding, date-based renaming and PNG/HEIC conversion
+  (`scripts/`).

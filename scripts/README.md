@@ -1,5 +1,9 @@
 # Fotókezelő scriptek
 
+> **Reference implementation.** These scripts are not part of the app. They define the
+> expected behaviour that the C# app is ported from ([ADR-0001](../docs/adr/0001-rewrite-scripts-in-csharp.md))
+> and are used to produce golden test data. The rest of this file is in Hungarian.
+
 Egy iPhone-ról mentett, kb. 1500 képes családi fotómappa rendbetételéhez írt
 scriptek (2026. november–december). Ezek a desktop app alapjai: minden script
 egy-egy lépést old meg, parancssorból, CSV-riporttal és kontaktlappal.
