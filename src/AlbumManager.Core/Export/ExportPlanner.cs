@@ -13,7 +13,35 @@ namespace AlbumManager.Core.Export;
 /// <param name="Rotation">The manual rotation, applied after the EXIF orientation.</param>
 /// <param name="Plan">The crop or pad, in full-resolution pixels of the rotated image.</param>
 /// <param name="Exists">An output of this name is already in the folder.</param>
-public sealed record ExportJob(string File, string SourcePath, string OutputName, int Rotation, ImagePlan Plan, bool Exists);
+/// <param name="Date">Its resolved date, for the report.</param>
+public sealed record ExportJob(string File, string SourcePath, string OutputName, int Rotation, ImagePlan Plan, bool Exists, ResolvedDate? Date = null);
+
+/// <summary>An exportable image that gets no output.</summary>
+/// <param name="File">The image.</param>
+/// <param name="Reason">Why.</param>
+/// <param name="Date">Its resolved date, for the report.</param>
+public sealed record ExportSkip(string File, ExportSkipReason Reason, ResolvedDate? Date = null);
+
+/// <summary>What happened to one image of an export.</summary>
+public enum ExportItemStatus
+{
+    Written,
+
+    /// <summary>An output of this name was there and the user did not let it be replaced.</summary>
+    KeptExisting,
+
+    Failed,
+}
+
+/// <summary>The result for one image.</summary>
+/// <param name="File">The image, relative to the source folder.</param>
+/// <param name="OutputPath">The file written (or kept), if any.</param>
+/// <param name="Width">Output width in pixels (0 if nothing was written).</param>
+/// <param name="Height">Output height in pixels.</param>
+/// <param name="Status">What happened.</param>
+/// <param name="Error">Why it failed.</param>
+public sealed record ExportOutcome(string File, string? OutputPath, int Width, int Height, ExportItemStatus Status, string? Error = null);
+
 
 /// <summary>Why an exportable image gets no output.</summary>
 public enum ExportSkipReason
@@ -45,7 +73,7 @@ public enum ExportFolderProblem
 /// <param name="Jobs">The images to write, in file order.</param>
 /// <param name="Skipped">Exportable images without an output, with the reason.</param>
 /// <param name="FolderProblem">Why the folder cannot be used, if it cannot.</param>
-public sealed record ExportBatch(string OutputFolder, IReadOnlyList<ExportJob> Jobs, IReadOnlyList<(string File, ExportSkipReason Reason)> Skipped, ExportFolderProblem FolderProblem)
+public sealed record ExportBatch(string OutputFolder, IReadOnlyList<ExportJob> Jobs, IReadOnlyList<ExportSkip> Skipped, ExportFolderProblem FolderProblem)
 {
     /// <summary>Outputs that are already in the folder: never replaced without the user's yes.</summary>
     public int ExistingCount => Jobs.Count(j => j.Exists);
@@ -117,23 +145,24 @@ public static class ExportPlanner
         var problem = CheckFolder(project.SourceFolder, folder);
         exists ??= File.Exists;
 
-        var names = ProjectNaming.Plan(project).ToDictionary(r => r.File, r => r.Name, SourcePath.Comparer);
+        var rows = ProjectNaming.Plan(project).ToDictionary(r => r.File, SourcePath.Comparer);
         var jobs = new List<ExportJob>();
-        var skipped = new List<(string, ExportSkipReason)>();
+        var skipped = new List<ExportSkip>();
         foreach (var image in project.Images.Where(i => i.IsExportable))
         {
-            var name = names[image.File];
+            var row = rows[image.File];
+            var name = row.Name;
             if (name.Kind == NameKind.Excluded)
             {
-                skipped.Add((image.File, ExportSkipReason.Undated));
+                skipped.Add(new ExportSkip(image.File, ExportSkipReason.Undated, row.Date));
             }
             else if (!name.IsValid || name.OutputName is null)
             {
-                skipped.Add((image.File, ExportSkipReason.InvalidName));
+                skipped.Add(new ExportSkip(image.File, ExportSkipReason.InvalidName, row.Date));
             }
             else if (ImagePlanner.Plan(image, project.Settings) is not { } plan)
             {
-                skipped.Add((image.File, ExportSkipReason.NotPlanned));
+                skipped.Add(new ExportSkip(image.File, ExportSkipReason.NotPlanned, row.Date));
             }
             else
             {
@@ -144,7 +173,8 @@ public static class ExportPlanner
                     name.OutputName,
                     image.Edits.Rotation,
                     plan,
-                    target.Length > 0 && exists(target)));
+                    target.Length > 0 && exists(target),
+                    row.Date));
             }
         }
         return new ExportBatch(problem == ExportFolderProblem.None ? Path.GetFullPath(folder) : folder, jobs, skipped, problem);

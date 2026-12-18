@@ -101,6 +101,31 @@ public sealed class ExportRunnerTests : IDisposable
     }
 
     [Fact]
+    public async Task A_finished_export_verifies_clean_and_a_tampered_output_is_caught()
+    {
+        var project = ProjectOf(null, ("faces_apollo11.jpg", "a.jpg", null), ("orientation_6.jpg", "b.jpg", null), ("screenshot_alpha.png", "s.png", new ImageEdits { Fit = FitMode.PadTrim }));
+        var batch = ExportPlanner.Plan(project, Output);
+        var settings = project.Settings.ToCropSettings();
+        var result = await ExportRunner.RunAsync(batch, project.Settings.Export, settings, false, null, Token);
+
+        var clean = ExportVerification.Run(batch, result, settings);
+        Assert.True(clean.IsClean, string.Join("; ", clean.Findings));
+        Assert.Equal(3, clean.Checked);
+
+        // Someone replaces an output with a smaller one, and leaves another file.
+        string first = Path.Combine(Output, batch.Jobs[0].OutputName);
+        using (var small = new MagickImage(MagickColors.Gray, 30, 20))
+        {
+            small.Write(first);
+        }
+        File.Copy(Fixtures.Path("scene_a.jpg"), Path.Combine(Output, "old.jpg"));
+
+        var found = ExportVerification.Run(batch, null, settings);
+        Assert.Equal([VerifyProblem.SmallerThanPlanned], found.Findings.Select(f => f.Problem));
+        Assert.Equal(["old.jpg"], found.OtherFiles);
+    }
+
+    [Fact]
     public async Task The_manual_rotation_turns_the_output()
     {
         var project = ProjectOf(null, ("orientation_1.jpg", "a.jpg", new ImageEdits { Rotation = 90 }));

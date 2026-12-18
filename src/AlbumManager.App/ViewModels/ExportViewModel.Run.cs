@@ -43,7 +43,7 @@ public sealed partial class ExportViewModel
     public partial string? FolderProblem { get; set; }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(StartExportCommand), nameof(CancelExportCommand), nameof(ChooseFolderCommand), nameof(UseDefaultFolderCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartExportCommand), nameof(CancelExportCommand), nameof(ChooseFolderCommand), nameof(UseDefaultFolderCommand), nameof(VerifyCommand))]
     public partial bool IsExporting { get; set; }
 
     [ObservableProperty]
@@ -107,6 +107,9 @@ public sealed partial class ExportViewModel
         }
         BatchWarning = warnings.Count == 0 ? null : string.Join(" ", warnings);
         StartExportCommand.NotifyCanExecuteChanged();
+        VerifyCommand.NotifyCanExecuteChanged();
+        string report = Path.Combine(_batch.OutputFolder, ExportReport.FileName);
+        ReportPath = _batch.FolderProblem == ExportFolderProblem.None && File.Exists(report) ? report : null;
     }
 
     private bool CanChooseFolder => !IsExporting;
@@ -170,7 +173,27 @@ public sealed partial class ExportViewModel
         _exportTask = run;
         try
         {
-            ShowResult(await run, batch);
+            var result = await run;
+            var crop = settings.ToCropSettings();
+            VerifyResult? verify = null;
+            if (!result.Cancelled)
+            {
+                // REQ-EXP-05: read every output back and check it against its plan.
+                ExportStatus = _l.Get("ExportVerifying");
+                verify = await Task.Run(() => ExportVerification.Run(batch, result, crop));
+            }
+            var outcomes = result.Items.ToDictionary(i => i.File, StringComparer.Ordinal);
+            string? reportError = null;
+            try
+            {
+                ReportPath = await Task.Run(() => ExportReport.Write(batch, outcomes, verify, _l));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                ReportPath = null;
+                reportError = e.Message;
+            }
+            ShowResult(result, batch, verify, reportError);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -186,6 +209,40 @@ public sealed partial class ExportViewModel
             _exportCancel = null;
             RefreshBatch();
         }
+    }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(OpenReportCommand))]
+    public partial string? ReportPath { get; set; }
+
+    private bool HasReport => ReportPath is not null && File.Exists(ReportPath);
+
+    /// <summary>Opens the last report (the default app for CSV, usually Excel).</summary>
+    [RelayCommand(CanExecute = nameof(HasReport))]
+    public async Task OpenReportAsync()
+    {
+        if (HasReport)
+        {
+            await Windows.System.Launcher.LaunchFileAsync(await Windows.Storage.StorageFile.GetFileFromPathAsync(ReportPath));
+        }
+    }
+
+    private bool CanVerify => !IsExporting && _batch is { FolderProblem: ExportFolderProblem.None, Jobs.Count: > 0 } && Directory.Exists(_batch.OutputFolder);
+
+    /// <summary>Checks the outputs in the folder again, as they are now (e.g. after a hand edit).</summary>
+    [RelayCommand(CanExecute = nameof(CanVerify))]
+    public async Task VerifyAsync()
+    {
+        RefreshBatch();
+        if (_batch is not { } batch)
+        {
+            return;
+        }
+        var crop = _project.Project.Settings.ToCropSettings();
+        var verify = await Task.Run(() => ExportVerification.Run(batch, null, crop));
+        ResultText = string.Join(Environment.NewLine, VerifyLines(verify));
+        ResultIsError = !verify.IsClean;
+        ResultIsCancelled = false;
     }
 
     private bool CanCancelExport => IsExporting;
@@ -220,7 +277,7 @@ public sealed partial class ExportViewModel
         }
     }
 
-    private void ShowResult(ExportResult result, ExportBatch batch)
+    private void ShowResult(ExportResult result, ExportBatch batch, VerifyResult? verify, string? reportError)
     {
         var lines = new List<string>
         {
@@ -233,7 +290,12 @@ public sealed partial class ExportViewModel
             lines.Add(_l.Format("ExportResult_Kept", result.Kept));
         }
         var failures = result.Failures;
-        if (failures.Count > 0)
+        if (verify is not null)
+        {
+            // The verification lists the failed images too.
+            lines.AddRange(VerifyLines(verify));
+        }
+        else if (failures.Count > 0)
         {
             lines.Add(_l.Format("ExportResult_Failed", failures.Count));
             lines.AddRange(failures.Take(5).Select(f => $"• {f.File}: {f.Error}"));
@@ -242,8 +304,33 @@ public sealed partial class ExportViewModel
                 lines.Add("• …");
             }
         }
+        lines.Add(reportError is null ? _l.Format("ExportReportWritten", ExportReport.FileName) : _l.Format("ExportReportFailed", reportError));
         ResultText = string.Join(Environment.NewLine, lines);
-        ResultIsError = failures.Count > 0;
+        ResultIsError = failures.Count > 0 || verify is { IsClean: false } || reportError is not null;
         ResultIsCancelled = result.Cancelled;
+    }
+
+    private IEnumerable<string> VerifyLines(VerifyResult verify)
+    {
+        if (verify.IsClean)
+        {
+            yield return _l.Format("ExportVerify_Clean", verify.Checked);
+        }
+        else
+        {
+            yield return _l.Format("ExportVerify_Problems", verify.Findings.Count);
+            foreach (var f in verify.Findings.Take(5))
+            {
+                yield return $"• {f.File}: {ExportReport.Finding(f, _l)}";
+            }
+            if (verify.Findings.Count > 5)
+            {
+                yield return "• …";
+            }
+        }
+        if (verify.OtherFiles.Count > 0)
+        {
+            yield return _l.Format("ExportVerify_OtherFiles", verify.OtherFiles.Count);
+        }
     }
 }
