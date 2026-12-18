@@ -397,8 +397,39 @@ can be copied into a project.
     if all of them are excluded, and saves;
   - arrow keys, Shift/Ctrl selection and screen-reader names (file name +
     badges) come from the `GridView`.
-- The *low resolution* flag needs the print size of the export profile
-  (#21). Opening a tile in the crop editor is #18.
+- The *low resolution* flag uses `ProjectSettings.MinimumPixels`. Until
+  export profiles exist (#21) this is 10×15 cm at 300 DPI (1772×1181 px), and
+  it is not saved yet.
+- **Enter** or a double click opens the crop editor on the image. The grid
+  page is cached, so going back keeps its scroll position and selection.
+
+## Crop editor
+
+`CropEditorPage` + `CropEditorViewModel`; the logic is in Core
+(`CropFrame`, `ImageEditing`) and unit-tested.
+
+- **Frame**: drawn over a 1600 px preview (`ThumbnailCache.PreviewLongSide`).
+  - Dragging the frame moves it (`CropFrame.Move`).
+  - Dragging a corner resizes it with the opposite corner anchored and the
+    ratio locked (`CropFrame.ResizeFromCorner`). It never goes past the
+    image, below 16 px, or above the planned window.
+  - The work is done in image pixels and stored when the pointer is
+    released, so a drag means one save.
+- **Keyboard** (REQ-NF-06): the stage is focusable.
+  - Arrows move the frame by 0.5 % of the long side (Shift: 5 %); + and −
+    resize it.
+  - Ctrl+←/→ rotate.
+  - Page Up/Down go to the previous or next image of the list the editor
+    was opened from; Esc goes back.
+  - Ctrl+0 resets to automatic.
+- **Rotation** (`ImageEditing.Rotate`, REQ-CROP-08): the automatic crop is
+  planned again for the new orientation. A manual crop is turned with the
+  image (`CropFrame.Rotate`), so the same part of the photo stays chosen.
+- **Fit**: automatic, crop, pad, or pad + trim. Setting a crop by hand
+  switches a padded image to crop.
+- **Reset to automatic** drops the manual crop.
+- **Low resolution** (REQ-CROP-07): shown while dragging, with the crop's
+  pixels and the pixels the print needs in the same orientation.
 
 ## Localization
 

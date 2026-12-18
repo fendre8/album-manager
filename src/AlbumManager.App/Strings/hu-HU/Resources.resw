@@ -86,4 +86,29 @@
   <data name="Badge_Duplicate" xml:space="preserve"><value>Duplikátum?</value></data>
   <data name="Badge_Undated" xml:space="preserve"><value>Nincs dátum</value></data>
   <data name="Project_Shown" xml:space="preserve"><value>{0} / {1} látható</value></data>
+  <data name="EditorBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vissza a képekhez</value></data>
+  <data name="EditorBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vissza a képekhez</value></data>
+  <data name="EditorPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Előző kép</value></data>
+  <data name="EditorPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Előző kép</value></data>
+  <data name="EditorNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Következő kép</value></data>
+  <data name="EditorNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Következő kép</value></data>
+  <data name="EditorRotateLeftButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Forgatás balra</value></data>
+  <data name="EditorRotateLeftButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Forgatás balra</value></data>
+  <data name="EditorRotateRightButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Forgatás jobbra</value></data>
+  <data name="EditorRotateRightButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Forgatás jobbra</value></data>
+  <data name="EditorStage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vágókeret. A nyilak mozgatják, a plusz és mínusz átméretezi.</value></data>
+  <data name="EditorLowResolutionInfoBar.Title" xml:space="preserve"><value>Kis felbontás</value></data>
+  <data name="EditorFitComboBox.Header" xml:space="preserve"><value>Illesztés</value></data>
+  <data name="EditorResetButton.Content" xml:space="preserve"><value>Vissza automatikusra</value></data>
+  <data name="EditorKeysHint.Text" xml:space="preserve"><value>Húzd a keretet vagy a sarkait. Nyilak: mozgatás (Shift: gyorsabban), + és −: méret, Ctrl+←/→: forgatás, Page Up/Down: másik kép, Esc: vissza.</value></data>
+  <data name="Fit_Automatic" xml:space="preserve"><value>Automatikus</value></data>
+  <data name="Fit_Crop" xml:space="preserve"><value>Vágás</value></data>
+  <data name="Fit_Pad" xml:space="preserve"><value>Kitöltés (semmi nem vész el)</value></data>
+  <data name="Fit_PadTrim" xml:space="preserve"><value>Kitöltés, a felesleg levágásával</value></data>
+  <data name="Editor_Position" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Editor_DetailsCrop" xml:space="preserve"><value>Kép: {0}×{1} px · kivágás: {2}×{3} px</value></data>
+  <data name="Editor_DetailsPad" xml:space="preserve"><value>Kép: {0}×{1} px · kitöltve: {2}×{3} px</value></data>
+  <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Kép: {0}×{1} px · kitöltve: {2}×{3} px, a felesleg exportkor levágva</value></data>
+  <data name="Editor_Manual" xml:space="preserve"><value>kézzel beállítva</value></data>
+  <data name="Editor_LowResolution" xml:space="preserve"><value>A kivágás {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
 </root>

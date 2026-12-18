@@ -28,6 +28,27 @@ public sealed partial class ProjectPage : Page
         _ = tile.LoadThumbnailAsync();
     }
 
+    // Enter or a double click opens the crop editor on the focused image (REQ-CROP-09).
+    private void OnGridDoubleTapped(object sender, Microsoft.UI.Xaml.Input.DoubleTappedRoutedEventArgs e)
+    {
+        if ((e.OriginalSource as FrameworkElement)?.DataContext is ImageTileViewModel tile)
+        {
+            OpenEditor(tile);
+        }
+    }
+
+    private void OnGridKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Enter && (e.OriginalSource as FrameworkElement)?.DataContext is ImageTileViewModel tile)
+        {
+            OpenEditor(tile);
+            e.Handled = true;
+        }
+    }
+
+    private void OpenEditor(ImageTileViewModel tile) =>
+        Frame.Navigate(typeof(CropEditorPage), new CropEditorArgs(ViewModel.Tiles.Select(t => t.File).ToList(), tile.File));
+
     private void OnToggleExcluded(object sender, RoutedEventArgs e) =>
         ViewModel.ToggleExcluded(Grid.SelectedItems.OfType<ImageTileViewModel>().ToList());
 }

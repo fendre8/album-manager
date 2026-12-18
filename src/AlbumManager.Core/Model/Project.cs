@@ -83,9 +83,18 @@ public sealed record ProjectSettings
 
     public UndatedPolicy Undated { get; init; } = UndatedPolicy.KeepOriginalName;
 
+    /// <summary>
+    /// Pixels the print needs as (long side, short side), for the low-resolution warning.
+    /// Until export profiles exist (#21) this is 10×15 cm at 300 DPI; not saved yet.
+    /// </summary>
+    public (int LongSide, int ShortSide)? MinimumPixels { get; init; } = DefaultMinimumPixels;
+
+    /// <summary>10×15 cm (150×100 mm) at 300 DPI.</summary>
+    public static (int LongSide, int ShortSide) DefaultMinimumPixels { get; } = (1772, 1181);
+
     public static ProjectSettings Default { get; } = new();
 
-    public CropSettings ToCropSettings() => new() { Aspect = Aspect, SquareAsLandscape = SquareAsLandscape };
+    public CropSettings ToCropSettings() => new() { Aspect = Aspect, SquareAsLandscape = SquareAsLandscape, MinimumPixels = MinimumPixels };
 
     /// <summary>The naming settings; patterns that are not valid regexes are skipped and listed in <paramref name="invalid"/>.</summary>
     public NamingSettings ToNamingSettings(out IReadOnlyList<DatePattern> invalid)

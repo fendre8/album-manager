@@ -53,6 +53,19 @@ public sealed class ThumbnailCacheTests : IDisposable
     }
 
     [Fact]
+    public async Task The_editor_preview_is_a_separate_larger_image()
+    {
+        string source = Fixtures.Path("faces_apollo11.jpg");
+
+        string? grid = await _cache.GetAsync(source, Id("faces_apollo11.jpg"), 0, TestContext.Current.CancellationToken);
+        string? preview = await _cache.GetAsync(source, Id("faces_apollo11.jpg"), 0, TestContext.Current.CancellationToken, ThumbnailCache.PreviewLongSide);
+
+        Assert.NotEqual(grid, preview);
+        Assert.Equal(1600, Math.Max(Size(preview!).W, Size(preview!).H));   // the fixture is 1600 px: not upscaled
+        Assert.Equal(ThumbnailCache.LongSide, Math.Max(Size(grid!).W, Size(grid!).H));
+    }
+
+    [Fact]
     public void A_changed_file_gets_a_new_key()
     {
         var id = Id("scene_a.jpg");

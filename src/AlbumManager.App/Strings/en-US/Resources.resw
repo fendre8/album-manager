@@ -86,4 +86,29 @@
   <data name="Badge_Duplicate" xml:space="preserve"><value>Duplicate?</value></data>
   <data name="Badge_Undated" xml:space="preserve"><value>No date</value></data>
   <data name="Project_Shown" xml:space="preserve"><value>Showing {0} of {1}</value></data>
+  <data name="EditorBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Back to the images</value></data>
+  <data name="EditorBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back to the images</value></data>
+  <data name="EditorPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Previous image</value></data>
+  <data name="EditorPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Previous image</value></data>
+  <data name="EditorNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Next image</value></data>
+  <data name="EditorNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Next image</value></data>
+  <data name="EditorRotateLeftButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="EditorRotateLeftButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="EditorRotateRightButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="EditorRotateRightButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="EditorStage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Crop frame. Arrow keys move it, plus and minus resize it.</value></data>
+  <data name="EditorLowResolutionInfoBar.Title" xml:space="preserve"><value>Low resolution</value></data>
+  <data name="EditorFitComboBox.Header" xml:space="preserve"><value>Fit</value></data>
+  <data name="EditorResetButton.Content" xml:space="preserve"><value>Reset to automatic</value></data>
+  <data name="EditorKeysHint.Text" xml:space="preserve"><value>Drag the frame or its corners. Arrows move (Shift: faster), + and − resize, Ctrl+←/→ rotate, Page Up/Down change image, Esc goes back.</value></data>
+  <data name="Fit_Automatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Fit_Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Fit_Pad" xml:space="preserve"><value>Pad (nothing is cut)</value></data>
+  <data name="Fit_PadTrim" xml:space="preserve"><value>Pad, trim the surplus</value></data>
+  <data name="Editor_Position" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Editor_DetailsCrop" xml:space="preserve"><value>Image {0}×{1} px · crop {2}×{3} px</value></data>
+  <data name="Editor_DetailsPad" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px</value></data>
+  <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px, surplus trimmed at export</value></data>
+  <data name="Editor_Manual" xml:space="preserve"><value>set by hand</value></data>
+  <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
 </root>
