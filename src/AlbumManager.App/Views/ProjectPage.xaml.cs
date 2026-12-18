@@ -43,12 +43,19 @@ public sealed partial class ProjectPage : Page
         }
     }
 
-    // Back from the editor, the keys (X, Enter, arrows) should act on the grid again, not on
-    // whatever the frame focused first.
-    private void FocusSelectedTile() =>
+    // Back from the editor: select the image it showed last (Page Up/Down may have moved on),
+    // and give it focus so X, Enter and the arrows act on the grid again.
+    private void FocusSelectedTile()
+    {
+        var last = ViewModel.Tiles.FirstOrDefault(t => t.File == ViewModel.LastEditedFile);
+        if (last is not null && !Grid.SelectedItems.Contains(last))
+        {
+            Grid.SelectedItem = last;
+            Grid.ScrollIntoView(last);
+        }
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
-            if (Grid.SelectedItem is { } item && Grid.ContainerFromItem(item) is GridViewItem container)
+            if ((last ?? Grid.SelectedItem) is { } item && Grid.ContainerFromItem(item) is GridViewItem container)
             {
                 container.Focus(FocusState.Programmatic);
             }
@@ -57,6 +64,7 @@ public sealed partial class ProjectPage : Page
                 Grid.Focus(FocusState.Programmatic);
             }
         });
+    }
 
     // Thumbnails load only for tiles that are realized, so 1500 images do not mean 1500 decodes.
     private void OnContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)

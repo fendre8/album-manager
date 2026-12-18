@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace AlbumManager.Core.Settings;
 
 /// <summary>Per-user application settings (not per project).</summary>
@@ -16,6 +18,12 @@ public sealed record UserSettings
     /// <summary>Project files opened lately, most recent first (full paths).</summary>
     public IReadOnlyList<string> RecentProjects { get; init; } = [];
 
+    /// <summary>The main window's size and state when it was last closed; null before the first close.</summary>
+    public WindowState? Window { get; init; }
+
+    /// <summary>Whether the review grid draws the face boxes.</summary>
+    public bool ShowFaces { get; init; }
+
     public static UserSettings Default { get; } = new();
 
     /// <summary>These settings with <paramref name="projectPath"/> moved to the top of the recent list.</summary>
@@ -32,4 +40,14 @@ public sealed record UserSettings
 
     private static bool SamePath(string a, string b) =>
         string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+}
+
+/// <summary>The main window's restored size in physical pixels, and whether it was maximized.</summary>
+public sealed record WindowState(int Width, int Height, bool IsMaximized)
+{
+    /// <summary>Smaller than this is treated as a broken value and ignored.</summary>
+    public const int MinimumSide = 320;
+
+    [JsonIgnore]
+    public bool IsUsable => Width >= MinimumSide && Height >= MinimumSide;
 }

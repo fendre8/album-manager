@@ -70,5 +70,6 @@ public sealed class UserSettingsStore(string path)
         {
             Language = AppLanguages.Normalize(settings.Language),
             RecentProjects = (settings.RecentProjects ?? []).Where(p => !string.IsNullOrWhiteSpace(p)).Take(UserSettings.MaxRecentProjects).ToList(),
+            Window = settings.Window is { IsUsable: true } window ? window : null,
         };
 }

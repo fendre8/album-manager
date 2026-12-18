@@ -1,7 +1,9 @@
 using AlbumManager.App.ViewModels;
 using AlbumManager.App.Views;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Windows.Graphics;
 
 namespace AlbumManager.App;
 
@@ -9,6 +11,7 @@ public sealed partial class MainWindow : Window
 {
     private readonly ShellViewModel _shell = App.Current.Services.Shell;
     private bool _closing;
+    private SizeInt32 _restoredSize;
 
     public MainWindow()
     {
@@ -35,13 +38,54 @@ public sealed partial class MainWindow : Window
             }
         };
         AppWindow.Closing += OnClosing;
+        RestoreWindowState();
 
         NavView.SelectedItem = NavView.MenuItems[0];
     }
 
-    // Saves the analysis done so far before the window goes away.
+    // Opens the window as it was left: the size and the maximized state of the last session.
+    private void RestoreWindowState()
+    {
+        if (App.Current.Services.SettingsStore.Load().Window is { IsUsable: true } saved)
+        {
+            AppWindow.Resize(new SizeInt32(saved.Width, saved.Height));
+            if (saved.IsMaximized && AppWindow.Presenter is OverlappedPresenter presenter)
+            {
+                presenter.Maximize();
+            }
+        }
+        _restoredSize = AppWindow.Size;
+        // A maximized window reports the screen's size, so keep the last size it had when restored.
+        AppWindow.Changed += (sender, args) =>
+        {
+            if (args.DidSizeChange && sender.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Restored })
+            {
+                _restoredSize = sender.Size;
+            }
+        };
+    }
+
+    private void SaveWindowState()
+    {
+        bool maximized = AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Maximized };
+        var state = new Core.Settings.WindowState(_restoredSize.Width, _restoredSize.Height, maximized);
+        try
+        {
+            App.Current.Services.SettingsStore.Update(s => s with { Window = state });
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // Not worth stopping the close for.
+        }
+    }
+
+    // Saves the window state, and the analysis done so far, before the window goes away.
     private async void OnClosing(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowClosingEventArgs args)
     {
+        if (!_closing)
+        {
+            SaveWindowState();
+        }
         if (_closing || _shell.Project is null)
         {
             return;
