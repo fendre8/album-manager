@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Export report and verification: every export writes `export-report.csv`
+  (Excel-ready) and checks each output for its ratio, orientation and planned
+  size; the Export page shows the summary, checks the folder again on
+  request and opens the report.
 - Export: the Export page writes the final files into an output folder
   (default `_album-manager\export` in the photo folder). Full-resolution
   decode, orientation and rotation, crop or pad, sRGB conversion, EXIF kept

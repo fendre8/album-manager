@@ -280,4 +280,54 @@
   <data name="ExportExisting_Text" xml:space="preserve"><value>{0} kimeneti fájl már létezik a mappában. Megtartod őket (azokat a képeket kihagyom), vagy felülírod?</value></data>
   <data name="ExportExisting_Keep" xml:space="preserve"><value>Megtartás</value></data>
   <data name="ExportExisting_Replace" xml:space="preserve"><value>Felülírás</value></data>
+  <data name="ExportVerifyButton.Content" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="ExportOpenReportButton.Content" xml:space="preserve"><value>Riport megnyitása</value></data>
+  <data name="ExportVerifying" xml:space="preserve"><value>Kimenetek ellenőrzése…</value></data>
+  <data name="ExportReportWritten" xml:space="preserve"><value>A riport elkészült: {0}</value></data>
+  <data name="ExportReportFailed" xml:space="preserve"><value>A riportot nem sikerült megírni: {0}</value></data>
+  <data name="ExportVerify_Clean" xml:space="preserve"><value>Ellenőrzés: mind a(z) {0} kimenet rendben (arány, tájolás, méret).</value></data>
+  <data name="ExportVerify_Problems" xml:space="preserve"><value>Ellenőrzés: {0} probléma.</value></data>
+  <data name="ExportVerify_OtherFiles" xml:space="preserve"><value>A mappában {0} más kép is van, amely nem ehhez az exporthoz tartozik.</value></data>
+  <data name="Verify_NoOutput" xml:space="preserve"><value>nincs kimenet</value></data>
+  <data name="Verify_Missing" xml:space="preserve"><value>a fájl hiányzik</value></data>
+  <data name="Verify_Unreadable" xml:space="preserve"><value>nem olvasható</value></data>
+  <data name="Verify_NotUpright" xml:space="preserve"><value>EXIF-tájolás maradt</value></data>
+  <data name="Verify_WrongOrientation" xml:space="preserve"><value>rossz tájolás</value></data>
+  <data name="Verify_WrongRatio" xml:space="preserve"><value>rossz arány</value></data>
+  <data name="Verify_SmallerThanPlanned" xml:space="preserve"><value>kisebb a tervezettnél</value></data>
+  <data name="Verify_WrongSize" xml:space="preserve"><value>más méret, mint a tervezett</value></data>
+  <data name="Report_Source" xml:space="preserve"><value>Forrás</value></data>
+  <data name="Report_Output" xml:space="preserve"><value>Kimenet</value></data>
+  <data name="Report_Status" xml:space="preserve"><value>Állapot</value></data>
+  <data name="Report_SourceSize" xml:space="preserve"><value>Forrás mérete</value></data>
+  <data name="Report_OutputSize" xml:space="preserve"><value>Kimenet mérete</value></data>
+  <data name="Report_Fit" xml:space="preserve"><value>Illesztés</value></data>
+  <data name="Report_Area" xml:space="preserve"><value>Kivágás / vászon</value></data>
+  <data name="Report_Flags" xml:space="preserve"><value>Jelzések</value></data>
+  <data name="Report_DateSource" xml:space="preserve"><value>Dátum forrása</value></data>
+  <data name="Report_Date" xml:space="preserve"><value>Dátum</value></data>
+  <data name="Report_Check" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="Report_CheckOk" xml:space="preserve"><value>rendben</value></data>
+  <data name="Report_Status_Written" xml:space="preserve"><value>elkészült</value></data>
+  <data name="Report_Status_KeptExisting" xml:space="preserve"><value>meglévő megtartva</value></data>
+  <data name="Report_Status_Failed" xml:space="preserve"><value>hiba</value></data>
+  <data name="Report_Status_NotStarted" xml:space="preserve"><value>nem indult el</value></data>
+  <data name="Report_Skip_Undated" xml:space="preserve"><value>kihagyva: nincs dátum</value></data>
+  <data name="Report_Skip_InvalidName" xml:space="preserve"><value>kihagyva: hibás név</value></data>
+  <data name="Report_Skip_NotPlanned" xml:space="preserve"><value>kihagyva: nincs terv</value></data>
+  <data name="Report_Fit_Crop" xml:space="preserve"><value>vágás</value></data>
+  <data name="Report_Fit_Pad" xml:space="preserve"><value>kitöltés</value></data>
+  <data name="Report_Fit_PadTrim" xml:space="preserve"><value>kitöltés, vágva</value></data>
+  <data name="Report_Flag_NoFace" xml:space="preserve"><value>nincs arc</value></data>
+  <data name="Report_Flag_MainFacesDontFit" xml:space="preserve"><value>az arcok nem férnek be</value></data>
+  <data name="Report_Flag_FaceAtEdge" xml:space="preserve"><value>arc a szélén</value></data>
+  <data name="Report_Flag_WrongOrientation" xml:space="preserve"><value>tájolás</value></data>
+  <data name="Report_Flag_LowResolution" xml:space="preserve"><value>kis felbontás</value></data>
+  <data name="Report_Flag_Manual" xml:space="preserve"><value>kézi</value></data>
+  <data name="Report_DateSource_None" xml:space="preserve"><value>nincs</value></data>
+  <data name="Report_DateSource_Manual" xml:space="preserve"><value>kézi</value></data>
+  <data name="Report_DateSource_FileName" xml:space="preserve"><value>fájlnév</value></data>
+  <data name="Report_DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (felvétel)</value></data>
+  <data name="Report_DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitalizálás)</value></data>
+  <data name="Report_DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
 </root>

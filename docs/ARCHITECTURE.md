@@ -392,6 +392,22 @@ Implementation (`AlbumManager.Core`):
      (full-resolution pixels are large), with progress and cancel. A
      cancelled image leaves no file, and leftover temporary files from a
      crash are swept at the next start.
+   - **`Export/ExportVerifier`** (Core, ports `verify.py` and `pixcmp.py`)
+     checks each output against its plan after the run: it exists and can
+     be read, has no EXIF orientation left, has the planned orientation, is
+     in the print ratio (up to the one pixel the planner rounds, so
+     1600×1067 for 3:2 is right), and has the planned size (the crop, the
+     pad canvas, or for pad-trim the written size). Included images without
+     an output and other images in the folder are listed.
+     `Imaging/Export/ExportVerification` reads the sizes and orientations
+     from the file headers. The Export page runs it after every finished
+     export, and on demand with **Verify** for the folder as it is.
+   - **`Export/ExportReport`** writes `export-report.csv` in the output
+     folder (REQ-EXP-04): `;`-separated, UTF-8 with BOM, in the app's
+     language, one row per included image with the source, the output, what
+     happened, the sizes, the fit, the crop or canvas, the flags, the date
+     source and date, and what the verification found. Images left out have
+     a row with the reason.
    - The Export page keeps its view model on the project
      (`ProjectViewModel.Export`), so an export goes on while other pages are
      open; closing the project cancels it and waits.

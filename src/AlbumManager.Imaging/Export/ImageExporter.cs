@@ -6,26 +6,6 @@ using ImageMagick;
 
 namespace AlbumManager.Imaging.Export;
 
-/// <summary>What happened to one image of an export.</summary>
-public enum ExportItemStatus
-{
-    Written,
-
-    /// <summary>An output of this name was there and the user did not let it be replaced.</summary>
-    KeptExisting,
-
-    Failed,
-}
-
-/// <summary>The result for one image.</summary>
-/// <param name="File">The image, relative to the source folder.</param>
-/// <param name="OutputPath">The file written (or kept), if any.</param>
-/// <param name="Width">Output width in pixels (0 if nothing was written).</param>
-/// <param name="Height">Output height in pixels.</param>
-/// <param name="Status">What happened.</param>
-/// <param name="Error">Why it failed.</param>
-public sealed record ExportOutcome(string File, string? OutputPath, int Width, int Height, ExportItemStatus Status, string? Error = null);
-
 /// <summary>
 /// Writes one output file (REQ-EXP-01..03, REQ-CROP-04): full-resolution decode, EXIF
 /// orientation and the manual rotation, crop or pad (with the trim decided from the pixels),

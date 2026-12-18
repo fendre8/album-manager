@@ -63,7 +63,8 @@ public class ExportPlannerTests
         var job = Assert.Single(batch.Jobs);
         Assert.Equal(("sub/a.jpg", @"C:\photos\2026\sub\a.jpg", "20250614_183012.jpg", 90), (job.File, job.SourcePath, job.OutputName, job.Rotation));
         Assert.Equal((3000, 4000), (job.Plan.Width, job.Plan.Height));
-        Assert.Equal([("b.jpg", ExportSkipReason.Undated), ("c.jpg", ExportSkipReason.InvalidName)], batch.Skipped);
+        Assert.Equal([("b.jpg", ExportSkipReason.Undated), ("c.jpg", ExportSkipReason.InvalidName)], batch.Skipped.Select(s => (s.File, s.Reason)));
+        Assert.Equal(DateSource.ExifOriginal, job.Date!.Source);
         Assert.True(batch.CanStart);
     }
 

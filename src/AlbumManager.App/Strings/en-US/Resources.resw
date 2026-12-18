@@ -280,4 +280,54 @@
   <data name="ExportExisting_Text" xml:space="preserve"><value>{0} output files already exist in the folder. Keep them (those images are skipped) or replace them?</value></data>
   <data name="ExportExisting_Keep" xml:space="preserve"><value>Keep them</value></data>
   <data name="ExportExisting_Replace" xml:space="preserve"><value>Replace them</value></data>
+  <data name="ExportVerifyButton.Content" xml:space="preserve"><value>Verify</value></data>
+  <data name="ExportOpenReportButton.Content" xml:space="preserve"><value>Open report</value></data>
+  <data name="ExportVerifying" xml:space="preserve"><value>Checking the outputs…</value></data>
+  <data name="ExportReportWritten" xml:space="preserve"><value>Report written: {0}</value></data>
+  <data name="ExportReportFailed" xml:space="preserve"><value>The report could not be written: {0}</value></data>
+  <data name="ExportVerify_Clean" xml:space="preserve"><value>Check: all {0} outputs are fine (ratio, orientation, size).</value></data>
+  <data name="ExportVerify_Problems" xml:space="preserve"><value>Check: {0} problems.</value></data>
+  <data name="ExportVerify_OtherFiles" xml:space="preserve"><value>The folder also holds {0} other images that are not part of this export.</value></data>
+  <data name="Verify_NoOutput" xml:space="preserve"><value>no output</value></data>
+  <data name="Verify_Missing" xml:space="preserve"><value>file missing</value></data>
+  <data name="Verify_Unreadable" xml:space="preserve"><value>unreadable</value></data>
+  <data name="Verify_NotUpright" xml:space="preserve"><value>EXIF orientation left</value></data>
+  <data name="Verify_WrongOrientation" xml:space="preserve"><value>wrong orientation</value></data>
+  <data name="Verify_WrongRatio" xml:space="preserve"><value>wrong ratio</value></data>
+  <data name="Verify_SmallerThanPlanned" xml:space="preserve"><value>smaller than planned</value></data>
+  <data name="Verify_WrongSize" xml:space="preserve"><value>other size than planned</value></data>
+  <data name="Report_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Report_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Report_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Report_SourceSize" xml:space="preserve"><value>Source size</value></data>
+  <data name="Report_OutputSize" xml:space="preserve"><value>Output size</value></data>
+  <data name="Report_Fit" xml:space="preserve"><value>Fit</value></data>
+  <data name="Report_Area" xml:space="preserve"><value>Crop / canvas</value></data>
+  <data name="Report_Flags" xml:space="preserve"><value>Flags</value></data>
+  <data name="Report_DateSource" xml:space="preserve"><value>Date source</value></data>
+  <data name="Report_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Report_Check" xml:space="preserve"><value>Check</value></data>
+  <data name="Report_CheckOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Report_Status_Written" xml:space="preserve"><value>written</value></data>
+  <data name="Report_Status_KeptExisting" xml:space="preserve"><value>existing kept</value></data>
+  <data name="Report_Status_Failed" xml:space="preserve"><value>failed</value></data>
+  <data name="Report_Status_NotStarted" xml:space="preserve"><value>not started</value></data>
+  <data name="Report_Skip_Undated" xml:space="preserve"><value>left out: no date</value></data>
+  <data name="Report_Skip_InvalidName" xml:space="preserve"><value>left out: invalid name</value></data>
+  <data name="Report_Skip_NotPlanned" xml:space="preserve"><value>left out: not planned</value></data>
+  <data name="Report_Fit_Crop" xml:space="preserve"><value>crop</value></data>
+  <data name="Report_Fit_Pad" xml:space="preserve"><value>pad</value></data>
+  <data name="Report_Fit_PadTrim" xml:space="preserve"><value>pad, trimmed</value></data>
+  <data name="Report_Flag_NoFace" xml:space="preserve"><value>no face</value></data>
+  <data name="Report_Flag_MainFacesDontFit" xml:space="preserve"><value>faces don't fit</value></data>
+  <data name="Report_Flag_FaceAtEdge" xml:space="preserve"><value>face at edge</value></data>
+  <data name="Report_Flag_WrongOrientation" xml:space="preserve"><value>orientation</value></data>
+  <data name="Report_Flag_LowResolution" xml:space="preserve"><value>low resolution</value></data>
+  <data name="Report_Flag_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="Report_DateSource_None" xml:space="preserve"><value>none</value></data>
+  <data name="Report_DateSource_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="Report_DateSource_FileName" xml:space="preserve"><value>file name</value></data>
+  <data name="Report_DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (taken)</value></data>
+  <data name="Report_DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitized)</value></data>
+  <data name="Report_DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
 </root>
