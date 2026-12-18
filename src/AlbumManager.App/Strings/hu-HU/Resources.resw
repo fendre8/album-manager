@@ -112,4 +112,64 @@
   <data name="Editor_Manual" xml:space="preserve"><value>kézzel beállítva</value></data>
   <data name="Editor_LowResolution" xml:space="preserve"><value>A kivágás {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
   <data name="Editor_LowResolutionPad" xml:space="preserve"><value>A kitöltött kép {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
+  <data name="NavNaming.Content" xml:space="preserve"><value>Elnevezés</value></data>
+  <data name="NamingTitle.Text" xml:space="preserve"><value>Elnevezés</value></data>
+  <data name="NamingUndatedInfoBar.Title" xml:space="preserve"><value>Dátum nélküli képek</value></data>
+  <data name="Naming_UndatedKept" xml:space="preserve"><value>{0} képnek nincs dátuma: az eredeti nevükkel kerülnek az exportba. Jelöld ki őket, és adj meg dátumot.</value></data>
+  <data name="Naming_UndatedExcluded" xml:space="preserve"><value>{0} képnek nincs dátuma: kimaradnak az exportból. Jelöld ki őket, és adj meg dátumot.</value></data>
+  <data name="Naming_Summary" xml:space="preserve"><value>{0} exportált kép · {1} dátum nélkül · {2} kézzel beállított · {3} hibás név</value></data>
+  <data name="Naming_CamerasHeader" xml:space="preserve"><value>Fényképezőgépek órája ({0})</value></data>
+  <data name="NamingCamerasDescription.Text" xml:space="preserve"><value>Ha egy gép órája rosszul járt, add meg, mennyit kell hozzáadni a képei dátumához, például -1:00 vagy +2.03:00:00 (nap.óra:perc:mp). Üresen hagyva nincs korrekció. A kézzel megadott dátumokra nem hat.</value></data>
+  <data name="NamingOffsetBox.PlaceholderText" xml:space="preserve"><value>nincs korrekció</value></data>
+  <data name="Naming_CameraImages" xml:space="preserve"><value>{0} kép</value></data>
+  <data name="Naming_OffsetInvalid" xml:space="preserve"><value>Nem értelmezhető. Példák: +1:00, -0:30, +2.03:00:00.</value></data>
+  <data name="NamingFilterComboBox.Header" xml:space="preserve"><value>Megjelenítés</value></data>
+  <data name="NamingFilter_All" xml:space="preserve"><value>Minden kép</value></data>
+  <data name="NamingFilter_Undated" xml:space="preserve"><value>Dátum nélküli</value></data>
+  <data name="NamingFilter_Manual" xml:space="preserve"><value>Kézzel beállított</value></data>
+  <data name="NamingFilter_Problems" xml:space="preserve"><value>Hibás név</value></data>
+  <data name="NamingColumnSource.Text" xml:space="preserve"><value>Forrásfájl</value></data>
+  <data name="NamingColumnName.Text" xml:space="preserve"><value>Tervezett név</value></data>
+  <data name="NamingColumnDate.Text" xml:space="preserve"><value>Dátum</value></data>
+  <data name="NamingColumnDateSource.Text" xml:space="preserve"><value>Dátum forrása</value></data>
+  <data name="NamingList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Képek nevei</value></data>
+  <data name="Naming_NoDate" xml:space="preserve"><value>nincs dátum</value></data>
+  <data name="Naming_NameExcluded" xml:space="preserve"><value>— kimarad</value></data>
+  <data name="Naming_ClockApplied" xml:space="preserve"><value>{0} · óra {1}</value></data>
+  <data name="DateSource_None" xml:space="preserve"><value>Nincs dátum</value></data>
+  <data name="DateSource_Manual" xml:space="preserve"><value>Kézi</value></data>
+  <data name="DateSource_FileName" xml:space="preserve"><value>Fájlnév ({0})</value></data>
+  <data name="DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (felvétel)</value></data>
+  <data name="DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitalizálás)</value></data>
+  <data name="DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
+  <data name="NameProblem_Empty" xml:space="preserve"><value>A név üres.</value></data>
+  <data name="NameProblem_InvalidCharacter" xml:space="preserve"><value>A név nem tartalmazhatja ezeket: \ / : * ? " &lt; &gt; |</value></data>
+  <data name="NameProblem_ReservedName" xml:space="preserve"><value>Ezt a nevet a Windows foglalja (pl. CON, NUL, COM1).</value></data>
+  <data name="NameProblem_EndsWithDotOrSpace" xml:space="preserve"><value>A név nem végződhet pontra vagy szóközre.</value></data>
+  <data name="NameProblem_TooLong" xml:space="preserve"><value>A név túl hosszú (legfeljebb 255 karakter).</value></data>
+  <data name="NameProblem_None" xml:space="preserve"><value></value></data>
+  <data name="NameProblem_Conflict" xml:space="preserve"><value>Ezt a nevet már a(z) {0} kapja.</value></data>
+  <data name="NamingNoSelection.Text" xml:space="preserve"><value>Jelölj ki egy vagy több képet a listában a dátum vagy a név megadásához.</value></data>
+  <data name="Naming_SelectionDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Naming_SelectionCount" xml:space="preserve"><value>{0} kép kijelölve</value></data>
+  <data name="NamingDateHeading.Text" xml:space="preserve"><value>Dátum</value></data>
+  <data name="NamingDayPicker.PlaceholderText" xml:space="preserve"><value>Nap</value></data>
+  <data name="NamingDayPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nap</value></data>
+  <data name="NamingTimeBox.PlaceholderText" xml:space="preserve"><value>óó:pp</value></data>
+  <data name="NamingTimeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Időpont</value></data>
+  <data name="NamingDateHint.Text" xml:space="preserve"><value>Elég a napot megadni: ilyenkor a név _000000-ra végződik. A kijelölt összes képre érvényes; az egy másodpercre esők _2, _3 végződést kapnak.</value></data>
+  <data name="NamingSetDateButton.Content" xml:space="preserve"><value>Dátum beállítása</value></data>
+  <data name="NamingClearDateButton.Content" xml:space="preserve"><value>Automatikus dátum</value></data>
+  <data name="NamingClearDateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>A kézi dátum törlése: újra a fájlnév vagy az EXIF dönt.</value></data>
+  <data name="Naming_DateMissing" xml:space="preserve"><value>Válassz napot.</value></data>
+  <data name="Naming_TimeInvalid" xml:space="preserve"><value>Az időpont nem értelmezhető. Példák: 18:30, 18:30:12, vagy hagyd üresen.</value></data>
+  <data name="Naming_Suggestion" xml:space="preserve"><value>A fájl módosítási ideje: {0}. Nem biztos, hogy ez a felvétel ideje.</value></data>
+  <data name="Naming_SuggestionMany" xml:space="preserve"><value>{0} kijelölt képnek nincs dátuma. Használhatod a fájlok módosítási idejét, de nem biztos, hogy ez a felvétel ideje.</value></data>
+  <data name="NamingUseSuggestionButton.Content" xml:space="preserve"><value>Módosítási idő használata</value></data>
+  <data name="NamingNameHeading.Text" xml:space="preserve"><value>Kimeneti név</value></data>
+  <data name="NamingNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kimeneti név</value></data>
+  <data name="Naming_NamePreview" xml:space="preserve"><value>Új név: {0}</value></data>
+  <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Név beállítása</value></data>
+  <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatikus név</value></data>
+  <data name="NamingNameManyHint.Text" xml:space="preserve"><value>Nevet egyszerre egy képnek adhatsz.</value></data>
 </root>

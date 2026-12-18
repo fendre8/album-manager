@@ -112,4 +112,64 @@
   <data name="Editor_Manual" xml:space="preserve"><value>set by hand</value></data>
   <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
   <data name="Editor_LowResolutionPad" xml:space="preserve"><value>The padded image is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="NavNaming.Content" xml:space="preserve"><value>Naming</value></data>
+  <data name="NamingTitle.Text" xml:space="preserve"><value>Naming</value></data>
+  <data name="NamingUndatedInfoBar.Title" xml:space="preserve"><value>Images without a date</value></data>
+  <data name="Naming_UndatedKept" xml:space="preserve"><value>{0} images have no date: they are exported under their original names. Select them and enter a date.</value></data>
+  <data name="Naming_UndatedExcluded" xml:space="preserve"><value>{0} images have no date: they are left out of the export. Select them and enter a date.</value></data>
+  <data name="Naming_Summary" xml:space="preserve"><value>{0} exported images · {1} without a date · {2} set by hand · {3} invalid names</value></data>
+  <data name="Naming_CamerasHeader" xml:space="preserve"><value>Camera clocks ({0})</value></data>
+  <data name="NamingCamerasDescription.Text" xml:space="preserve"><value>If a camera's clock was wrong, enter how much to add to the dates of its images, e.g. -1:00 or +2.03:00:00 (days.hours:minutes:seconds). Leave it empty for no correction. Dates entered by hand are not changed.</value></data>
+  <data name="NamingOffsetBox.PlaceholderText" xml:space="preserve"><value>no correction</value></data>
+  <data name="Naming_CameraImages" xml:space="preserve"><value>{0} images</value></data>
+  <data name="Naming_OffsetInvalid" xml:space="preserve"><value>Cannot read this. Examples: +1:00, -0:30, +2.03:00:00.</value></data>
+  <data name="NamingFilterComboBox.Header" xml:space="preserve"><value>Show</value></data>
+  <data name="NamingFilter_All" xml:space="preserve"><value>All images</value></data>
+  <data name="NamingFilter_Undated" xml:space="preserve"><value>Without a date</value></data>
+  <data name="NamingFilter_Manual" xml:space="preserve"><value>Set by hand</value></data>
+  <data name="NamingFilter_Problems" xml:space="preserve"><value>Invalid names</value></data>
+  <data name="NamingColumnSource.Text" xml:space="preserve"><value>Source file</value></data>
+  <data name="NamingColumnName.Text" xml:space="preserve"><value>Planned name</value></data>
+  <data name="NamingColumnDate.Text" xml:space="preserve"><value>Date</value></data>
+  <data name="NamingColumnDateSource.Text" xml:space="preserve"><value>Date source</value></data>
+  <data name="NamingList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image names</value></data>
+  <data name="Naming_NoDate" xml:space="preserve"><value>no date</value></data>
+  <data name="Naming_NameExcluded" xml:space="preserve"><value>— left out</value></data>
+  <data name="Naming_ClockApplied" xml:space="preserve"><value>{0} · clock {1}</value></data>
+  <data name="DateSource_None" xml:space="preserve"><value>No date</value></data>
+  <data name="DateSource_Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="DateSource_FileName" xml:space="preserve"><value>File name ({0})</value></data>
+  <data name="DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (taken)</value></data>
+  <data name="DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitized)</value></data>
+  <data name="DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
+  <data name="NameProblem_Empty" xml:space="preserve"><value>The name is empty.</value></data>
+  <data name="NameProblem_InvalidCharacter" xml:space="preserve"><value>The name cannot contain \ / : * ? " &lt; &gt; |</value></data>
+  <data name="NameProblem_ReservedName" xml:space="preserve"><value>Windows reserves this name (e.g. CON, NUL, COM1).</value></data>
+  <data name="NameProblem_EndsWithDotOrSpace" xml:space="preserve"><value>The name cannot end with a dot or a space.</value></data>
+  <data name="NameProblem_TooLong" xml:space="preserve"><value>The name is too long (255 characters at most).</value></data>
+  <data name="NameProblem_None" xml:space="preserve"><value></value></data>
+  <data name="NameProblem_Conflict" xml:space="preserve"><value>{0} already gets this name.</value></data>
+  <data name="NamingNoSelection.Text" xml:space="preserve"><value>Select one or more images in the list to set the date or the name.</value></data>
+  <data name="Naming_SelectionDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Naming_SelectionCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="NamingDateHeading.Text" xml:space="preserve"><value>Date</value></data>
+  <data name="NamingDayPicker.PlaceholderText" xml:space="preserve"><value>Day</value></data>
+  <data name="NamingDayPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Day</value></data>
+  <data name="NamingTimeBox.PlaceholderText" xml:space="preserve"><value>hh:mm</value></data>
+  <data name="NamingTimeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Time</value></data>
+  <data name="NamingDateHint.Text" xml:space="preserve"><value>The day alone is enough: the name then ends in _000000. Applies to every selected image; images of the same second get _2, _3.</value></data>
+  <data name="NamingSetDateButton.Content" xml:space="preserve"><value>Set date</value></data>
+  <data name="NamingClearDateButton.Content" xml:space="preserve"><value>Automatic date</value></data>
+  <data name="NamingClearDateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Drops the manual date: the file name or EXIF decides again.</value></data>
+  <data name="Naming_DateMissing" xml:space="preserve"><value>Choose a day.</value></data>
+  <data name="Naming_TimeInvalid" xml:space="preserve"><value>Cannot read the time. Examples: 18:30, 18:30:12, or leave it empty.</value></data>
+  <data name="Naming_Suggestion" xml:space="preserve"><value>The file was modified on {0}. This may not be when the photo was taken.</value></data>
+  <data name="Naming_SuggestionMany" xml:space="preserve"><value>{0} selected images have no date. You can use the files' modification times, but they may not be when the photos were taken.</value></data>
+  <data name="NamingUseSuggestionButton.Content" xml:space="preserve"><value>Use modification time</value></data>
+  <data name="NamingNameHeading.Text" xml:space="preserve"><value>Output name</value></data>
+  <data name="NamingNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Output name</value></data>
+  <data name="Naming_NamePreview" xml:space="preserve"><value>New name: {0}</value></data>
+  <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Set name</value></data>
+  <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatic name</value></data>
+  <data name="NamingNameManyHint.Text" xml:space="preserve"><value>A name can be set for one image at a time.</value></data>
 </root>

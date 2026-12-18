@@ -8,6 +8,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Naming view: every exported image with its planned name, date and date
+  source; filters for undated, manual and invalid names; a date for one or
+  more images (the day alone gives `_000000`, the file modification time is
+  offered, never used silently); per-camera clock corrections
+  (`±[d.]hh:mm[:ss]`); a manual name checked live for Windows rules and
+  clashes. Names end in `.jpg` until export profiles.
 - The main window reopens with its last size and maximized state; the
   Faces toggle of the review grid is remembered.
 - Crop editor (Enter or double click in the grid): move and resize the

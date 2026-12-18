@@ -100,8 +100,7 @@ public static class ImagePlanner
             {
                 plans[image.File] = plan;
             }
-            if (image.Status == ImageStatus.Present && image.Edits.Date is null
-                && !DateResolver.Resolve(image.File, image.Metadata, settings: naming).HasDate)
+            if (image.Status == ImageStatus.Present && !ProjectNaming.Resolve(image, naming).HasDate)
             {
                 undated.Add(image.File);
             }
