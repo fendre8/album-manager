@@ -1,0 +1,44 @@
+using ImageMagick;
+
+namespace AlbumManager.Imaging.Decoding;
+
+/// <summary>
+/// Decoded pixels in upright orientation, 8 bits per channel, no alpha. Dispose it: the
+/// pixels live in native memory.
+/// </summary>
+public sealed class UprightImage : IDisposable
+{
+    internal UprightImage(MagickImage image, int fullWidth, int fullHeight)
+    {
+        Image = image;
+        FullWidth = fullWidth;
+        FullHeight = fullHeight;
+    }
+
+    public int Width => (int)Image.Width;
+
+    public int Height => (int)Image.Height;
+
+    /// <summary>The upright size of the full-resolution image this was decoded from.</summary>
+    public int FullWidth { get; }
+
+    public int FullHeight { get; }
+
+    /// <summary>Width / FullWidth: 1 at full resolution, less for a working-size decode.</summary>
+    public double Scale => Width / (double)FullWidth;
+
+    internal MagickImage Image { get; }
+
+    /// <summary>Pixels as B, G, R bytes, row by row (the layout OpenCV and YuNet expect).</summary>
+    public byte[] ToBgr24() => Image.GetPixels().ToByteArray(PixelMapping.BGR)!;
+
+    /// <summary>Pixels as one luminance byte each, row by row.</summary>
+    public byte[] ToGray8()
+    {
+        using var gray = (MagickImage)Image.Clone();
+        gray.Grayscale();
+        return gray.GetPixels().ToByteArray("R")!;
+    }
+
+    public void Dispose() => Image.Dispose();
+}

@@ -1,6 +1,6 @@
-using AlbumManager.Imaging.Decoding;
+using AlbumManager.Core.Imaging;
 
-namespace AlbumManager.Imaging.Tests;
+namespace AlbumManager.Core.Tests.Imaging;
 
 public class ExifOrientationTests
 {

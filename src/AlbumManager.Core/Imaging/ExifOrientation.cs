@@ -1,4 +1,4 @@
-namespace AlbumManager.Imaging.Decoding;
+namespace AlbumManager.Core.Imaging;
 
 /// <summary>The EXIF Orientation tag (0x0112) values.</summary>
 public enum ExifOrientation
