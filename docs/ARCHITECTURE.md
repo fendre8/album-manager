@@ -172,6 +172,38 @@ of 107 real photos without duplicates:
 Distances are always even (every hash has the same number of bits set). A 10 % crop is
 the limit of what is caught; mirrored copies are not.
 
+## Capture dates and names
+
+`AlbumManager.Core.Naming`, ported from `scripts/rename/plan.py`:
+
+- **`DateResolver.Resolve`** picks the date by priority: manual > file-name
+  pattern > EXIF DateTimeOriginal > DateTimeDigitized > XMP, and records the
+  source (and the pattern's name). EXIF `DateTime` is never used (usually the
+  last edit). An undated image gets the file modification time only as a
+  `Suggestion`. The camera clock offset (`NamingSettings.ClockOffsets`, keyed by
+  `CameraKey(make, model)`, e.g. "Canon EOS 600D") applies to every automatic
+  source, not to a manual date.
+- **`FileNamePattern`**: user regexes (named groups `year`…`second`, or the
+  reference's two groups `YYYYMMDD`/`hhmmss`) are tried before the built-in
+  ones: Android/Pixel/Samsung camera names, WhatsApp (day only), Android, macOS
+  and Windows screenshots, Telegram, Viber, Signal, camera uploads. Names
+  without a usable date (`received_…`, `FB_IMG_…`) are left to the metadata.
+- **`NamePlanner.Plan`**: `YYYYMMdd_HHmmss` (day only → `_000000`); same
+  second → `_2`, `_3` with a source already named exactly like the base first,
+  then by source name. Uniqueness is case-insensitive over the whole export:
+  manual names (validated by `FileNameRules`: Windows characters, reserved
+  names, trailing dot/space, length) and kept original names are reserved
+  first, generated names skip taken ones. Duplicate manual names are reported,
+  not renamed. Undated images keep their name or are excluded
+  (`UndatedPolicy`).
+
+Golden: `tests/fixtures/golden/naming-golden.csv`, 300 synthetic folders run
+through `plan.py` itself (1640 names, 559 with suffixes), all reproduced.
+Folders where `plan.py` only *reports* a clash with an undated name are left
+out: the app resolves those. On a local folder of 107 real photos the names
+match `scan_dates.py` + `plan.py` except for 2 HEIC files, whose dates the
+Python scan cannot read.
+
 ## Coordinates
 
 All geometry is in **upright pixel coordinates** of the source: the image

@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Capture date resolution (manual > file name > EXIF > XMP, with the source
+  shown), built-in and user file-name patterns, per-camera clock offsets, and
+  the naming planner (`YYYYMMdd_HHmmss`, `_2`/`_3`, case-insensitive
+  uniqueness, manual names validated, undated policy).
 - Pad fit mode (`PadPlanner`): exact-ratio canvas for any aspect with the image
   centred, and trimming of surplus padding on both axes; 4400 golden cases
   from the reference scripts.
