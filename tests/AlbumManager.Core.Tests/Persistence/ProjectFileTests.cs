@@ -36,7 +36,7 @@ public sealed class ProjectFileTests : IDisposable
             SquareAsLandscape = false,
             DefaultFit = FitMode.PadTrim,
             DatePatterns = [new("Trip", @"^trip_(?<year>\d{4})")],
-            ClockOffsets = new Dictionary<string, TimeSpan> { ["Canon EOS 600D"] = TimeSpan.FromMinutes(-61), ["Apple iPhone 13"] = TimeSpan.FromHours(2) },
+            ClockOffsets = new Dictionary<string, TimeSpan> { ["Canon EOS 600D"] = TimeSpan.FromMinutes(-61), ["Apple iPhone 13"] = TimeSpan.FromHours(2), ["Nikon D70"] = -new TimeSpan(2, 3, 15, 0) },
             Undated = UndatedPolicy.Exclude,
         },
         Images =
@@ -78,6 +78,7 @@ public sealed class ProjectFileTests : IDisposable
         Assert.Equal(project.Images[0].Analysis!.Faces, image.Analysis!.Faces);
         Assert.Equal(project.Images[0].Identity, image.Identity);
         Assert.Equal(TimeSpan.FromMinutes(-61), loaded.Settings.ClockOffsets["canon eos 600d"]);
+        Assert.Equal(-new TimeSpan(2, 3, 15, 0), loaded.Settings.ClockOffsets["Nikon D70"]);
         Assert.False(File.Exists(FilePath + ".tmp"));
     }
 

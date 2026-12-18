@@ -125,7 +125,8 @@
                                 </Canvas>
                             </Grid>
                             <TextBlock Text="{x:Bind Name}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
-                            <ItemsControl ItemsSource="{x:Bind Badges, Mode=OneWay}" IsTabStop="False">
+                            <!-- A fixed height (three rows of badges): the grid sizes every tile like the first one. -->
+                            <ItemsControl ItemsSource="{x:Bind Badges, Mode=OneWay}" IsTabStop="False" Height="58">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <views:WrapPanel />

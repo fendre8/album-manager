@@ -197,6 +197,12 @@ the limit of what is caught; mirrored copies are not.
   not renamed. Undated images keep their name or are excluded
   (`UndatedPolicy`).
 
+- **`ProjectNaming`** (Planning) runs the above over a project: the exported
+  images (present, not excluded) with their dates, names and camera keys;
+  `Check` plans a typed manual name before it is stored; `Cameras` lists the
+  cameras with their corrections. Names end in `.jpg` until export profiles
+  (#21). `ClockOffsetText` and `ManualDate` read what the naming view types.
+
 Golden: `tests/fixtures/golden/naming-golden.csv`, 300 synthetic folders run
 through `plan.py` itself (1640 names, 559 with suffixes), all reproduced.
 Folders where `plan.py` only *reports* a clash with an undated name are left

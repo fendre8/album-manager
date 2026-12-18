@@ -258,8 +258,9 @@ public static partial class ProjectFile
         };
     }
 
+    // Days are written as "d.hh:mm:ss" (TimeSpan.Parse reads both forms back).
     private static string FormatOffset(TimeSpan offset) =>
-        (offset < TimeSpan.Zero ? "-" : "") + offset.Duration().ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture);
+        (offset < TimeSpan.Zero ? "-" : "") + offset.Duration().ToString(offset.Duration().Days > 0 ? @"d\.hh\:mm\:ss" : @"hh\:mm\:ss", CultureInfo.InvariantCulture);
 
     private static TimeSpan ParseOffset(string value) =>
         value.StartsWith('-') ? -TimeSpan.Parse(value[1..], CultureInfo.InvariantCulture)

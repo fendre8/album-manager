@@ -119,6 +119,30 @@ public sealed partial class ProjectViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Changes the dates or names of images (naming view) and saves. The undated hints of the
+    /// grid are planned again, since a date decides them.
+    /// </summary>
+    public void UpdateNaming(IEnumerable<string> files, Func<ProjectImage, ImageEdits> change)
+    {
+        foreach (string file in files)
+        {
+            _project = _project.WithImage(file, i => i with { Edits = change(i) });
+        }
+        RefreshTiles([], hints: true);
+        ApplyFilter();
+        _ = SaveAsync();
+    }
+
+    /// <summary>Changes the project settings (e.g. a camera clock offset), re-plans every tile and saves.</summary>
+    public void UpdateSettings(Func<ProjectSettings, ProjectSettings> change)
+    {
+        _project = _project with { Settings = change(_project.Settings) };
+        RefreshTiles([], hints: true);
+        ApplyFilter();
+        _ = SaveAsync();
+    }
+
+    /// <summary>
     /// Excludes the images from the export, or includes them again if all of them are
     /// excluded already (REQ-PRJ-04). Saved right away.
     /// </summary>

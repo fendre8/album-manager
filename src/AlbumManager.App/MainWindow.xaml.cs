@@ -25,6 +25,7 @@ public sealed partial class MainWindow : Window
         _shell.ProjectShown += (_, _) =>
         {
             NavProject.IsEnabled = true;
+            NavNaming.IsEnabled = true;
             string title = $"{_shell.Project!.Title} – {App.Current.Services.Localizer.Get("AppDisplayName")}";
             Title = title;
             AppTitleText.Text = title;
@@ -99,8 +100,12 @@ public sealed partial class MainWindow : Window
     private void OnNavigationSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         var page = args.IsSettingsSelected ? typeof(SettingsPage)
-            : (args.SelectedItem as NavigationViewItem)?.Tag as string == "Project" ? typeof(ProjectPage)
-            : typeof(HomePage);
+            : ((args.SelectedItem as NavigationViewItem)?.Tag as string) switch
+            {
+                "Project" => typeof(ProjectPage),
+                "Naming" => typeof(NamingPage),
+                _ => typeof(HomePage),
+            };
         if (ContentFrame.CurrentSourcePageType != page)
         {
             ContentFrame.Navigate(page);

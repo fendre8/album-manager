@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AlbumManager.App.Views.NamingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:AlbumManager.App.ViewModels">
+    <Grid Padding="32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="2">
+            <TextBlock x:Uid="NamingTitle" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{x:Bind ViewModel.Title}" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.Summary, Mode=OneWay}" Style="{StaticResource BodyTextBlockStyle}" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <InfoBar Grid.Row="1" x:Uid="NamingUndatedInfoBar" Severity="Warning" IsClosable="False"
+                 IsOpen="{x:Bind ViewModel.HasUndatedMessage, Mode=OneWay}" Message="{x:Bind ViewModel.UndatedMessage, Mode=OneWay}" />
+
+        <!-- Camera clock corrections (REQ-NAME-03). -->
+        <Expander Grid.Row="2" Header="{x:Bind ViewModel.CamerasHeader, Mode=OneWay}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                  Visibility="{x:Bind ViewModel.HasCameras, Mode=OneWay}">
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="NamingCamerasDescription" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Cameras}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="4" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CameraClockViewModel">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="260" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="160" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Key}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind ImagesText, Mode=OneWay}" VerticalAlignment="Center"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBox Grid.Column="2" x:Uid="NamingOffsetBox" Text="{x:Bind OffsetText, Mode=TwoWay}" Tag="{x:Bind}"
+                                         AutomationProperties.Name="{x:Bind Key}"
+                                         KeyDown="OnOffsetKeyDown" LostFocus="OnOffsetLostFocus" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind Error, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind HasError, Mode=OneWay}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+        </Expander>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12">
+            <ComboBox x:Uid="NamingFilterComboBox" MinWidth="220" ItemsSource="{x:Bind ViewModel.Filters}"
+                      SelectedItem="{x:Bind ViewModel.SelectedFilter, Mode=TwoWay}" DisplayMemberPath="Text" />
+            <TextBlock Text="{x:Bind ViewModel.ShownCount, Mode=OneWay}" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <Grid Grid.Row="4" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+
+            <Grid RowSpacing="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <!-- Column headings; the same columns and padding as the rows below. -->
+                <Grid Padding="16,0,12,0" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*" />
+                        <ColumnDefinition Width="5*" />
+                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="NamingColumnSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" x:Uid="NamingColumnName" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" x:Uid="NamingColumnDate" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" x:Uid="NamingColumnDateSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+                <ListView x:Name="List" Grid.Row="1" x:Uid="NamingList" ItemsSource="{x:Bind ViewModel.Rows}" SelectionMode="Extended"
+                          SelectionChanged="OnSelectionChanged">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="MinHeight" Value="36" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NameRowViewModel">
+                            <Grid ColumnSpacing="12" Padding="0,4" AutomationProperties.Name="{x:Bind File}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="5*" />
+                                    <ColumnDefinition Width="5*" />
+                                    <ColumnDefinition Width="4*" />
+                                    <ColumnDefinition Width="4*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind File}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind PlannedName, Mode=OneWay}" TextTrimming="CharacterEllipsis"
+                                               FontWeight="{x:Bind vm:Bool.Weight(IsManualName), Mode=OneWay}" />
+                                    <TextBlock Text="{x:Bind Problem, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind HasProblem, Mode=OneWay}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{x:Bind DateText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           Foreground="{x:Bind vm:Bool.CautionText(IsUndated), Mode=OneWay}"
+                                           FontWeight="{x:Bind vm:Bool.Weight(IsManualDate), Mode=OneWay}" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind SourceText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+
+            <!-- The editor of the selected images. -->
+            <ScrollViewer Grid.Column="1">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="NamingNoSelection" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Visibility="{x:Bind vm:Bool.Collapsed(ViewModel.HasSelection), Mode=OneWay}" />
+
+                    <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{x:Bind ViewModel.SelectionTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind ViewModel.SelectionDetail, Mode=OneWay}" TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+
+                        <!-- Date (REQ-NAME-04). -->
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="NamingDateHeading" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <CalendarDatePicker x:Uid="NamingDayPicker" Width="170" Date="{x:Bind ViewModel.EditDay, Mode=TwoWay}" />
+                                <TextBox x:Name="TimeBox" x:Uid="NamingTimeBox" Width="120" Text="{x:Bind ViewModel.EditTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         KeyDown="OnTimeKeyDown" VerticalAlignment="Bottom" />
+                            </StackPanel>
+                            <TextBlock x:Uid="NamingDateHint" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.DateError, Mode=OneWay}" TextWrapping="Wrap"
+                                       Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind ViewModel.HasDateError, Mode=OneWay}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Uid="NamingSetDateButton" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.SetDateCommand}" />
+                                <Button x:Uid="NamingClearDateButton" Command="{x:Bind ViewModel.ClearDateCommand}" IsEnabled="{x:Bind ViewModel.HasManualDate, Mode=OneWay}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.HasSuggestion, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind ViewModel.SuggestionText, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <Button x:Uid="NamingUseSuggestionButton" Command="{x:Bind ViewModel.UseSuggestionCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Name (REQ-NAME-05); one image at a time. -->
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsSingle, Mode=OneWay}">
+                            <TextBlock x:Uid="NamingNameHeading" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBox x:Name="NameBox" x:Uid="NamingNameBox" Text="{x:Bind ViewModel.EditName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PlaceholderText="{x:Bind ViewModel.NamePlaceholder, Mode=OneWay}" KeyDown="OnNameKeyDown" />
+                            <TextBlock Text="{x:Bind ViewModel.NameMessage, Mode=OneWay}" TextWrapping="Wrap"
+                                       Foreground="{x:Bind vm:Bool.ValidText(ViewModel.IsNameValid), Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.HasNameMessage, Mode=OneWay}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Uid="NamingSetNameButton" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.SetNameCommand}"
+                                        IsEnabled="{x:Bind ViewModel.IsNameValid, Mode=OneWay}" />
+                                <Button x:Uid="NamingClearNameButton" Command="{x:Bind ViewModel.ClearNameCommand}" IsEnabled="{x:Bind ViewModel.HasManualName, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock x:Uid="NamingNameManyHint" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Visibility="{x:Bind vm:Bool.Collapsed(ViewModel.IsSingle), Mode=OneWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>
