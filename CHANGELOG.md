@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Pad fit mode (`PadPlanner`): exact-ratio canvas for any aspect with the image
+  centred, and trimming of surplus padding on both axes; 4400 golden cases
+  from the reference scripts.
 - Crop planner (`CropPlanner`): face-aware crop for any aspect ratio, square
   orientation setting, flags, manual position and free manual frame
   (`CropFrame` move/resize with the ratio locked); 1590 golden cases from the

@@ -107,6 +107,26 @@ columns where at least 0.4 % of pixels have a channel > 24). If padding of
 more than 1 % remains on *both* axes, crop the canvas to the smallest
 exact-ratio window around the content box, centred on it.
 
+### Pad and trim in the app
+
+`PadPlanner` (Core) generalises the above to any ratio `a:b`, reduced by their
+greatest common divisor to units `(u, v)` per orientation:
+
+- `Plan(W, H)`: canvas `(u·k) × (v·k)` with the smallest `k` that holds the
+  image. This is what `canvas_size` + `fix_exact` end at; it also avoids
+  `fix_exact`'s 12-step limit, which a ratio like 7:5 could exceed. Image at
+  `((cw − W) div 2, (ch − H) div 2)`.
+- `FindContent` / `Trim`: the content box is computed on the image pixels with
+  shares of the *canvas* side (equivalent to scanning the padded canvas, whose
+  padding is dark); the trim window is `ratio_window` with `(u, v)` and the
+  reference's rounding.
+- The exported part is `PadPlan.Window`: the whole canvas, or the trim window.
+
+The padding colour is an export setting (REQ-EXP-01); content detection
+always looks for dark (≤ 24) pixels, as the reference does, whatever colour
+the padding will be. The reference flattens transparency onto black before
+detection, the app's decoder onto white; screenshots are rarely transparent.
+
 ## Differences from the reference
 
 Deliberate changes in the app; the golden tests must account for them.
@@ -146,6 +166,15 @@ camera, phone and screenshot sizes plus random ones, no faces, single faces,
 groups, faces spread too wide, background faces only, and manual positions.
 `CropPlannerGoldenTests` reproduces every row with the reference's settings
 (squares as portrait, portrait expected).
+
+[`pad-golden.csv`](../../tests/fixtures/golden/pad-golden.csv) (4000 sizes,
+every combination up to 39×39 and ±3 px around common sizes) and
+[`trim-golden.csv`](../../tests/fixtures/golden/trim-golden.csv) (400
+generated images: black bars, full content, dark-only images, thin lines
+around the 0.4 % threshold) come from
+[`generate_pad_golden.py`](../../tests/fixtures/golden/generate_pad_golden.py)
+running `pad23.py` / `trim23.py`; `PadPlannerGoldenTests` reproduces every
+row.
 
 Checked once more, locally, on the merged Python face boxes of 107 real photos
 (not committed): all 107 plans identical.
