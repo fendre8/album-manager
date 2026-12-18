@@ -8,4 +8,13 @@
   <data name="AppTitleText.Text" xml:space="preserve"><value>Albumkezelő</value></data>
   <data name="WelcomeTitle.Text" xml:space="preserve"><value>Albumkezelő</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Készítsd elő a fotóidat előhívásra.</value></data>
+  <data name="NavHome.Content" xml:space="preserve"><value>Kezdőlap</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="SettingsLanguageHeading.Text" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="SettingsLanguageDescription.Text" xml:space="preserve"><value>Az alkalmazás nyelve. A „Windows-beállítás használata” a Windows megjelenítési nyelvét követi.</value></data>
+  <data name="SettingsLanguageComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Windows-beállítás használata</value></data>
+  <data name="SettingsRestartInfoBar.Title" xml:space="preserve"><value>Újraindítás szükséges</value></data>
+  <data name="SettingsRestartInfoBar.Message" xml:space="preserve"><value>Az új nyelv az Albumkezelő újraindítása után lép életbe.</value></data>
+  <data name="SettingsRestartButton.Content" xml:space="preserve"><value>Újraindítás most</value></data>
 </root>
