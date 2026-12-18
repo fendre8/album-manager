@@ -41,7 +41,7 @@
   <data name="ReadError_AccessDenied" xml:space="preserve"><value>A fájl nem nyitható meg (nincs hozzáférés, vagy használatban van).</value></data>
   <data name="ReadError_NotFound" xml:space="preserve"><value>A fájl eltűnt.</value></data>
   <data name="ReadError_Unsupported" xml:space="preserve"><value>Nem támogatott képformátum.</value></data>
-  <data name="ReadError_Corrupt" xml:space="preserve"><value>A fájl sérült, vagy nem kép.</value></data>
+  <data name="ReadError_Corrupt" xml:space="preserve"><value>A fájl üres, sérült, vagy nem kép.</value></data>
   <data name="Project_ProblemsHeader" xml:space="preserve"><value>Nem olvasható fájlok ({0})</value></data>
   <data name="Project_Analyzing" xml:space="preserve"><value>Képek elemzése: {0} / {1}</value></data>
   <data name="Project_AnalysisCancelled" xml:space="preserve"><value>Az elemzés megszakítva {0} / {1} kép után. A többi később is elemezhető.</value></data>

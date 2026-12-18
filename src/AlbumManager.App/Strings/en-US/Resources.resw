@@ -41,7 +41,7 @@
   <data name="ReadError_AccessDenied" xml:space="preserve"><value>The file cannot be opened (access denied or in use).</value></data>
   <data name="ReadError_NotFound" xml:space="preserve"><value>The file is gone.</value></data>
   <data name="ReadError_Unsupported" xml:space="preserve"><value>Not a supported image format.</value></data>
-  <data name="ReadError_Corrupt" xml:space="preserve"><value>The file is damaged or not an image.</value></data>
+  <data name="ReadError_Corrupt" xml:space="preserve"><value>The file is empty, damaged or not an image.</value></data>
   <data name="Project_ProblemsHeader" xml:space="preserve"><value>Files that cannot be read ({0})</value></data>
   <data name="Project_Analyzing" xml:space="preserve"><value>Analysing images: {0} of {1}</value></data>
   <data name="Project_AnalysisCancelled" xml:space="preserve"><value>Analysis cancelled after {0} of {1} images. The rest can be analysed later.</value></data>

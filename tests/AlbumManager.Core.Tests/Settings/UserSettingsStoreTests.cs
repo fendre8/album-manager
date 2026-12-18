@@ -31,6 +31,20 @@ public sealed class UserSettingsStoreTests : IDisposable
         Assert.False(File.Exists(SettingsPath + ".tmp"));
     }
 
+    [Fact]
+    public void Window_state_and_faces_round_trip_and_a_broken_size_is_dropped()
+    {
+        var store = new UserSettingsStore(SettingsPath);
+
+        store.Save(new UserSettings { Window = new WindowState(1400, 900, IsMaximized: true), ShowFaces = true });
+        var loaded = store.Load();
+
+        Assert.Equal((new WindowState(1400, 900, true), true), (loaded.Window, loaded.ShowFaces));
+
+        store.Save(new UserSettings { Window = new WindowState(0, 900, false) });
+        Assert.Null(store.Load().Window);
+    }
+
     [Theory]
     [InlineData("{ not json")]
     [InlineData("")]

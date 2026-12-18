@@ -53,6 +53,7 @@ public sealed partial class ProjectViewModel : ObservableObject
         ];
         SelectedFilter = Filters[0];
         SelectedCategory = Categories[0];
+        ShowFaces = services.SettingsStore.Load().ShowFaces;
         BuildTiles();
     }
 
@@ -66,6 +67,9 @@ public sealed partial class ProjectViewModel : ObservableObject
 
     /// <summary>The tiles that pass the filters, in file order.</summary>
     public ObservableCollection<ImageTileViewModel> Tiles { get; } = [];
+
+    /// <summary>The image the crop editor showed last, so the grid can select it on the way back.</summary>
+    public string? LastEditedFile { get; set; }
 
     public ObservableCollection<ProblemRow> Problems { get; } = [];
 
@@ -94,6 +98,11 @@ public sealed partial class ProjectViewModel : ObservableObject
         foreach (var tile in _tiles.Values)
         {
             tile.ShowFaces = value;
+        }
+        // Remembered for the next project and the next start (a user setting, not a project one).
+        if (_services.SettingsStore.Load().ShowFaces != value)
+        {
+            _services.SettingsStore.Update(s => s with { ShowFaces = value });
         }
     }
 
@@ -297,7 +306,7 @@ public sealed partial class ProjectViewModel : ObservableObject
         {
             if (_plan.Plans.TryGetValue(image.File, out var plan))
             {
-                var tile = new ImageTileViewModel(image, plan, _project.SourceFolder, _l, _services.Thumbnails);
+                var tile = new ImageTileViewModel(image, plan, _project.SourceFolder, _l, _services.Thumbnails) { ShowFaces = ShowFaces };
                 tile.Update(image, plan, _plan.DuplicateOf.ContainsKey(image.File), _plan.Undated.Contains(image.File));
                 _tiles[image.File] = tile;
             }
@@ -383,7 +392,8 @@ public sealed partial class ProjectViewModel : ObservableObject
     {
         if (!existed)
         {
-            return _l.Format("Project_Created", s.Added);
+            // Unreadable files are counted apart (the summary line and the problem list show them).
+            return _l.Format("Project_Created", s.Added - s.Unreadable);
         }
         return s.HasChanges ? _l.Format("Project_RescanChanges", s.Added, s.Changed, s.Removed, s.Returned) : null;
     }

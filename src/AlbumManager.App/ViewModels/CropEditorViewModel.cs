@@ -129,7 +129,11 @@ public sealed partial class CropEditorViewModel : ObservableObject
         Refresh(reloadPreview: _project.Project.Find(File)!.Edits.Rotation != before);
     }
 
-    private void Load() => Refresh(reloadPreview: true);
+    private void Load()
+    {
+        _project.LastEditedFile = File;
+        Refresh(reloadPreview: true);
+    }
 
     private void Refresh(bool reloadPreview)
     {
