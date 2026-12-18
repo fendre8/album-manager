@@ -28,19 +28,20 @@ in the project.
 ## Solution layout
 
 ```text
-AlbumManager.sln
+AlbumManager.slnx              solution; global.json pins the .NET 10 SDK
 src/
   AlbumManager.Core/            net10.0 — no Windows, no UI, no I/O-heavy libs
     Model/                      Project, ProjectImage, ExportProfile, FaceBox, CropRect, Flags
     Planning/                   CropPlanner, PadPlanner, NamePlanner, DateResolver
     Persistence/                project JSON (de)serialization, schema versioning, migrations
-  AlbumManager.Imaging/         net10.0-windows10.0.xxxxx
+  AlbumManager.Imaging/         net10.0-windows10.0.26100.0 (min. Windows 10.0.22000 = Windows 11)
     Decoding/                   JPEG/PNG/HEIC decode, EXIF/XMP/ICC read, orientation
     Faces/                      YuNet detector, Windows FaceDetector, merge
     Hashing/                    file hash, perceptual hash
     Export/                     crop/pad render, colour conversion, encode, metadata write
     Analysis/                   background analysis queue (progress, cancellation, cache)
-  AlbumManager.App/             WinUI 3, MVVM (CommunityToolkit.Mvvm)
+  AlbumManager.App/             WinUI 3 (Windows App SDK 2.x), MVVM (CommunityToolkit.Mvvm)
+                                runs unpackaged in development; MSIX for releases (#24)
     Views/ ViewModels/ Services/ Strings/hu-HU, Strings/en-US (.resw)
 tests/
   AlbumManager.Core.Tests/      unit + golden tests of the planners

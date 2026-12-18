@@ -14,11 +14,31 @@ Thanks for helping! The language of the repository is **English**
 
 ## Building
 
-Requirements (once the solution exists, milestone M0):
+Requirements:
 
-- Windows 11, Visual Studio 2026 (or later) with the *WinUI application
-  development* workload, or the .NET 10 SDK + Windows App SDK;
-- `dotnet build` and `dotnet test` from the repository root.
+- Windows 11 (x64 or Arm64);
+- the .NET 10 SDK (the version is pinned in `global.json`, later 10.0 feature
+  bands are accepted);
+- optional: Visual Studio 2026 with the *WinUI application development*
+  workload, for the XAML designer and debugging.
+
+From the repository root:
+
+```powershell
+dotnet build
+dotnet test
+dotnet run --project src/AlbumManager.App
+```
+
+Notes:
+
+- Packages come only from nuget.org (`nuget.config`); versions are managed
+  centrally in `Directory.Packages.props`.
+- Tests use xUnit v3 on Microsoft.Testing.Platform (configured in `global.json`).
+- The app runs **unpackaged** in development (the Windows App SDK is bundled
+  with the build), so no package deployment is needed. Release packaging is
+  MSIX ([ADR-0007](docs/adr/0007-distribution-msix-github-releases.md)).
+- Warnings are errors. Code style: `.editorconfig`.
 
 The reference scripts in `scripts/` need Python 3.12 — see
 [scripts/README.md](scripts/README.md).
