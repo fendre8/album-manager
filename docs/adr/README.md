@@ -12,7 +12,7 @@ Statuses: **Proposed** (open, being validated), **Accepted**, **Superseded by AD
 | [0001](0001-rewrite-scripts-in-csharp.md) | Rewrite the Python scripts in C# | Accepted |
 | [0002](0002-winui3-dotnet10-windows11.md) | WinUI 3 on .NET 10, Windows 11 only | Accepted |
 | [0003](0003-non-destructive-project-file.md) | Non-destructive editing with a project file | Accepted |
-| [0004](0004-imaging-and-face-detection-libraries.md) | Imaging and face-detection libraries | Proposed |
+| [0004](0004-imaging-and-face-detection-libraries.md) | Imaging and face-detection libraries | Accepted |
 | [0005](0005-localization-from-day-one.md) | Localization from day one | Accepted |
 | [0006](0006-export-defaults.md) | Export defaults: sRGB JPEG, interactive profiles | Accepted |
 | [0007](0007-distribution-msix-github-releases.md) | Distribution as signed MSIX via GitHub Releases | Proposed |
