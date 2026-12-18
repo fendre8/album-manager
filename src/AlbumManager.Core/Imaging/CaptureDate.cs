@@ -73,7 +73,8 @@ public sealed record CaptureDate(DateTime Local, TimeSpan? Offset, DatePrecision
                     && v.Length > 16 && (v.EndsWith('Z') || v[^6] is '+' or '-'))
                 {
                     var precision = format.Contains("ss", StringComparison.Ordinal) ? DatePrecision.Second : DatePrecision.Minute;
-                    var local = DateTime.SpecifyKind(withZone.DateTime, DateTimeKind.Unspecified);
+                    // Fractions of a second are dropped: names and ordering work in whole seconds.
+                    var local = DateTime.SpecifyKind(withZone.DateTime.AddTicks(-(withZone.DateTime.Ticks % TimeSpan.TicksPerSecond)), DateTimeKind.Unspecified);
                     return IsPlausible(local) ? new CaptureDate(local, withZone.Offset, precision) : null;
                 }
             }
@@ -81,7 +82,7 @@ public sealed record CaptureDate(DateTime Local, TimeSpan? Offset, DatePrecision
             {
                 var precision = format.Contains("ss", StringComparison.Ordinal) ? DatePrecision.Second
                     : format.Contains("HH", StringComparison.Ordinal) ? DatePrecision.Minute : DatePrecision.Day;
-                return new CaptureDate(DateTime.SpecifyKind(local, DateTimeKind.Unspecified), null, precision);
+                return new CaptureDate(DateTime.SpecifyKind(local.AddTicks(-(local.Ticks % TimeSpan.TicksPerSecond)), DateTimeKind.Unspecified), null, precision);
             }
         }
         return null;
@@ -109,6 +110,18 @@ public sealed record CaptureDate(DateTime Local, TimeSpan? Offset, DatePrecision
 
     // Rejects the zero dates some cameras write; old years stay possible for scans.
     private static bool IsPlausible(DateTime local) => local.Year is >= 1900 and <= 2200;
+
+    /// <summary>
+    /// The ISO 8601 form <see cref="FromIso"/> reads back with the same precision and offset:
+    /// <c>2025-06-14</c>, <c>2025-06-14T18:30</c>, <c>2025-06-14T18:30:12+02:00</c>.
+    /// </summary>
+    public string ToIso() =>
+        Local.ToString(Precision switch
+        {
+            DatePrecision.Day => "yyyy-MM-dd",
+            DatePrecision.Minute => "yyyy-MM-ddTHH:mm",
+            _ => "yyyy-MM-ddTHH:mm:ss",
+        }, CultureInfo.InvariantCulture) + (Offset is { } off && Precision != DatePrecision.Day ? (off < TimeSpan.Zero ? "-" : "+") + off.ToString(@"hh\:mm", CultureInfo.InvariantCulture) : "");
 
     public override string ToString() =>
         Local.ToString(Precision switch

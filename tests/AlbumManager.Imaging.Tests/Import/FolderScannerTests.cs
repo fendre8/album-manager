@@ -76,6 +76,16 @@ public sealed class FolderScannerTests : IDisposable
     }
 
     [Fact]
+    public async Task The_project_folder_is_never_scanned()
+    {
+        Copy("orientation_1.jpg", "top.jpg");
+        Directory.CreateDirectory(Path.Combine(_folder, "_album-manager", "export"));
+        Copy("orientation_1.jpg", Path.Combine("_album-manager", "export", "20250614_183012.jpg"));
+
+        Assert.Equal(["top.jpg"], (await Scan(new ScanOptions { IncludeSubfolders = true })).Images.Select(i => i.RelativePath));
+    }
+
+    [Fact]
     public async Task Progress_reaches_the_total()
     {
         for (int i = 0; i < 5; i++)
