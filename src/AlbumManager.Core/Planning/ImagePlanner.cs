@@ -66,8 +66,13 @@ public static class ImagePlanner
         if (fit != FitMode.Crop)
         {
             var pad = PadPlanner.Plan(size.Width, size.Height, crop);
-            var orientation = CropPlanner.PlanAtPosition(size.Width, size.Height, 0.5, crop).Flags & CropFlags.WrongOrientation;
-            return new ImagePlan(image.File, size.Width, size.Height, fit, null, pad, orientation, faces, analysed);
+            var padFlags = CropPlanner.PlanAtPosition(size.Width, size.Height, 0.5, crop).Flags & CropFlags.WrongOrientation;
+            // The canvas is printed at the print size, so it needs the same pixels as a crop would.
+            if (ImageEditing.Resolution(pad.Window, settings).IsLow)
+            {
+                padFlags |= CropFlags.LowResolution;
+            }
+            return new ImagePlan(image.File, size.Width, size.Height, fit, null, pad, padFlags, faces, analysed);
         }
 
         var plan = image.Edits.Crop is { } manual

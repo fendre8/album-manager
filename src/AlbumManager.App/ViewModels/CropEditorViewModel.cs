@@ -54,6 +54,9 @@ public sealed partial class CropEditorViewModel : ObservableObject
 
     public bool IsCrop => Plan.Fit == FitMode.Crop;
 
+    /// <summary>Whether "reset to automatic" has a manual crop or fit to undo.</summary>
+    public bool CanReset => ImageEditing.CanReset(Image);
+
     public string Position => _l.Format("Editor_Position", _index + 1, _files.Count);
 
     [ObservableProperty]
@@ -137,6 +140,7 @@ public sealed partial class CropEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(File));
         OnPropertyChanged(nameof(Position));
         OnPropertyChanged(nameof(IsCrop));
+        OnPropertyChanged(nameof(CanReset));
         OnPropertyChanged(nameof(CanGoPrevious));
         OnPropertyChanged(nameof(CanGoNext));
         PreviousCommand.NotifyCanExecuteChanged();
@@ -160,9 +164,10 @@ public sealed partial class CropEditorViewModel : ObservableObject
         Details = Image.Edits.Crop is not null && IsCrop ? fit + " · " + _l.Get("Editor_Manual") : fit;
 
         ResolutionWarning = null;
-        if (IsCrop && crop is { } c && ImageEditing.Resolution(c, Settings) is { IsLow: true } r)
+        // A padded canvas is printed at the print size too, so it is checked the same way.
+        if ((IsCrop ? crop : Plan.Pad?.Window) is { } c && ImageEditing.Resolution(c, Settings) is { IsLow: true } r)
         {
-            ResolutionWarning = _l.Format("Editor_LowResolution", r.Width, r.Height, r.NeededWidth, r.NeededHeight);
+            ResolutionWarning = _l.Format(IsCrop ? "Editor_LowResolution" : "Editor_LowResolutionPad", r.Width, r.Height, r.NeededWidth, r.NeededHeight);
         }
     }
 

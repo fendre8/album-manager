@@ -34,11 +34,21 @@ public static class ImageEditing
         return image.Edits with { Crop = plan.Rect, Fit = image.Edits.Fit is null or FitMode.Crop ? image.Edits.Fit : FitMode.Crop };
     }
 
-    /// <summary>Back to the automatic crop (REQ-CROP-07); the fit and rotation stay.</summary>
+    /// <summary>
+    /// Back to automatic (REQ-CROP-07): the planned crop and the default fit. The rotation
+    /// stays; it has its own buttons.
+    /// </summary>
     public static ImageEdits ResetCrop(ProjectImage image)
     {
         ArgumentNullException.ThrowIfNull(image);
-        return image.Edits with { Crop = null };
+        return image.Edits with { Crop = null, Fit = null };
+    }
+
+    /// <summary>Whether <see cref="ResetCrop"/> would change anything.</summary>
+    public static bool CanReset(ProjectImage image)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+        return image.Edits.Crop is not null || image.Edits.Fit is not null;
     }
 
     /// <summary>The fit mode; null follows the default (pad for screenshots, else the project's).</summary>

@@ -111,4 +111,5 @@
   <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Kép: {0}×{1} px · kitöltve: {2}×{3} px, a felesleg exportkor levágva</value></data>
   <data name="Editor_Manual" xml:space="preserve"><value>kézzel beállítva</value></data>
   <data name="Editor_LowResolution" xml:space="preserve"><value>A kivágás {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
+  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>A kitöltött kép {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
 </root>

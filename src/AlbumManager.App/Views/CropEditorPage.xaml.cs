@@ -34,7 +34,13 @@ public sealed partial class CropEditorPage : Page
     private FrameCorner? _corner;
     private bool _dragging;
 
-    public CropEditorPage() => InitializeComponent();
+    public CropEditorPage()
+    {
+        InitializeComponent();
+        // Focus set in OnNavigatedTo does not stick (the page is not in the tree yet), so the
+        // keys would do nothing until the first click.
+        Loaded += (_, _) => DispatcherQueue.TryEnqueue(() => StageHost.Focus(FocusState.Programmatic));
+    }
 
     public CropEditorViewModel ViewModel { get; private set; } = null!;
 
@@ -46,7 +52,6 @@ public sealed partial class CropEditorPage : Page
         ViewModel.PlanChanged += (_, _) => Draw();
         Bindings.Update();
         Draw();
-        StageHost.Focus(FocusState.Programmatic);
     }
 
     private void OnBack(object sender, RoutedEventArgs e)
@@ -180,25 +185,57 @@ public sealed partial class CropEditorPage : Page
             return;
         }
         var plan = ViewModel.Plan;
-        int step = Math.Max(1, (int)Math.Round(Math.Max(plan.Width, plan.Height) * (IsDown(VirtualKey.Shift) ? 0.05 : 0.005)));
+        int step = Step(plan, fast: IsDown(VirtualKey.Shift));
         CropRect? next = e.Key switch
         {
             VirtualKey.Left => CropFrame.Move(_frame, -step, 0, plan.Width, plan.Height),
             VirtualKey.Right => CropFrame.Move(_frame, step, 0, plan.Width, plan.Height),
             VirtualKey.Up => CropFrame.Move(_frame, 0, -step, plan.Width, plan.Height),
             VirtualKey.Down => CropFrame.Move(_frame, 0, step, plan.Width, plan.Height),
-            VirtualKey.Add or (VirtualKey)187 => CropFrame.Resize(_frame, _frame.Width + 2 * step, plan.Width, plan.Height, ViewModel.Settings.ToCropSettings()),
-            VirtualKey.Subtract or (VirtualKey)189 => CropFrame.Resize(_frame, _frame.Width - 2 * step, plan.Width, plan.Height, ViewModel.Settings.ToCropSettings()),
             _ => null,
         };
-        if (next is { } frame && frame != _frame)
+        Apply(next, e);
+    }
+
+    // + and - come from the typed character: the key that types "+" differs by layout
+    // (Shift+3 on a Hungarian keyboard, Shift+= on a US one, and the numpad on both).
+    private void OnStageCharacterReceived(UIElement sender, CharacterReceivedRoutedEventArgs e)
+    {
+        if (!ViewModel.IsCrop || IsDown(VirtualKey.Control))
+        {
+            return;
+        }
+        var plan = ViewModel.Plan;
+        int delta = e.Character switch
+        {
+            '+' or '=' => 2 * Step(plan, fast: false),
+            '-' or '\u2212' => -2 * Step(plan, fast: false),
+            _ => 0,
+        };
+        if (delta != 0)
+        {
+            Apply(CropFrame.Resize(_frame, _frame.Width + delta, plan.Width, plan.Height, ViewModel.Settings.ToCropSettings()), e);
+        }
+    }
+
+    // Shift speeds up the arrows only: on most layouts "+" itself needs Shift.
+    private static int Step(ImagePlan plan, bool fast) =>
+        Math.Max(1, (int)Math.Round(Math.Max(plan.Width, plan.Height) * (fast ? 0.05 : 0.005)));
+
+    private void Apply(CropRect? next, RoutedEventArgs e)
+    {
+        if (next is not { } frame)
+        {
+            return;
+        }
+        if (frame != _frame)
         {
             ViewModel.SetCrop(frame);
-            e.Handled = true;
         }
-        else if (next is not null)
+        switch (e)
         {
-            e.Handled = true;
+            case KeyRoutedEventArgs k: k.Handled = true; break;
+            case CharacterReceivedRoutedEventArgs c: c.Handled = true; break;
         }
     }
 

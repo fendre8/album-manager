@@ -85,6 +85,30 @@ public class ImageEditingTests
         Assert.Null(ImageEditing.SetFit(image, null).Fit);
     }
 
+    [Fact]
+    public void Reset_clears_the_crop_and_the_fit_but_keeps_the_rotation()
+    {
+        var image = Image(edits: new ImageEdits { Fit = FitMode.Pad, Crop = new CropRect(0, 0, 1500, 1000), Rotation = 90 });
+
+        var edits = ImageEditing.ResetCrop(image);
+
+        Assert.Equal(((CropRect?)null, (FitMode?)null, 90), (edits.Crop, edits.Fit, edits.Rotation));
+        Assert.True(ImageEditing.CanReset(image));
+        Assert.True(ImageEditing.CanReset(Image(edits: new ImageEdits { Fit = FitMode.Pad })));
+        Assert.False(ImageEditing.CanReset(Image(edits: new ImageEdits { Rotation = 90 })));
+        Assert.False(ImageEditing.CanReset(Image()));
+    }
+
+    [Theory]
+    [InlineData(60, 40, true)]        // 60×40 canvas
+    [InlineData(1600, 1258, false)]   // 1887×1258 canvas
+    public void Padded_images_get_the_low_resolution_flag_from_the_canvas(int w, int h, bool low)
+    {
+        var plan = ImagePlanner.Plan(Image(w, h, new ImageEdits { Fit = FitMode.Pad }), ProjectSettings.Default)!;
+
+        Assert.Equal(low, plan.Flags.HasFlag(CropFlags.LowResolution));
+    }
+
     [Theory]
     [InlineData(1800, 1200, false, 1772, 1181)]
     [InlineData(1700, 1133, true, 1772, 1181)]

@@ -46,7 +46,7 @@
 
         <!-- The stage: focusable, so the arrow keys move the frame (REQ-NF-06). -->
         <ContentControl x:Name="StageHost" x:Uid="EditorStage" Grid.Row="1" IsTabStop="True" UseSystemFocusVisuals="True"
-                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" KeyDown="OnStageKeyDown">
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" KeyDown="OnStageKeyDown" CharacterReceived="OnStageCharacterReceived">
             <Grid x:Name="Stage" Background="Transparent" SizeChanged="OnStageSizeChanged">
                 <Canvas x:Name="Board" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{ThemeResource ControlStrongFillColorDefaultBrush}">
                     <Image x:Name="Photo" Source="{x:Bind ViewModel.Preview, Mode=OneWay}" Stretch="Fill" />
@@ -91,7 +91,7 @@
                 </Button>
                 <ComboBox x:Uid="EditorFitComboBox" MinWidth="200" ItemsSource="{x:Bind ViewModel.Fits}" DisplayMemberPath="Text"
                           SelectedItem="{x:Bind ViewModel.SelectedFit, Mode=TwoWay}" VerticalAlignment="Center" />
-                <Button x:Uid="EditorResetButton" Command="{x:Bind ViewModel.ResetCropCommand}" IsEnabled="{x:Bind ViewModel.IsCrop, Mode=OneWay}">
+                <Button x:Uid="EditorResetButton" Command="{x:Bind ViewModel.ResetCropCommand}" IsEnabled="{x:Bind ViewModel.CanReset, Mode=OneWay}">
                     <Button.KeyboardAccelerators>
                         <KeyboardAccelerator Key="Number0" Modifiers="Control" />
                     </Button.KeyboardAccelerators>
