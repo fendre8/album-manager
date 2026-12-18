@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The main window reopens with its last size and maximized state; the
+  Faces toggle of the review grid is remembered.
 - Crop editor (Enter or double click in the grid): move and resize the
   frame with the ratio locked, by mouse and keyboard; rotate left/right;
   fit mode; reset to automatic; low-resolution warning (10×15 cm at
