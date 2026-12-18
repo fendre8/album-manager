@@ -22,6 +22,7 @@ are CC0. Regenerate them with `python tests/fixtures/generate_fixtures.py`
 | `faces_apollo11.jpg` | Apollo 11 crew portrait (NASA, S69-31739), **public domain**; from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg), scaled to 1600 px and saved without metadata. Three faces. | `YuNetFaceDetectorTests` |
 | `faces_apollo11.yunet-python.csv` | YuNet boxes of the reference script on that image (`spikes/ImagingSpike/yunet_reference.py`, model from `scripts/crop/models/`) | `YuNetFaceDetectorTests` |
 | `golden/crop-golden.csv` | 1590 crop cases from the reference `plan_crop` on synthetic inputs, made by `golden/generate_crop_golden.py` | `CropPlannerGoldenTests` |
+| `golden/pad-golden.csv`, `golden/trim-golden.csv` | canvas sizes (4000) and trim decisions on generated images (400) from the reference `pad23.py` / `trim23.py`, made by `golden/generate_pad_golden.py` | `PadPlannerGoldenTests` |
 | `png_named_jpg.jpg` | PNG content with a `.jpg` name | `MagickImageReaderTests`, `FolderScannerTests` |
 | `empty.jpg`, `not_an_image.jpg`, `notes.txt` | unreadable / unsupported files | `MagickImageReaderTests`, `FolderScannerTests` |
 
