@@ -22,8 +22,15 @@
             Grid.Row="1"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="True"
+            KeyboardAcceleratorPlacementMode="Hidden"
             PaneDisplayMode="LeftCompact"
             SelectionChanged="OnNavigationSelectionChanged">
+            <!-- Undo and redo from every page (REQ-PRJ-05); a focused text box keeps its own Ctrl+Z. -->
+            <NavigationView.KeyboardAccelerators>
+                <KeyboardAccelerator Key="Z" Modifiers="Control" Invoked="OnUndoInvoked" />
+                <KeyboardAccelerator Key="Y" Modifiers="Control" Invoked="OnRedoInvoked" />
+                <KeyboardAccelerator Key="Z" Modifiers="Control,Shift" Invoked="OnRedoInvoked" />
+            </NavigationView.KeyboardAccelerators>
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="NavHome" Tag="Home">
                     <NavigationViewItem.Icon>

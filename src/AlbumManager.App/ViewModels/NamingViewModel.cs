@@ -3,6 +3,7 @@ using System.Globalization;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
 using AlbumManager.Core.Localization;
+using AlbumManager.Core.Model;
 using AlbumManager.Core.Naming;
 using AlbumManager.Core.Planning;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -37,10 +38,19 @@ public sealed partial class NamingViewModel : ObservableObject
         _l = localizer;
         Filters = [.. Enum.GetValues<NamingFilter>().Select(f => new FilterChoice<NamingFilter>(f, _l.Get($"NamingFilter_{f}")))];
         SelectedFilter = Filters[0];
+        _project.EditsRestored += OnEditsRestored;
         Refresh();
     }
 
     public string Title => _project.Title;
+
+    /// <summary>The open project, for the undo and redo buttons.</summary>
+    public ProjectViewModel Project => _project;
+
+    /// <summary>Stops following undo and redo (the page is left).</summary>
+    public void Detach() => _project.EditsRestored -= OnEditsRestored;
+
+    private void OnEditsRestored(object? sender, EventArgs e) => Refresh();
 
     /// <summary>The rows that pass the filter, in file order.</summary>
     public ObservableCollection<NameRowViewModel> Rows { get; } = [];
@@ -157,7 +167,7 @@ public sealed partial class NamingViewModel : ObservableObject
             return;
         }
         DateError = null;
-        _project.UpdateNaming(_selection.Select(r => r.File), i => i.Edits with { Date = date });
+        _project.UpdateNaming(_selection.Select(r => r.File), EditKind.Date, i => i.Edits with { Date = date });
         Refresh();
     }
 
@@ -172,7 +182,7 @@ public sealed partial class NamingViewModel : ObservableObject
         {
             return;
         }
-        _project.UpdateNaming(suggested.Keys, i => i.Edits with { Date = suggested[i.File] });
+        _project.UpdateNaming(suggested.Keys, EditKind.Date, i => i.Edits with { Date = suggested[i.File] });
         Refresh();
     }
 
@@ -181,7 +191,7 @@ public sealed partial class NamingViewModel : ObservableObject
     private void ClearDate()
     {
         DateError = null;
-        _project.UpdateNaming(_selection.Select(r => r.File), i => i.Edits with { Date = null });
+        _project.UpdateNaming(_selection.Select(r => r.File), EditKind.Date, i => i.Edits with { Date = null });
         Refresh();
     }
 
@@ -203,7 +213,7 @@ public sealed partial class NamingViewModel : ObservableObject
             return;
         }
         string name = EditName.Trim();
-        _project.UpdateNaming([_selection[0].File], i => i.Edits with { Name = name });
+        _project.UpdateNaming([_selection[0].File], EditKind.Name, i => i.Edits with { Name = name });
         Refresh();
     }
 
@@ -214,7 +224,7 @@ public sealed partial class NamingViewModel : ObservableObject
         {
             return;
         }
-        _project.UpdateNaming([_selection[0].File], i => i.Edits with { Name = null });
+        _project.UpdateNaming([_selection[0].File], EditKind.Name, i => i.Edits with { Name = null });
         Refresh();
     }
 
@@ -278,7 +288,7 @@ public sealed partial class NamingViewModel : ObservableObject
 
     private void ApplyClockOffset(string camera, TimeSpan offset)
     {
-        _project.UpdateSettings(s => s.WithClockOffset(camera, offset));
+        _project.UpdateSettings(EditKind.ClockOffset, s => s.WithClockOffset(camera, offset));
         Refresh();
     }
 

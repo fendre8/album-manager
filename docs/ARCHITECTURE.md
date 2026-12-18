@@ -332,6 +332,17 @@ can be copied into a project.
 4. **Review/edit** in the UI; every edit is a command (undo/redo) that updates
    `edits` and triggers re-planning of that image (and of naming, for
    collisions).
+   - **`EditHistory`** (Core) records each edit as the changed images' `edits`
+     before and after (and the settings, for a clock correction), never the
+     analysis, which keeps arriving meanwhile. Undo puts the old edits back,
+     redo the new ones. A new edit clears redo, crop changes of one image
+     within a second merge into one step, and at most 200 steps are kept. The
+     history is not saved.
+   - Every edit goes through `ProjectViewModel.Commit`, which records it and
+     autosaves. A save takes the project state only once the previous save
+     has finished, so queued saves never write an older state over a newer
+     one. `ProjectFile.Save` writes a temporary file and replaces the project
+     file.
 5. **Export**: for each included image, decode at full resolution, apply
    orientation + rotation, crop or pad, convert colour, encode, write to a
    temporary name, then rename into place; write the report; verify.

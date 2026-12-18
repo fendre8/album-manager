@@ -171,4 +171,20 @@
   <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Set name</value></data>
   <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatic name</value></data>
   <data name="NamingNameManyHint.Text" xml:space="preserve"><value>A name can be set for one image at a time.</value></data>
+  <data name="UndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Undo</value></data>
+  <data name="RedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Redo</value></data>
+  <data name="Undo_Tooltip" xml:space="preserve"><value>Undo: {0} (Ctrl+Z)</value></data>
+  <data name="Undo_Nothing" xml:space="preserve"><value>Nothing to undo (Ctrl+Z)</value></data>
+  <data name="Redo_Tooltip" xml:space="preserve"><value>Redo: {0} (Ctrl+Y)</value></data>
+  <data name="Redo_Nothing" xml:space="preserve"><value>Nothing to redo (Ctrl+Y)</value></data>
+  <data name="Edit_OneImage" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Edit_Images" xml:space="preserve"><value>{0} – {1} images</value></data>
+  <data name="EditKind_Crop" xml:space="preserve"><value>crop</value></data>
+  <data name="EditKind_Rotation" xml:space="preserve"><value>rotation</value></data>
+  <data name="EditKind_Fit" xml:space="preserve"><value>fit</value></data>
+  <data name="EditKind_Reset" xml:space="preserve"><value>reset to automatic</value></data>
+  <data name="EditKind_Exclusion" xml:space="preserve"><value>exclude / include</value></data>
+  <data name="EditKind_Date" xml:space="preserve"><value>date</value></data>
+  <data name="EditKind_Name" xml:space="preserve"><value>name</value></data>
+  <data name="EditKind_ClockOffset" xml:space="preserve"><value>clock correction</value></data>
 </root>

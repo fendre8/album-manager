@@ -61,6 +61,14 @@
                       SelectedItem="{x:Bind ViewModel.SelectedFilter, Mode=TwoWay}" DisplayMemberPath="Text" />
             <TextBlock Text="{x:Bind ViewModel.ShownCount, Mode=OneWay}" VerticalAlignment="Bottom" Margin="0,0,0,6"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Button x:Uid="UndoButton" Command="{x:Bind ViewModel.Project.UndoCommand}" VerticalAlignment="Bottom"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.Project.UndoText, Mode=OneWay}">
+                <SymbolIcon Symbol="Undo" />
+            </Button>
+            <Button x:Uid="RedoButton" Command="{x:Bind ViewModel.Project.RedoCommand}" VerticalAlignment="Bottom"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.Project.RedoText, Mode=OneWay}">
+                <SymbolIcon Symbol="Redo" />
+            </Button>
         </StackPanel>
 
         <Grid Grid.Row="4" ColumnSpacing="16">

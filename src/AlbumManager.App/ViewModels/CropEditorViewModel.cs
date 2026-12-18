@@ -36,8 +36,15 @@ public sealed partial class CropEditorViewModel : ObservableObject
             new FilterChoice<FitMode?>(FitMode.Pad, _l.Get("Fit_Pad")),
             new FilterChoice<FitMode?>(FitMode.PadTrim, _l.Get("Fit_PadTrim")),
         ];
+        _project.EditsRestored += OnEditsRestored;
         Load();
     }
+
+    /// <summary>The open project, for the undo and redo buttons.</summary>
+    public ProjectViewModel Project => _project;
+
+    /// <summary>Stops following undo and redo (the page is left).</summary>
+    public void Detach() => _project.EditsRestored -= OnEditsRestored;
 
     /// <summary>Raised when the plan changed (the page redraws the frame).</summary>
     public event EventHandler? PlanChanged;
@@ -83,7 +90,7 @@ public sealed partial class CropEditorViewModel : ObservableObject
     {
         if (value is not null && value.Value != Image.Edits.Fit)
         {
-            Edit(i => ImageEditing.SetFit(i, value.Value));
+            Edit(EditKind.Fit, i => ImageEditing.SetFit(i, value.Value));
         }
     }
 
@@ -91,16 +98,16 @@ public sealed partial class CropEditorViewModel : ObservableObject
     public void ShowFrame(CropRect rect) => UpdateDetails(rect);
 
     /// <summary>Stores a frame the user set by mouse or keyboard.</summary>
-    public void SetCrop(CropRect rect) => Edit(i => ImageEditing.SetCrop(i, rect, Settings));
+    public void SetCrop(CropRect rect) => Edit(EditKind.Crop, i => ImageEditing.SetCrop(i, rect, Settings));
 
     [RelayCommand]
-    private void ResetCrop() => Edit(ImageEditing.ResetCrop);
+    private void ResetCrop() => Edit(EditKind.Reset, ImageEditing.ResetCrop);
 
     [RelayCommand]
-    private void RotateLeft() => Edit(i => ImageEditing.Rotate(i, -90));
+    private void RotateLeft() => Edit(EditKind.Rotation, i => ImageEditing.Rotate(i, -90));
 
     [RelayCommand]
-    private void RotateRight() => Edit(i => ImageEditing.Rotate(i, 90));
+    private void RotateRight() => Edit(EditKind.Rotation, i => ImageEditing.Rotate(i, 90));
 
     [RelayCommand]
     private void Previous()
@@ -122,10 +129,17 @@ public sealed partial class CropEditorViewModel : ObservableObject
         }
     }
 
-    private void Edit(Func<ProjectImage, ImageEdits> change)
+    private void Edit(EditKind kind, Func<ProjectImage, ImageEdits> change)
     {
         int before = Image.Edits.Rotation;
-        _project.UpdateEdits(File, change);
+        _project.UpdateEdits(File, kind, change);
+        Refresh(reloadPreview: _project.Project.Find(File)!.Edits.Rotation != before);
+    }
+
+    // An undo or redo may have changed this image (from here or from another view).
+    private void OnEditsRestored(object? sender, EventArgs e)
+    {
+        int before = Image.Edits.Rotation;
         Refresh(reloadPreview: _project.Project.Find(File)!.Edits.Rotation != before);
     }
 

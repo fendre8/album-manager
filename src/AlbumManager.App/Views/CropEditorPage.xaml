@@ -73,6 +73,14 @@
             <InfoBar x:Uid="EditorLowResolutionInfoBar" Severity="Warning" IsClosable="False"
                      IsOpen="{x:Bind ViewModel.HasResolutionWarning, Mode=OneWay}" Message="{x:Bind ViewModel.ResolutionWarning, Mode=OneWay}" />
             <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="UndoButton" Command="{x:Bind ViewModel.Project.UndoCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.UndoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Undo" />
+                </Button>
+                <Button x:Uid="RedoButton" Command="{x:Bind ViewModel.Project.RedoCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.RedoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Redo" />
+                </Button>
                 <Button x:Uid="EditorRotateLeftButton" Command="{x:Bind ViewModel.RotateLeftCommand}">
                     <Button.KeyboardAccelerators>
                         <KeyboardAccelerator Key="Left" Modifiers="Control" />
