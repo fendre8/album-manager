@@ -29,10 +29,6 @@
   <data name="ProjectErrorInfoBar.Title" xml:space="preserve"><value>Hiba történt</value></data>
   <data name="ProjectCancelAnalysisButton.Content" xml:space="preserve"><value>Megszakítás</value></data>
   <data name="ProjectStartAnalysisButton.Content" xml:space="preserve"><value>Elemzés</value></data>
-  <data name="ProjectColumnFile.Text" xml:space="preserve"><value>Fájl</value></data>
-  <data name="ProjectColumnKind.Text" xml:space="preserve"><value>Forrás</value></data>
-  <data name="ProjectColumnFaces.Text" xml:space="preserve"><value>Arcok</value></data>
-  <data name="ProjectColumnStatus.Text" xml:space="preserve"><value>Állapot</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>A projektfájl már nem létezik.</value></data>
   <data name="Error_ProjectNewerVersion" xml:space="preserve"><value>Ezt a projektet az Album Manager egy újabb verziója mentette. Frissítsd az alkalmazást a megnyitásához.</value></data>
   <data name="Error_ProjectCorrupt" xml:space="preserve"><value>A projektfájl sérült: {0}</value></data>
@@ -52,15 +48,42 @@
   <data name="Project_AnalysisDone" xml:space="preserve"><value>Minden kép elemezve.</value></data>
   <data name="Project_AnalysisPending" xml:space="preserve"><value>Még {0} kép elemzésre vár.</value></data>
   <data name="Project_Summary" xml:space="preserve"><value>{0} kép · {1} eltávolítva · {2} nem olvasható</value></data>
-  <data name="Project_Faces" xml:space="preserve"><value>{0}</value></data>
-  <data name="Project_FacesPending" xml:space="preserve"><value>…</value></data>
   <data name="Project_Created" xml:space="preserve"><value>Új projekt {0} képpel. Az elemzés a háttérben fut, közben dolgozhatsz.</value></data>
   <data name="Project_RescanChanges" xml:space="preserve"><value>A legutóbbi óta: {0} új, {1} módosult, {2} eltávolítva, {3} visszakerült.</value></data>
-  <data name="Status_Removed" xml:space="preserve"><value>Eltávolítva</value></data>
-  <data name="Status_Unreadable" xml:space="preserve"><value>Nem olvasható</value></data>
-  <data name="Status_Excluded" xml:space="preserve"><value>Kihagyva</value></data>
   <data name="Category_Camera" xml:space="preserve"><value>Fényképezőgép</value></data>
   <data name="Category_Screenshot" xml:space="preserve"><value>Képernyőkép</value></data>
   <data name="Category_Downloaded" xml:space="preserve"><value>Letöltött</value></data>
   <data name="Category_Unknown" xml:space="preserve"><value>Ismeretlen</value></data>
+  <data name="ReviewFilterComboBox.Header" xml:space="preserve"><value>Megjelenítés</value></data>
+  <data name="ReviewCategoryComboBox.Header" xml:space="preserve"><value>Forrás</value></data>
+  <data name="ReviewShowFacesButton.Content" xml:space="preserve"><value>Arcok</value></data>
+  <data name="ReviewShowFacesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>A felismert arcok mutatása</value></data>
+  <data name="ReviewToggleExcludedButton.Content" xml:space="preserve"><value>Kihagyás / visszavétel</value></data>
+  <data name="ReviewToggleExcludedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>A kijelölt képek kihagyása az exportból, vagy visszavétele (X). Semmi nem törlődik.</value></data>
+  <data name="ReviewGrid.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Képek</value></data>
+  <data name="Filter_All" xml:space="preserve"><value>Minden kép</value></data>
+  <data name="Filter_Problems" xml:space="preserve"><value>Átnézendő</value></data>
+  <data name="Filter_NoFace" xml:space="preserve"><value>Nincs arc</value></data>
+  <data name="Filter_FacesDontFit" xml:space="preserve"><value>Az arcok nem férnek be</value></data>
+  <data name="Filter_FaceAtEdge" xml:space="preserve"><value>Arc a szélén</value></data>
+  <data name="Filter_WrongOrientation" xml:space="preserve"><value>Rossz tájolás</value></data>
+  <data name="Filter_Manual" xml:space="preserve"><value>Kézzel módosított</value></data>
+  <data name="Filter_Excluded" xml:space="preserve"><value>Kihagyott</value></data>
+  <data name="Filter_Undated" xml:space="preserve"><value>Dátum nélküli</value></data>
+  <data name="Filter_Duplicates" xml:space="preserve"><value>Lehetséges duplikátumok</value></data>
+  <data name="Filter_Pending" xml:space="preserve"><value>Még nincs elemezve</value></data>
+  <data name="Category_All" xml:space="preserve"><value>Minden forrás</value></data>
+  <data name="Badge_Excluded" xml:space="preserve"><value>Kihagyva</value></data>
+  <data name="Badge_Pending" xml:space="preserve"><value>Elemzés…</value></data>
+  <data name="Badge_NoFace" xml:space="preserve"><value>Nincs arc</value></data>
+  <data name="Badge_FacesDontFit" xml:space="preserve"><value>Arcok nem férnek be</value></data>
+  <data name="Badge_FaceAtEdge" xml:space="preserve"><value>Arc a szélén</value></data>
+  <data name="Badge_WrongOrientation" xml:space="preserve"><value>Tájolás</value></data>
+  <data name="Badge_LowResolution" xml:space="preserve"><value>Kis felbontás</value></data>
+  <data name="Badge_Manual" xml:space="preserve"><value>Kézi</value></data>
+  <data name="Badge_Pad" xml:space="preserve"><value>Kitöltve</value></data>
+  <data name="Badge_PadTrim" xml:space="preserve"><value>Kitöltve, vágva</value></data>
+  <data name="Badge_Duplicate" xml:space="preserve"><value>Duplikátum?</value></data>
+  <data name="Badge_Undated" xml:space="preserve"><value>Nincs dátum</value></data>
+  <data name="Project_Shown" xml:space="preserve"><value>{0} / {1} látható</value></data>
 </root>

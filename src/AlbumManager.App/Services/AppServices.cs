@@ -5,6 +5,7 @@ using AlbumManager.Imaging.Decoding;
 using AlbumManager.Imaging.Faces;
 using AlbumManager.Imaging.Import;
 using AlbumManager.Imaging.Projects;
+using AlbumManager.Imaging.Thumbnails;
 
 namespace AlbumManager.App.Services;
 
@@ -24,6 +25,7 @@ public sealed class AppServices
         Reader = reader;
         ProjectLoader = new ProjectLoader(new FolderScanner(reader));
         // The face model is loaded on first use, not at startup.
+        Thumbnails = new ThumbnailCache(reader, Path.Combine(DataFolder, "thumbnails"));
         Shell = new ViewModels.ShellViewModel(this);
         _analysis = new(() => new AnalysisRunner(new ImageAnalyzer(reader, MergedFaceDetector.CreateDefault(new YuNetFaceDetector()))));
     }
@@ -40,6 +42,9 @@ public sealed class AppServices
     public ProjectLoader ProjectLoader { get; }
 
     public AnalysisRunner Analysis => _analysis.Value;
+
+    /// <summary>Review-grid previews, cached per user (never next to the photos).</summary>
+    public ThumbnailCache Thumbnails { get; }
 
     /// <summary>Which project is open.</summary>
     public ViewModels.ShellViewModel Shell { get; }

@@ -362,6 +362,44 @@ can be copied into a project.
 - **Pickers**: the Windows App SDK `Microsoft.Windows.Storage.Pickers`, which
   work unpackaged with the window's id.
 
+## Review grid
+
+- **Plans** (`Core/Planning/ImagePlanner`): nothing here is saved; it is
+  recomputed from the analysis, the edits and the settings.
+  - `Plan(image, settings)` gives the fit in effect: the image's own; else pad
+    for screenshots (REQ-CROP-05); else the project default.
+  - In crop mode it gives the crop window (manual or planned), the flags, and
+    the faces turned with the manual rotation (`FaceBox.Rotate`).
+  - In the pad modes it gives the padded canvas. The trim of `padTrim` needs
+    the full pixels, so it is decided at export; the grid shows the
+    untrimmed canvas.
+  - Before the analysis the crop is centred, and the face flags are left
+    out, so nothing says "no face" too early.
+  - `PlanAll(project)` also finds the duplicate groups (perceptual hash and
+    SHA-256, present images only) and the images without a capture date.
+    1500 images take well under a second.
+- **Thumbnails** (`Imaging/Thumbnails/ThumbnailCache`):
+  - 320 px JPEGs of the working image (EXIF orientation and manual rotation
+    applied), kept in `%LOCALAPPDATA%\AlbumManager\thumbnails`, never next to
+    the photos;
+  - the key is a hash of path + size + modification time + rotation;
+  - at most 4 decodes at once (JPEGs decode at 1/8 size);
+  - no clean-up yet.
+- **Grid** (`ProjectPage`, `ImageTileViewModel`):
+  - a virtualized `GridView`; thumbnails load only for realized tiles
+    (`ContainerContentChanging`);
+  - each tile is the canvas (the image, or the padded canvas) with four
+    shading rectangles outside the print window, the window's border, the
+    face boxes (toggled) and the badges;
+  - filters: needs a look, each flag, edited by hand, excluded, no date,
+    possible duplicates, not analysed yet; plus the source category;
+  - **X** (or the button) excludes the selected images, or takes them back
+    if all of them are excluded, and saves;
+  - arrow keys, Shift/Ctrl selection and screen-reader names (file name +
+    badges) come from the `GridView`.
+- The *low resolution* flag needs the print size of the export profile
+  (#21). Opening a tile in the crop editor is #18.
+
 ## Localization
 
 Windows App SDK resource files (`.resw`) under `Strings/<locale>/`, accessed
