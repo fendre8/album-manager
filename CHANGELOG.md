@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Imaging libraries decided after a spike on real photos (ADR-0004):
+  Magick.NET, MetadataExtractor, ONNX Runtime for YuNet, Windows FaceDetector.
 - CI: GitHub Actions build and test on Windows for every pull request and
   push to `main`, with a check that all locales have the same resource keys.
 - Solution skeleton: `AlbumManager.Core`, `AlbumManager.Imaging`, the WinUI 3
