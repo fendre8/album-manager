@@ -57,5 +57,18 @@ public sealed class UprightImage : IDisposable
         return gray.GetPixels().ToByteArray("R")!;
     }
 
+    /// <summary>Pixels as one luminance byte each at another size (Triangle filter).</summary>
+    public byte[] ToGray8(int width, int height)
+    {
+        using var gray = (MagickImage)Image.Clone();
+        if (width != Width || height != Height)
+        {
+            gray.FilterType = FilterType.Triangle;
+            gray.Resize(new MagickGeometry((uint)width, (uint)height) { IgnoreAspectRatio = true });
+        }
+        gray.Grayscale();
+        return gray.GetPixels().ToByteArray("R")!;
+    }
+
     public void Dispose() => Image.Dispose();
 }

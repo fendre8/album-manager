@@ -126,6 +126,25 @@ in the reference. Measured on 107 real photos against the Python run:
 The detector is thread-safe (one ONNX Runtime session); per-image parallelism
 belongs to the background analysis (#16).
 
+`WindowsFaceDetector` (`Windows.Media.FaceAnalysis`) is the second opinion, as
+`scripts/crop/winfaces.ps1`: grayscale, longer side ≤ 1600 px, score 1. It is
+created with `TryCreate`, which returns null where Windows has no detector;
+calls are serialized because the WinRT detector is not documented as
+thread-safe.
+
+`MergedFaceDetector.CreateDefault(yuNet)` runs YuNet and, where available, the
+Windows detector, and merges with `FaceMerger` (Core) exactly as `merge` in
+`crop23.py`: largest first, a box is kept if its IoU with every kept box is
+below 0.3, ties keep input order (YuNet before Windows). A failing second
+opinion is reported to a callback and skipped, so the result degrades to YuNet
+alone; YuNet's own errors are not hidden.
+
+Merged result on the same 107 photos against `crop23.merge` of the Python
+YuNet boxes and `winfaces.ps1`: 400 / 405 boxes matched, mean IoU 0.970,
+largest corner difference 1.9 %, same face count in 101 files. The Windows
+boxes differ a little because the script scales with WinRT and the app with
+ImageMagick. Cost: about 0.45 s more per photo than YuNet alone.
+
 ## Duplicates
 
 Only hints; the user decides what to exclude (REQ-IMP-06).

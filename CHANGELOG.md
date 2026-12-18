@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Windows built-in face detector as a second opinion and the merge step
+  (largest first, IoU < 0.3); degrades to YuNet alone where Windows has no
+  detector or it fails.
 - Face detection with YuNet on ONNX Runtime at two scales (1280 and 2560 px),
   boxes as fractions of the upright image; the model ships with the app (MIT).
 - Duplicate hints: SHA-256 for identical files, a 64-bit perceptual hash
