@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using AlbumManager.App.Services;
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Import;
 using AlbumManager.Core.Localization;
 using AlbumManager.Core.Model;
@@ -142,6 +143,20 @@ public sealed partial class ProjectViewModel : ObservableObject
         Commit(kind, p => p with { Settings = change(p.Settings) });
         RefreshTiles([], hints: true);
         ApplyFilter();
+    }
+
+    /// <summary>
+    /// Copies an export profile into the project (REQ-EXP-01): the crops are planned for its
+    /// ratio and the resolution warning uses its print size. With <paramref name="resetManualCrops"/>
+    /// the manual crops it would refit go back to automatic. One undo step; saved.
+    /// </summary>
+    public void ApplyExportProfile(ExportProfile profile, bool resetManualCrops)
+    {
+        Commit(EditKind.ExportProfile, p => ExportProfileChange.Apply(p, profile, resetManualCrops));
+        RefreshTiles([], hints: true);
+        ApplyFilter();
+        UpdateStatus();
+        EditsRestored?.Invoke(this, EventArgs.Empty);
     }
 
     // ---- Undo and redo (REQ-PRJ-05) ----

@@ -71,5 +71,10 @@ public sealed class UserSettingsStore(string path)
             Language = AppLanguages.Normalize(settings.Language),
             RecentProjects = (settings.RecentProjects ?? []).Where(p => !string.IsNullOrWhiteSpace(p)).Take(UserSettings.MaxRecentProjects).ToList(),
             Window = settings.Window is { IsUsable: true } window ? window : null,
+            // Broken or repeated profiles from a hand edit are left out; the first of a name wins.
+            ExportProfiles = (settings.ExportProfiles ?? [])
+                .Where(p => p is not null && p.Check() == Export.ExportProfileProblem.None)
+                .DistinctBy(p => p.Name.Trim().ToUpperInvariant())
+                .ToList(),
         };
 }

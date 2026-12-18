@@ -8,6 +8,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Export profiles on a new Export page: presets 10×15 (3:2), 13×18 (7:5) and
+  15×20 (4:3) at 300 DPI, or a custom print size, ratio and DPI; JPEG quality,
+  chroma subsampling, colour space, padding colour and EXIF/GPS options. The
+  profile is saved in the project; the crops follow its ratio and the
+  low-resolution warning its print size. A new ratio asks what to do with
+  manual crops (fit or reset to automatic). Profiles can be saved for the
+  user and picked in any project.
 - Undo and redo of every manual edit (crop, rotation, fit, reset, exclusion,
   date, name, camera clock correction) with Ctrl+Z / Ctrl+Y (or
   Ctrl+Shift+Z) and buttons on the review, naming and crop editor pages;

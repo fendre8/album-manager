@@ -27,6 +27,7 @@ public sealed partial class MainWindow : Window
         {
             NavProject.IsEnabled = true;
             NavNaming.IsEnabled = true;
+            NavExport.IsEnabled = true;
             string title = $"{_shell.Project!.Title} – {App.Current.Services.Localizer.Get("AppDisplayName")}";
             Title = title;
             AppTitleText.Text = title;
@@ -123,6 +124,7 @@ public sealed partial class MainWindow : Window
             {
                 "Project" => typeof(ProjectPage),
                 "Naming" => typeof(NamingPage),
+                "Export" => typeof(ExportPage),
                 _ => typeof(HomePage),
             };
         if (ContentFrame.CurrentSourcePageType != page)

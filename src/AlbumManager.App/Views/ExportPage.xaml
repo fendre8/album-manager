@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AlbumManager.App.Views.ExportPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:AlbumManager.App.ViewModels"
+    xmlns:local="using:AlbumManager.App.Views">
+    <Page.Resources>
+        <Style x:Key="SectionHeader" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+            <Setter Property="Margin" Value="0,16,0,4" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Padding="32,24" Spacing="8" MaxWidth="760" HorizontalAlignment="Left">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2">
+                    <TextBlock x:Uid="ExportTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.Title}" Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{x:Bind ViewModel.CurrentText, Mode=OneWay}" Style="{StaticResource BodyTextBlockStyle}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" x:Uid="UndoButton" Command="{x:Bind ViewModel.Project.UndoCommand}" VerticalAlignment="Bottom"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.UndoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Undo" />
+                </Button>
+                <Button Grid.Column="2" x:Uid="RedoButton" Command="{x:Bind ViewModel.Project.RedoCommand}" VerticalAlignment="Bottom"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.RedoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Redo" />
+                </Button>
+            </Grid>
+
+            <!-- A preset or a saved profile fills in every value below. -->
+            <TextBlock x:Uid="ExportProfileHeader" Style="{StaticResource SectionHeader}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox x:Name="ProfileBox" x:Uid="ExportProfileComboBox" MinWidth="300" ItemsSource="{x:Bind ViewModel.Profiles}"
+                          SelectedItem="{x:Bind ViewModel.SelectedProfile, Mode=TwoWay}" DisplayMemberPath="Text" />
+                <Button x:Uid="ExportDeleteProfileButton" Command="{x:Bind ViewModel.DeleteProfileCommand}" VerticalAlignment="Bottom" />
+            </StackPanel>
+
+            <!-- The print size and DPI drive the crop ratio and the low-resolution warning. -->
+            <TextBlock x:Uid="ExportSizeHeader" Style="{StaticResource SectionHeader}" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <NumberBox x:Uid="ExportShortBox" Width="120" Value="{x:Bind ViewModel.PrintShortCm, Mode=TwoWay}" Minimum="1" Maximum="200" SmallChange="0.5" />
+                <NumberBox x:Uid="ExportLongBox" Width="120" Value="{x:Bind ViewModel.PrintLongCm, Mode=TwoWay}" Minimum="1" Maximum="200" SmallChange="0.5" />
+                <NumberBox x:Uid="ExportDpiBox" Width="120" Value="{x:Bind ViewModel.Dpi, Mode=TwoWay}" Minimum="72" Maximum="1200"
+                           SpinButtonPlacementMode="Compact" SmallChange="50" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <NumberBox x:Uid="ExportAspectShortBox" Width="120" Value="{x:Bind ViewModel.AspectShort, Mode=TwoWay}" Minimum="1" Maximum="100" />
+                <NumberBox x:Uid="ExportAspectLongBox" Width="120" Value="{x:Bind ViewModel.AspectLong, Mode=TwoWay}" Minimum="1" Maximum="100" />
+            </StackPanel>
+            <TextBlock x:Uid="ExportAspectHint" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.PixelsText, Mode=OneWay}" TextWrapping="Wrap" />
+
+            <!-- The file written for each image. -->
+            <TextBlock x:Uid="ExportFileHeader" Style="{StaticResource SectionHeader}" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox x:Uid="ExportFormatComboBox" MinWidth="250" ItemsSource="{x:Bind ViewModel.Formats}"
+                          SelectedItem="{x:Bind ViewModel.SelectedFormat, Mode=TwoWay}" DisplayMemberPath="Text" />
+                <NumberBox x:Uid="ExportQualityBox" Width="120" Value="{x:Bind ViewModel.JpegQuality, Mode=TwoWay}" Minimum="1" Maximum="100"
+                           SpinButtonPlacementMode="Compact" />
+                <ComboBox x:Uid="ExportChromaComboBox" MinWidth="200" ItemsSource="{x:Bind ViewModel.Chromas}"
+                          SelectedItem="{x:Bind ViewModel.SelectedChroma, Mode=TwoWay}" DisplayMemberPath="Text" />
+            </StackPanel>
+            <ComboBox x:Uid="ExportColorSpaceComboBox" MinWidth="250" ItemsSource="{x:Bind ViewModel.ColorSpaces}"
+                      SelectedItem="{x:Bind ViewModel.SelectedColorSpace, Mode=TwoWay}" DisplayMemberPath="Text" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox x:Uid="ExportPadComboBox" MinWidth="250" ItemsSource="{x:Bind ViewModel.PadColors}"
+                          SelectedItem="{x:Bind ViewModel.SelectedPadColor, Mode=TwoWay}" DisplayMemberPath="Text" />
+                <TextBox x:Uid="ExportPadColorBox" Width="120" Text="{x:Bind ViewModel.CustomPadColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="{x:Bind ViewModel.IsCustomPad, Mode=OneWay}" VerticalAlignment="Bottom" />
+                <Border Width="32" Height="32" CornerRadius="4" VerticalAlignment="Bottom" BorderThickness="1"
+                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                        Background="{x:Bind local:ExportPage.Swatch(ViewModel.SelectedPadColor, ViewModel.CustomPadColor), Mode=OneWay}" />
+            </StackPanel>
+            <TextBlock x:Uid="ExportPadHint" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <TextBlock x:Uid="ExportMetadataHeader" Style="{StaticResource SectionHeader}" />
+            <CheckBox x:Uid="ExportKeepExifCheckBox" IsChecked="{x:Bind ViewModel.KeepExif, Mode=TwoWay}" />
+            <CheckBox x:Uid="ExportStripGpsCheckBox" IsChecked="{x:Bind ViewModel.StripGps, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.KeepExif, Mode=OneWay}" Margin="28,0,0,0" />
+
+            <InfoBar Severity="Error" IsClosable="False" Margin="0,12,0,0"
+                     IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Message="{x:Bind ViewModel.Problem, Mode=OneWay}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                <Button x:Uid="ExportApplyButton" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.ApplyCommand}" />
+                <Button x:Uid="ExportRevertButton" Command="{x:Bind ViewModel.RevertCommand}" />
+            </StackPanel>
+
+            <!-- Saved for the user; any project can then pick it. -->
+            <TextBlock x:Uid="ExportSaveHeader" Style="{StaticResource SectionHeader}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox x:Uid="ExportNameBox" Width="300" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button x:Uid="ExportSaveProfileButton" Command="{x:Bind ViewModel.SaveProfileCommand}" VerticalAlignment="Bottom" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

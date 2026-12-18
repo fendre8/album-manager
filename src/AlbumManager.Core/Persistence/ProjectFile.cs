@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using AlbumManager.Core.Duplicates;
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Faces;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
@@ -128,6 +129,8 @@ public static partial class ProjectFile
             ClockOffsets = p.Settings.ClockOffsets.OrderBy(kv => kv.Key, StringComparer.Ordinal)
                 .ToDictionary(kv => kv.Key, kv => FormatOffset(kv.Value)),
             UndatedPolicy = p.Settings.Undated,
+            // The crops follow Aspect, so the saved profile carries the same ratio.
+            Export = p.Settings.Export with { Aspect = p.Settings.Aspect },
         },
         Images = p.Images.Select(ToDto).ToList(),
     };
@@ -190,6 +193,12 @@ public static partial class ProjectFile
             ClockOffsets = (s.ClockOffsets ?? []).ToDictionary(kv => kv.Key, kv => ParseOffset(kv.Value), StringComparer.OrdinalIgnoreCase),
             Undated = s.UndatedPolicy ?? UndatedPolicy.KeepOriginalName,
         };
+        // Files from before export profiles: the default profile with the project's ratio.
+        settings = settings.WithExport(s.Export ?? ExportProfile.Default with
+        {
+            Aspect = settings.Aspect,
+            Name = settings.Aspect == AspectRatio.Default ? ExportProfile.Default.Name : settings.Aspect.ToString(),
+        });
 
         var images = new List<ProjectImage>();
         var seen = new HashSet<string>(SourcePath.Comparer);
@@ -299,6 +308,7 @@ public static partial class ProjectFile
         public List<PatternDto>? DatePatterns { get; set; }
         public Dictionary<string, string>? ClockOffsets { get; set; }
         public UndatedPolicy? UndatedPolicy { get; set; }
+        public ExportProfile? Export { get; set; }
     }
 
     internal sealed class PatternDto

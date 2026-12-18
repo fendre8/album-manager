@@ -200,8 +200,8 @@ the limit of what is caught; mirrored copies are not.
 - **`ProjectNaming`** (Planning) runs the above over a project: the exported
   images (present, not excluded) with their dates, names and camera keys;
   `Check` plans a typed manual name before it is stored; `Cameras` lists the
-  cameras with their corrections. Names end in `.jpg` until export profiles
-  (#21). `ClockOffsetText` and `ManualDate` read what the naming view types.
+  cameras with their corrections. Names end in `.jpg`, or `.png` for a padded
+  PNG source when the export profile keeps PNG. `ClockOffsetText` and `ManualDate` read what the naming view types.
 
 Golden: `tests/fixtures/golden/naming-golden.csv`, 300 synthetic folders run
 through `plan.py` itself (1640 names, 559 with suffixes), all reproduced.
@@ -236,8 +236,8 @@ left out.
     "defaultFit": "crop",               // crop | pad | padTrim
     "datePatterns": [ { "name": "Trip", "pattern": "^trip_(?<year>\\d{4})…" } ],
     "clockOffsets": { "Canon EOS 600D": "-01:00:00" },
-    "undatedPolicy": "keepOriginalName" // keepOriginalName | exclude
-    // "exportProfile": added with the export (#21)
+    "undatedPolicy": "keepOriginalName", // keepOriginalName | exclude
+    "export": { "name": "10×15", "aspect": [3, 2], … } // see "Export profile"
   },
   "images": [
     {
@@ -306,19 +306,37 @@ Implementation (`AlbumManager.Core`):
 
 ```jsonc
 {
-  "name": "10×15 lab",
+  "name": "10×15",
   "aspect": [3, 2],                     // long:short; applied per image orientation
-  "printSize": { "longMm": 152, "shortMm": 102 }, "dpi": 300,
-  "format": "jpeg", "jpegQuality": 95, "chroma": "444",   // or "keepPng"
+  "printSize": { "longMm": 150, "shortMm": 100 }, "dpi": 300,
+  "format": "jpeg",                     // jpeg | keepPng (padded PNG sources stay PNG)
+  "jpegQuality": 95, "chroma": "444",   // 444 | 420
   "colorSpace": "srgb",                 // srgb | keepEmbedded
   "padColor": "#000000",
-  "metadata": { "keepExif": true, "stripGps": false },
-  "outputFolder": "..."
+  "metadata": { "keepExif": true, "stripGps": false }
 }
 ```
 
-Built-in presets ship with the app; user profiles are stored per user and
-can be copied into a project.
+- `Export/ExportProfile` (Core) holds these values and `ExportProfileConverter`
+  reads and writes them in this shape. A hand-edited value that cannot be read
+  takes the default and numbers are kept in range, so a profile always loads.
+  `MinimumPixels` is the print size at the DPI (1772×1181 for 10×15 cm at
+  300 DPI), which drives the low-resolution warning.
+- `ExportPresets.BuiltIn`: 10×15 (3:2), 13×18 (7:5) and 15×20 (4:3) at
+  300 DPI (ADR-0006). The ratio of a custom size is proposed from it
+  (`RatioOf`, small whole numbers within 2 %) and can be changed on its own.
+- The project keeps its own copy in `settings.export`;
+  `ProjectSettings.WithExport` sets it together with the crop ratio
+  (`aspect`) and the minimum pixels. Project files from before profiles get
+  the default profile with their own ratio.
+- `Planning/ExportProfileChange`: automatic crops are planned, not saved, so a
+  new ratio re-plans them by itself. A manual crop keeps its centre and is
+  fitted to the new ratio; the images this affects are named first, and the
+  user can fit them or reset them to automatic. Applying is one undo step.
+- The user's own profiles are saved in the user settings
+  (`exportProfiles`) and copied into a project when applied; deleting one
+  leaves the projects' copies alone. The output folder comes with the export
+  itself (#22).
 
 ## Processing pipeline
 
@@ -414,9 +432,9 @@ can be copied into a project.
     if all of them are excluded, and saves;
   - arrow keys, Shift/Ctrl selection and screen-reader names (file name +
     badges) come from the `GridView`.
-- The *low resolution* flag uses `ProjectSettings.MinimumPixels`. Until
-  export profiles exist (#21) this is 10×15 cm at 300 DPI (1772×1181 px), and
-  it is not saved yet.
+- The *low resolution* flag uses `ProjectSettings.MinimumPixels`: the print
+  size of the project's export profile at its DPI (1772×1181 px for 10×15 cm
+  at 300 DPI).
 - **Enter** or a double click opens the crop editor on the image. The grid
   page is cached, so going back keeps its scroll position and selection.
 

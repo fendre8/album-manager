@@ -13,6 +13,7 @@ public enum EditKind
     Date,
     Name,
     ClockOffset,
+    ExportProfile,
 }
 
 /// <summary>

@@ -1,4 +1,5 @@
 using AlbumManager.Core.Duplicates;
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Faces;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
@@ -69,7 +70,11 @@ public sealed record DatePattern(string Name, string Pattern);
 /// <summary>Project-wide settings.</summary>
 public sealed record ProjectSettings
 {
+    /// <summary>The print ratio the crops are planned for; follows <see cref="Export"/> (set both with <see cref="WithExport"/>).</summary>
     public AspectRatio Aspect { get; init; } = AspectRatio.Default;
+
+    /// <summary>The project's copy of an export profile (REQ-EXP-01): print size, format, colours, metadata.</summary>
+    public ExportProfile Export { get; init; } = ExportProfile.Default;
 
     public bool SquareAsLandscape { get; init; } = true;
 
@@ -84,15 +89,22 @@ public sealed record ProjectSettings
     public UndatedPolicy Undated { get; init; } = UndatedPolicy.KeepOriginalName;
 
     /// <summary>
-    /// Pixels the print needs as (long side, short side), for the low-resolution warning.
-    /// Until export profiles exist (#21) this is 10×15 cm at 300 DPI; not saved yet.
+    /// Pixels the print needs as (long side, short side), for the low-resolution warning: the
+    /// export profile's print size at its DPI (not saved; it follows the profile).
     /// </summary>
     public (int LongSide, int ShortSide)? MinimumPixels { get; init; } = DefaultMinimumPixels;
 
     /// <summary>10×15 cm (150×100 mm) at 300 DPI.</summary>
-    public static (int LongSide, int ShortSide) DefaultMinimumPixels { get; } = (1772, 1181);
+    public static (int LongSide, int ShortSide) DefaultMinimumPixels { get; } = ExportProfile.Default.MinimumPixels;
 
     public static ProjectSettings Default { get; } = new();
+
+    /// <summary>These settings with <paramref name="profile"/> copied in: its ratio and print size drive the crops and the low-resolution warning.</summary>
+    public ProjectSettings WithExport(ExportProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        return this with { Export = profile, Aspect = profile.Aspect, MinimumPixels = profile.MinimumPixels };
+    }
 
     public CropSettings ToCropSettings() => new() { Aspect = Aspect, SquareAsLandscape = SquareAsLandscape, MinimumPixels = MinimumPixels };
 
