@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Folder scan (`FolderScanner`): NFC relative paths, file identity (size,
+  time, SHA-256 on demand), source category (camera, screenshot, downloaded,
+  unknown), unsupported and unreadable files listed with the reason.
 - Image reading (`IImageReader`): JPEG, PNG and HEIC metadata and upright
   pixels at full or working size, EXIF/XMP capture dates with offsets, ICC
   profile names, errors as results; self-made test fixtures.
