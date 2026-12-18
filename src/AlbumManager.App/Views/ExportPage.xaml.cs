@@ -13,14 +13,16 @@ public sealed partial class ExportPage : Page
     public ExportPage()
     {
         var project = App.Current.Services.Shell.Project ?? throw new InvalidOperationException("No project is open.");
-        ViewModel = new ExportViewModel(project, App.Current.Services)
-        {
-            AskAboutManualCrops = AskAboutManualCropsAsync,
-            ConfirmReplace = name => ConfirmAsync("ExportReplace_Title", "ExportReplace_Text", "ExportReplace_Replace", name),
-            ConfirmDelete = name => ConfirmAsync("ExportDelete_Title", "ExportDelete_Text", "ExportDelete_Delete", name),
-        };
+        // Kept by the project: an export goes on while other pages are open.
+        ViewModel = project.Export;
+        ViewModel.AskAboutManualCrops = AskAboutManualCropsAsync;
+        ViewModel.ConfirmReplace = name => ConfirmAsync("ExportReplace_Title", "ExportReplace_Text", "ExportReplace_Replace", name);
+        ViewModel.ConfirmDelete = name => ConfirmAsync("ExportDelete_Title", "ExportDelete_Text", "ExportDelete_Delete", name);
+        ViewModel.AskAboutExisting = AskAboutExistingAsync;
+        ViewModel.PickFolder = () => App.Current.Services.Pickers.PickFolderAsync();
         InitializeComponent();
-        Unloaded += (_, _) => ViewModel.Detach();
+        // Names, dates and exclusions may have changed on the other pages.
+        Loaded += (_, _) => ViewModel.RefreshBatch();
     }
 
     public ExportViewModel ViewModel { get; }
@@ -33,6 +35,9 @@ public sealed partial class ExportPage : Page
             ? new SolidColorBrush(ColorHelper.FromArgb(255, c.R, c.G, c.B))
             : new SolidColorBrush(Colors.Transparent);
     }
+
+    public static InfoBarSeverity ResultSeverity(bool isError, bool cancelled) =>
+        isError ? InfoBarSeverity.Warning : cancelled ? InfoBarSeverity.Informational : InfoBarSeverity.Success;
 
     // A new ratio refits manual crops (keeping their centre), which may cut what the user chose.
     private async Task<ManualCropChoice> AskAboutManualCropsAsync(IReadOnlyList<string> files)
@@ -54,6 +59,28 @@ public sealed partial class ExportPage : Page
             ContentDialogResult.Primary => ManualCropChoice.Refit,
             ContentDialogResult.Secondary => ManualCropChoice.Reset,
             _ => ManualCropChoice.Cancel,
+        };
+    }
+
+    // REQ-EXP-02: an existing output is never replaced without a yes.
+    private async Task<ExistingChoice> AskAboutExistingAsync(int count)
+    {
+        var l = App.Current.Services.Localizer;
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = l.Get("ExportExisting_Title"),
+            Content = new TextBlock { Text = l.Format("ExportExisting_Text", count), TextWrapping = TextWrapping.Wrap },
+            PrimaryButtonText = l.Get("ExportExisting_Keep"),
+            SecondaryButtonText = l.Get("ExportExisting_Replace"),
+            CloseButtonText = l.Get("Dialog_Cancel"),
+            DefaultButton = ContentDialogButton.Primary,
+        };
+        return await dialog.ShowAsync() switch
+        {
+            ContentDialogResult.Primary => ExistingChoice.Keep,
+            ContentDialogResult.Secondary => ExistingChoice.Replace,
+            _ => ExistingChoice.Cancel,
         };
     }
 

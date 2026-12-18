@@ -131,6 +131,7 @@ public static partial class ProjectFile
             UndatedPolicy = p.Settings.Undated,
             // The crops follow Aspect, so the saved profile carries the same ratio.
             Export = p.Settings.Export with { Aspect = p.Settings.Aspect },
+            OutputFolder = p.Settings.OutputFolder is { Length: > 0 } output ? StoreFolder(output, projectFilePath) : null,
         },
         Images = p.Images.Select(ToDto).ToList(),
     };
@@ -192,6 +193,7 @@ public static partial class ProjectFile
             DatePatterns = (s.DatePatterns ?? []).Select(p => new DatePattern(p.Name ?? "", p.Pattern ?? "")).ToList(),
             ClockOffsets = (s.ClockOffsets ?? []).ToDictionary(kv => kv.Key, kv => ParseOffset(kv.Value), StringComparer.OrdinalIgnoreCase),
             Undated = s.UndatedPolicy ?? UndatedPolicy.KeepOriginalName,
+            OutputFolder = string.IsNullOrWhiteSpace(s.OutputFolder) ? null : ResolveFolder(s.OutputFolder, projectFilePath),
         };
         // Files from before export profiles: the default profile with the project's ratio.
         settings = settings.WithExport(s.Export ?? ExportProfile.Default with
@@ -309,6 +311,7 @@ public static partial class ProjectFile
         public Dictionary<string, string>? ClockOffsets { get; set; }
         public UndatedPolicy? UndatedPolicy { get; set; }
         public ExportProfile? Export { get; set; }
+        public string? OutputFolder { get; set; }
     }
 
     internal sealed class PatternDto

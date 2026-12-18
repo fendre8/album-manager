@@ -99,6 +99,21 @@ public sealed class ProjectFileTests : IDisposable
     }
 
     [Fact]
+    public void The_output_folder_is_stored_relative_to_the_project_file()
+    {
+        string output = Path.Combine(_root, "Prints");
+        var project = new Project { SourceFolder = Source, Settings = new ProjectSettings { OutputFolder = output }, Images = [Image("a.jpg")] };
+
+        ProjectFile.Save(project, FilePath);
+        var json = JsonNode.Parse(File.ReadAllText(FilePath))!;
+
+        Assert.Equal("../../Prints", (string)json["settings"]!["outputFolder"]!);
+        Assert.Equal(output, ProjectFile.Load(FilePath).Settings.OutputFolder);
+        ProjectFile.Save(project with { Settings = new ProjectSettings() }, FilePath);
+        Assert.Null(JsonNode.Parse(File.ReadAllText(FilePath))!["settings"]!["outputFolder"]);
+    }
+
+    [Fact]
     public void A_file_without_a_profile_gets_the_default_with_its_own_ratio()
     {
         ProjectFile.Save(new Project { SourceFolder = Source, Images = [Image("a.jpg")] }, FilePath);

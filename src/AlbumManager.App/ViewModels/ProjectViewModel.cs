@@ -315,8 +315,17 @@ public sealed partial class ProjectViewModel : ObservableObject
     private void CancelAnalysis() => _analysisCancel?.Cancel();
 
     /// <summary>Stops the analysis, waits for the images in progress and saves.</summary>
+    /// <summary>The export settings and the export itself; kept while the project is open, so leaving the page does not stop an export.</summary>
+    public ExportViewModel Export => _export ??= new ExportViewModel(this, _services);
+
+    private ExportViewModel? _export;
+
     public async Task CloseAsync()
     {
+        if (_export is { } export)
+        {
+            await export.StopAsync();
+        }
         _analysisCancel?.Cancel();
         try
         {

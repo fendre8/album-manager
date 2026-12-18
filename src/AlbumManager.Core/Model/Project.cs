@@ -76,6 +76,9 @@ public sealed record ProjectSettings
     /// <summary>The project's copy of an export profile (REQ-EXP-01): print size, format, colours, metadata.</summary>
     public ExportProfile Export { get; init; } = ExportProfile.Default;
 
+    /// <summary>Where the export writes (REQ-EXP-02), as a full path; null: <c>_album-manager\export</c> in the photo folder.</summary>
+    public string? OutputFolder { get; init; }
+
     public bool SquareAsLandscape { get; init; } = true;
 
     /// <summary>The fit mode of images without their own.</summary>

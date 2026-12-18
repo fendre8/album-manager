@@ -335,8 +335,7 @@ Implementation (`AlbumManager.Core`):
   user can fit them or reset them to automatic. Applying is one undo step.
 - The user's own profiles are saved in the user settings
   (`exportProfiles`) and copied into a project when applied; deleting one
-  leaves the projects' copies alone. The output folder comes with the export
-  itself (#22).
+  leaves the projects' copies alone.
 
 ## Processing pipeline
 
@@ -364,6 +363,38 @@ Implementation (`AlbumManager.Core`):
 5. **Export**: for each included image, decode at full resolution, apply
    orientation + rotation, crop or pad, convert colour, encode, write to a
    temporary name, then rename into place; write the report; verify.
+   - **`Export/ExportPlanner`** (Core) turns the project into an
+     `ExportBatch`: one `ExportJob` per exportable image (source path, output
+     name, rotation, plan, whether the output exists) and the images left out
+     with the reason (undated with the exclude policy, an invalid manual name,
+     no metadata).
+   - The output folder is `settings.outputFolder` (stored relative to the
+     project file, like the source folder), else `_album-manager\export` in
+     the photo folder, which scans skip. Any other folder in the photo folder
+     is refused, since a rescan would take the outputs for new photos.
+   - **`Imaging/Export/ImageExporter`** writes one image with Magick.NET:
+     - decode at full resolution, auto-orient, apply the manual rotation;
+     - check the size against the plan (a photo changed since the scan fails);
+     - cut the planned crop, or extend to the pad canvas in the padding
+       colour (pad-trim decides its window from the full pixels with
+       `PadPlanner.Trim`); transparency becomes white for crops and the
+       padding colour for padded images;
+     - convert to sRGB when the source has another ICC profile or is CMYK;
+     - keep EXIF with orientation 1, the new pixel size and no thumbnail,
+       remove the GPS tags on request, drop XMP (it can repeat the
+       orientation and the position);
+     - encode at 8 bits (JPEG quality and chroma from the profile, or PNG),
+       never resampling (REQ-CROP-04);
+     - write `~<name>.<random>.albumtmp`, give it the source's modification
+       time, and rename it into place; an existing output is replaced only
+       when the user said so.
+   - **`ExportRunner`** runs the jobs in the background, a few at a time
+     (full-resolution pixels are large), with progress and cancel. A
+     cancelled image leaves no file, and leftover temporary files from a
+     crash are swept at the next start.
+   - The Export page keeps its view model on the project
+     (`ProjectViewModel.Export`), so an export goes on while other pages are
+     open; closing the project cancels it and waits.
 
 ## App shell and background analysis
 

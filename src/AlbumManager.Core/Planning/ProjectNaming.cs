@@ -37,7 +37,7 @@ public static class ProjectNaming
             image.File,
             Path.GetFileName(image.File),
             // .jpg, or .png for a padded PNG source when the export profile keeps PNG.
-            project.Settings.Export.OutputExtension(image.File, image.Edits.Fit ?? project.Settings.DefaultFit),
+            project.Settings.Export.OutputExtension(image.File, ImagePlanner.FitOf(image, project.Settings)),
             dates[n],
             @override is { } o && SourcePath.Comparer.Equals(o.File, image.File) ? o.Name : image.Edits.Name)).ToList();
         var names = NamePlanner.Plan(requests, naming.Undated);
