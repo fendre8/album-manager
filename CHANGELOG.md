@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Image reading (`IImageReader`): JPEG, PNG and HEIC metadata and upright
+  pixels at full or working size, EXIF/XMP capture dates with offsets, ICC
+  profile names, errors as results; self-made test fixtures.
 - Localization: `ILocalizer`, a Settings page to choose the UI language
   (Windows setting, Magyar, English) with restart, user settings stored in
   `%LOCALAPPDATA%\AlbumManager\settings.json`, navigation shell with Home and

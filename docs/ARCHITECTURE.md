@@ -62,6 +62,24 @@ Why the split:
   (see [ADR-0004](adr/0004-imaging-and-face-detection-libraries.md)).
 - **App** is only UI and orchestration.
 
+## Reading images
+
+`AlbumManager.Imaging.Decoding.IImageReader` (implemented by `MagickImageReader`,
+[ADR-0004](adr/0004-imaging-and-face-detection-libraries.md)) has two calls:
+
+- `ReadMetadata(path)`: format (by content), stored size, orientation, camera,
+  EXIF/XMP dates as `CaptureDate` (local time + offset + precision), ICC profile
+  name, alpha. No pixel decode.
+- `Decode(path, maxLongSide?)`: an `UprightImage` (orientation applied,
+  transparency flattened onto white, 8-bit). With a working size, JPEGs are
+  decoded directly at 1/2, 1/4 or 1/8 by libjpeg and then resized (Triangle filter),
+  never upscaled.
+
+Neither throws for a bad file: `ImageReadResult` carries `NotFound`,
+`AccessDenied`, `Unsupported` or `Corrupt` with a message (REQ-IMP-07).
+HEIC containers rotate their pixels themselves, so their EXIF orientation is
+ignored (otherwise they would be turned twice).
+
 ## Coordinates
 
 All geometry is in **upright pixel coordinates** of the source: the image

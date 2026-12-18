@@ -6,6 +6,10 @@
     <RootNamespace>AlbumManager.Imaging</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" />
+    <PackageReference Include="MetadataExtractor" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\AlbumManager.Core\AlbumManager.Core.csproj" />
   </ItemGroup>
   <ItemGroup>

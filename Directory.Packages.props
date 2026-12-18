@@ -6,6 +6,10 @@
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
+  <ItemGroup Label="Imaging (ADR-0004)">
+    <PackageVersion Include="Magick.NET-Q16-AnyCPU" Version="15.1.2" />
+    <PackageVersion Include="MetadataExtractor" Version="2.10.0" />
+  </ItemGroup>
   <ItemGroup Label="Tests">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
