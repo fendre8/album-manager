@@ -4,12 +4,15 @@ Usage (from the repository root, Python 3.12+ with scripts/requirements.txt):
     python tests/fixtures/generate_fixtures.py
 
 Every image is drawn here; nothing is downloaded. Re-running overwrites the files.
+scene_a.jpg and scene_b.jpg are two different textured, photo-like pictures for
+the duplicate tests (the tests make re-encoded and resized copies themselves).
 The "upright" picture used for the orientation set is 60x40: red block top-left,
 green top-right, blue bottom-left, white elsewhere. Each orientation_N.jpg stores
 the pixels so that applying EXIF orientation N gives that upright picture.
 """
 import io
 import os
+import random
 
 import pillow_heif
 from PIL import Image, ImageCms, ImageDraw
@@ -39,6 +42,32 @@ def upright(w=60, h=40):
     d.rectangle([0, 0, bw - 1, bh - 1], fill=(255, 0, 0))
     d.rectangle([w - bw, 0, w - 1, bh - 1], fill=(0, 255, 0))
     d.rectangle([0, h - bh, bw - 1, h - 1], fill=(0, 0, 255))
+    return im
+
+
+def scene(seed, w=480, h=320):
+    """A textured, photo-like picture (sky gradient, sun, hills, shapes, noise) for hashing tests."""
+    rnd = random.Random(seed)
+    im = Image.new('RGB', (w, h))
+    d = ImageDraw.Draw(im)
+    top, bottom = [rnd.randint(40, 200) for _ in range(3)], [rnd.randint(120, 255) for _ in range(3)]
+    for y in range(h):
+        t = y / (h - 1)
+        d.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))
+    sx, sy, r = rnd.randint(40, w - 40), rnd.randint(20, h // 2), rnd.randint(15, 45)
+    d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, rnd.randint(180, 240), 60))
+    for _ in range(3):
+        base = rnd.randint(h // 2, h - 40)
+        pts = [(0, h)] + [(x, base - rnd.randint(0, 80)) for x in range(0, w + 60, 60)] + [(w, h)]
+        d.polygon(pts, fill=tuple(rnd.randint(20, 140) for _ in range(3)))
+    for _ in range(25):
+        x, y = rnd.randint(0, w), rnd.randint(0, h)
+        d.rectangle([x, y, x + rnd.randint(5, 50), y + rnd.randint(5, 50)], fill=tuple(rnd.randint(0, 255) for _ in range(3)))
+    px = im.load()
+    for y in range(h):
+        for x in range(w):
+            n = rnd.randint(-12, 12)
+            px[x, y] = tuple(max(0, min(255, c + n)) for c in px[x, y])
     return im
 
 
@@ -89,6 +118,9 @@ def main():
     heic = pillow_heif.from_pillow(upright())
     heic.save(os.path.join(HERE, 'camera.heic'), quality=90, exif=camera_exif().tobytes())
     print(f'{"camera.heic":28} {os.path.getsize(os.path.join(HERE, "camera.heic")):6} bytes')
+
+    save(scene(1), 'scene_a.jpg', quality=92)
+    save(scene(2), 'scene_b.jpg', quality=92)
 
     # PNG content with a .jpg name, as messaging apps sometimes save
     buf = io.BytesIO()

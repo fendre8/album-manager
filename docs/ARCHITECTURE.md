@@ -103,6 +103,33 @@ their reason. It only reads. OS leftovers (`Thumbs.db`, `desktop.ini`,
   5. no capture date at all → downloaded;
   6. otherwise unknown (e.g. an edited export that kept its dates).
 
+## Duplicates
+
+Only hints; the user decides what to exclude (REQ-IMP-06).
+
+- **Identical files**: same SHA-256 (`FileIdentity.WithHashAsync`).
+- **Same picture, different file**: `PerceptualHash` (Core), a 64-bit pHash:
+  32×32 area-averaged grayscale thumbnail of the *upright* image, the 8×8
+  lowest DCT frequencies, each bit = above the median (DC left out of the
+  median). `ImageHasher` (Imaging) feeds it a 256 px decode.
+- `DuplicateFinder.Find` links two images when their SHA-256 match or their
+  Hamming distance is ≤ the threshold (default **10** of 64) and returns the
+  connected groups, `Identical` or `Similar`.
+
+Threshold, measured with copies of `tests/fixtures/scene_a.jpg` and a folder
+of 107 real photos without duplicates:
+
+| Pair | Distance |
+|---|---|
+| re-encoded q50, resized 50 % q75, Messenger-like (70 %, stripped, q60), PNG, grayscale | 0 |
+| brightness/contrast +10 %/+5 % | 2 |
+| cropped 5 % per side / 10 % per side | 4 / 10 |
+| mirrored, or a different picture | 32 |
+| closest pair of *different* real photos | 12 |
+
+Distances are always even (every hash has the same number of bits set). A 10 % crop is
+the limit of what is caught; mirrored copies are not.
+
 ## Coordinates
 
 All geometry is in **upright pixel coordinates** of the source: the image

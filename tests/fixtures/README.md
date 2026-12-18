@@ -18,6 +18,7 @@ are CC0. Regenerate them with `python tests/fixtures/generate_fixtures.py`
 | `no_metadata.jpg` | no EXIF, XMP or ICC (like a messaging download) | `MagickImageReaderTests`, `FolderScannerTests` |
 | `screenshot_alpha.png` | PNG with a transparent hole | `MagickImageReaderTests`, `FolderScannerTests` |
 | `camera.heic` | HEIC with camera EXIF | `MagickImageReaderTests`, `FolderScannerTests` |
+| `scene_a.jpg`, `scene_b.jpg` | two different 480×320 textured, photo-like pictures (seeded random) | `ImageHasherTests` |
 | `png_named_jpg.jpg` | PNG content with a `.jpg` name | `MagickImageReaderTests`, `FolderScannerTests` |
 | `empty.jpg`, `not_an_image.jpg`, `notes.txt` | unreadable / unsupported files | `MagickImageReaderTests`, `FolderScannerTests` |
 
