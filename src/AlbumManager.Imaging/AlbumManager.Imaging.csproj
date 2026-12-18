@@ -8,6 +8,12 @@
   <ItemGroup>
     <PackageReference Include="Magick.NET-Q16-AnyCPU" />
     <PackageReference Include="MetadataExtractor" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- YuNet (MIT, OpenCV Zoo) with symbolic input sizes; see Faces/Models/README.md. -->
+    <None Include="Faces\Models\face_detection_yunet_2023mar_dynamic.onnx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Faces\Models\LICENSE-YuNet.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AlbumManager.Core\AlbumManager.Core.csproj" />

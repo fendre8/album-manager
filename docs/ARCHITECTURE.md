@@ -103,6 +103,29 @@ their reason. It only reads. OS leftovers (`Thumbs.db`, `desktop.ini`,
   5. no capture date at all → downloaded;
   6. otherwise unknown (e.g. an edited export that kept its dates).
 
+## Faces
+
+`IFaceDetector.Detect(UprightImage)` returns `FaceBox`es (Core): fractions of
+the upright image, score, source.
+
+`YuNetFaceDetector` runs YuNet on ONNX Runtime exactly like `yunet_faces` in
+`scripts/crop/crop23.py`: longer side 1280, then 2560, never upscaled, boxes of
+both passes returned unmerged (merging with the Windows detector: #11). OpenCV's
+`FaceDetectorYN` pre/post-processing is ported (ADR-0004). The model ships in
+`Imaging/Faces/Models/` with its MIT licence and is copied to the output.
+
+Give it the **full-resolution** decode: then both passes are scaled from it as
+in the reference. Measured on 107 real photos against the Python run:
+
+| Input | Boxes matched | Mean IoU | Largest corner difference | Time per photo (decode + detect) |
+|---|---|---|---|---|
+| full-resolution decode | 727 / 729 | 0.997 | 0.38 % | 0.29 + 0.86 s |
+| 2560 px decode | 724 / 729 | 0.992 | 3.3 % | 0.62 + 0.40 s |
+| Python reference | — | — | — | 0.80 s |
+
+The detector is thread-safe (one ONNX Runtime session); per-image parallelism
+belongs to the background analysis (#16).
+
 ## Duplicates
 
 Only hints; the user decides what to exclude (REQ-IMP-06).
