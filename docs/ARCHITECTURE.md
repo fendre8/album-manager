@@ -330,6 +330,38 @@ can be copied into a project.
    orientation + rotation, crop or pad, convert colour, encode, write to a
    temporary name, then rename into place; write the report; verify.
 
+## App shell and background analysis
+
+- **Opening a project** (`Imaging/Projects/ProjectLoader`):
+  - `CreateAsync(folder)` makes the project at the default path, or opens the
+    project file that is there already;
+  - `OpenAsync(file)` loads it;
+  - both rescan the folder and save when the scan changed something;
+  - a missing photo folder is a `SourceFolderMissingException` with the
+    folder, so the UI can say what is wrong.
+- **Recent projects** are kept in the user settings (`RecentProjects`, at
+  most 10, most recent first). `UserSettingsStore.Update` loads, changes and
+  saves in one step, so the language setting and the recent list do not
+  overwrite each other.
+- **Analysis** (`Imaging/Analysis`), REQ-IMP-08:
+  - `ImageAnalyzer` decodes each image once at full resolution, then runs
+    the merged face detector and computes the perceptual hash from a 256 px
+    grey copy of the same decode.
+  - `AnalysisRunner` runs the images that need it (`ProjectImage.NeedsAnalysis`)
+    on the thread pool, two at a time (each holds a full decode; the detector
+    already uses every core), and reports each result as it is ready.
+  - Cancelling lets the images in progress finish. A detector exception
+    marks that one image unreadable; it does not stop the run.
+- **In the app** (`ProjectViewModel`):
+  - results are posted to the UI thread and stored with
+    `Project.WithAnalysis`, which ignores a result for a file that changed
+    meanwhile;
+  - the project is saved every 10 results, at the end, on cancel, and when
+    the window closes, so a long run is never lost;
+  - the face model loads on first use, off the UI thread.
+- **Pickers**: the Windows App SDK `Microsoft.Windows.Storage.Pickers`, which
+  work unpackaged with the window's id.
+
 ## Localization
 
 Windows App SDK resource files (`.resw`) under `Strings/<locale>/`, accessed

@@ -17,4 +17,50 @@
   <data name="SettingsRestartInfoBar.Title" xml:space="preserve"><value>Újraindítás szükséges</value></data>
   <data name="SettingsRestartInfoBar.Message" xml:space="preserve"><value>Az új nyelv az Albumkezelő újraindítása után lép életbe.</value></data>
   <data name="SettingsRestartButton.Content" xml:space="preserve"><value>Újraindítás most</value></data>
+  <data name="NavProject.Content" xml:space="preserve"><value>Projekt</value></data>
+  <data name="HomeNewProjectButton.Content" xml:space="preserve"><value>Új projekt mappából…</value></data>
+  <data name="HomeOpenProjectButton.Content" xml:space="preserve"><value>Projekt megnyitása…</value></data>
+  <data name="HomeNewProjectHint.Text" xml:space="preserve"><value>A projektfájl a fotómappán belül egy _album-manager mappába kerül. Magukat a fotókat az alkalmazás soha nem módosítja.</value></data>
+  <data name="HomeErrorInfoBar.Title" xml:space="preserve"><value>A projektet nem sikerült megnyitni</value></data>
+  <data name="HomeRecentHeading.Text" xml:space="preserve"><value>Legutóbbi projektek</value></data>
+  <data name="HomeRemoveRecentButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eltávolítás a listából</value></data>
+  <data name="HomeRemoveRecentButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eltávolítás a listából</value></data>
+  <data name="ProjectRescanInfoBar.Title" xml:space="preserve"><value>Mappa átnézve</value></data>
+  <data name="ProjectErrorInfoBar.Title" xml:space="preserve"><value>Hiba történt</value></data>
+  <data name="ProjectCancelAnalysisButton.Content" xml:space="preserve"><value>Megszakítás</value></data>
+  <data name="ProjectStartAnalysisButton.Content" xml:space="preserve"><value>Elemzés</value></data>
+  <data name="ProjectColumnFile.Text" xml:space="preserve"><value>Fájl</value></data>
+  <data name="ProjectColumnKind.Text" xml:space="preserve"><value>Forrás</value></data>
+  <data name="ProjectColumnFaces.Text" xml:space="preserve"><value>Arcok</value></data>
+  <data name="ProjectColumnStatus.Text" xml:space="preserve"><value>Állapot</value></data>
+  <data name="Error_ProjectNotFound" xml:space="preserve"><value>A projektfájl már nem létezik.</value></data>
+  <data name="Error_ProjectNewerVersion" xml:space="preserve"><value>Ezt a projektet az Album Manager egy újabb verziója mentette. Frissítsd az alkalmazást a megnyitásához.</value></data>
+  <data name="Error_ProjectCorrupt" xml:space="preserve"><value>A projektfájl sérült: {0}</value></data>
+  <data name="Error_ProjectUnreadable" xml:space="preserve"><value>A projektfájl nem olvasható: {0}</value></data>
+  <data name="Error_SourceFolderMissing" xml:space="preserve"><value>A projekt fotómappája nem található: {0}. Áthelyezték vagy átnevezték, vagy nincs csatlakoztatva a meghajtó?</value></data>
+  <data name="Error_AccessDenied" xml:space="preserve"><value>Hozzáférés megtagadva: {0}</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Váratlan hiba: {0}</value></data>
+  <data name="Error_AnalysisFailed" xml:space="preserve"><value>Az elemzés hibával leállt: {0}</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>A projektet nem sikerült menteni: {0}</value></data>
+  <data name="ReadError_AccessDenied" xml:space="preserve"><value>A fájl nem nyitható meg (nincs hozzáférés, vagy használatban van).</value></data>
+  <data name="ReadError_NotFound" xml:space="preserve"><value>A fájl eltűnt.</value></data>
+  <data name="ReadError_Unsupported" xml:space="preserve"><value>Nem támogatott képformátum.</value></data>
+  <data name="ReadError_Corrupt" xml:space="preserve"><value>A fájl sérült, vagy nem kép.</value></data>
+  <data name="Project_ProblemsHeader" xml:space="preserve"><value>Nem olvasható fájlok ({0})</value></data>
+  <data name="Project_Analyzing" xml:space="preserve"><value>Képek elemzése: {0} / {1}</value></data>
+  <data name="Project_AnalysisCancelled" xml:space="preserve"><value>Az elemzés megszakítva {0} / {1} kép után. A többi később is elemezhető.</value></data>
+  <data name="Project_AnalysisDone" xml:space="preserve"><value>Minden kép elemezve.</value></data>
+  <data name="Project_AnalysisPending" xml:space="preserve"><value>Még {0} kép elemzésre vár.</value></data>
+  <data name="Project_Summary" xml:space="preserve"><value>{0} kép · {1} eltávolítva · {2} nem olvasható</value></data>
+  <data name="Project_Faces" xml:space="preserve"><value>{0}</value></data>
+  <data name="Project_FacesPending" xml:space="preserve"><value>…</value></data>
+  <data name="Project_Created" xml:space="preserve"><value>Új projekt {0} képpel. Az elemzés a háttérben fut, közben dolgozhatsz.</value></data>
+  <data name="Project_RescanChanges" xml:space="preserve"><value>A legutóbbi óta: {0} új, {1} módosult, {2} eltávolítva, {3} visszakerült.</value></data>
+  <data name="Status_Removed" xml:space="preserve"><value>Eltávolítva</value></data>
+  <data name="Status_Unreadable" xml:space="preserve"><value>Nem olvasható</value></data>
+  <data name="Status_Excluded" xml:space="preserve"><value>Kihagyva</value></data>
+  <data name="Category_Camera" xml:space="preserve"><value>Fényképezőgép</value></data>
+  <data name="Category_Screenshot" xml:space="preserve"><value>Képernyőkép</value></data>
+  <data name="Category_Downloaded" xml:space="preserve"><value>Letöltött</value></data>
+  <data name="Category_Unknown" xml:space="preserve"><value>Ismeretlen</value></data>
 </root>

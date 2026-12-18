@@ -46,8 +46,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         if (value.Tag != _settings.Language)
         {
-            _settings = _settings with { Language = value.Tag };
-            _store.Save(_settings);
+            _settings = _store.Update(s => s with { Language = value.Tag });
         }
         IsRestartRequired = value.Tag != _languageInEffect;
     }
