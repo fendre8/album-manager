@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Duplicate hints: SHA-256 for identical files, a 64-bit perceptual hash
+  (pHash) for re-compressed or resized copies, `DuplicateFinder` groups
+  (default threshold 10).
 - Folder scan (`FolderScanner`): NFC relative paths, file identity (size,
   time, SHA-256 on demand), source category (camera, screenshot, downloaded,
   unknown), unsupported and unreadable files listed with the reason.
