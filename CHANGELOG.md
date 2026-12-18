@@ -8,6 +8,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Export: the Export page writes the final files into an output folder
+  (default `_album-manager\export` in the photo folder). Full-resolution
+  decode, orientation and rotation, crop or pad, sRGB conversion, EXIF kept
+  with orientation reset (GPS optionally removed), source modification time
+  kept. Existing files are kept or replaced only on request. Runs in the
+  background with progress and cancel; a cancelled export leaves no
+  half-written files.
 - Export profiles on a new Export page: presets 10×15 (3:2), 13×18 (7:5) and
   15×20 (4:3) at 300 DPI, or a custom print size, ratio and DPI; JPEG quality,
   chroma subsampling, colour space, padding colour and EXIF/GPS options. The

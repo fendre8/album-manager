@@ -14,6 +14,7 @@ public enum EditKind
     Name,
     ClockOffset,
     ExportProfile,
+    OutputFolder,
 }
 
 /// <summary>

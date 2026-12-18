@@ -250,4 +250,34 @@
   <data name="ExportDelete_Title" xml:space="preserve"><value>Profil törlése</value></data>
   <data name="ExportDelete_Text" xml:space="preserve"><value>Törlöd a(z) „{0}” profilt? A projektekbe már átmásolt beállítások megmaradnak.</value></data>
   <data name="ExportDelete_Delete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="EditKind_OutputFolder" xml:space="preserve"><value>kimeneti mappa</value></data>
+  <data name="ExportRunHeader.Text" xml:space="preserve"><value>Exportálás</value></data>
+  <data name="ExportFolderBox.Header" xml:space="preserve"><value>Kimeneti mappa</value></data>
+  <data name="ExportChooseFolderButton.Content" xml:space="preserve"><value>Tallózás…</value></data>
+  <data name="ExportDefaultFolderButton.Content" xml:space="preserve"><value>Alapértelmezett</value></data>
+  <data name="ExportOpenFolderButton.Content" xml:space="preserve"><value>Megnyitás</value></data>
+  <data name="ExportStartButton.Content" xml:space="preserve"><value>Exportálás indítása</value></data>
+  <data name="ExportCancelButton.Content" xml:space="preserve"><value>Megszakítás</value></data>
+  <data name="ExportResultInfoBar.Title" xml:space="preserve"><value>Exportálás</value></data>
+  <data name="ExportFolder_InsideSource" xml:space="preserve"><value>Ez a fotómappa vagy egy mappa benne: egy újraolvasás a kimeneteket új fotóknak venné. Válassz máshol mappát (vagy az alapértelmezettet).</value></data>
+  <data name="ExportFolder_Invalid" xml:space="preserve"><value>Ez nem érvényes mappa.</value></data>
+  <data name="ExportBatch" xml:space="preserve"><value>{0} kép kerül exportálásra.</value></data>
+  <data name="ExportBatch_Skipped" xml:space="preserve"><value>{0} kép kerül exportálásra, {1} kimarad: {2}.</value></data>
+  <data name="ExportSkip_Undated" xml:space="preserve"><value>{0} dátum nélküli</value></data>
+  <data name="ExportSkip_InvalidName" xml:space="preserve"><value>{0} hibás nevű</value></data>
+  <data name="ExportSkip_NotPlanned" xml:space="preserve"><value>{0} olvashatatlan</value></data>
+  <data name="ExportProvisional" xml:space="preserve"><value>{0} kép elemzése még nem készült el: a kivágásuk középre igazított, nem az arcokhoz.</value></data>
+  <data name="ExportExistingNote" xml:space="preserve"><value>{0} kimeneti fájl már létezik a mappában.</value></data>
+  <data name="ExportUnapplied" xml:space="preserve"><value>A profilnak alkalmazatlan módosításai vannak: alkalmazd vagy vesd el őket az exportálás előtt.</value></data>
+  <data name="ExportProgress" xml:space="preserve"><value>{0} / {1} kép kész</value></data>
+  <data name="ExportCancelling" xml:space="preserve"><value>Megszakítás… a félkész fájlok törlődnek.</value></data>
+  <data name="ExportResult_Done" xml:space="preserve"><value>Kész: {0} fájl elkészült.</value></data>
+  <data name="ExportResult_Cancelled" xml:space="preserve"><value>Megszakítva: {0} / {1} fájl elkészült, félkész fájl nem maradt.</value></data>
+  <data name="ExportResult_Kept" xml:space="preserve"><value>{0} meglévő fájl változatlan maradt.</value></data>
+  <data name="ExportResult_Failed" xml:space="preserve"><value>{0} képet nem sikerült exportálni:</value></data>
+  <data name="ExportFailedFolder" xml:space="preserve"><value>A kimeneti mappába nem sikerült írni: {0}</value></data>
+  <data name="ExportExisting_Title" xml:space="preserve"><value>Meglévő fájlok</value></data>
+  <data name="ExportExisting_Text" xml:space="preserve"><value>{0} kimeneti fájl már létezik a mappában. Megtartod őket (azokat a képeket kihagyom), vagy felülírod?</value></data>
+  <data name="ExportExisting_Keep" xml:space="preserve"><value>Megtartás</value></data>
+  <data name="ExportExisting_Replace" xml:space="preserve"><value>Felülírás</value></data>
 </root>

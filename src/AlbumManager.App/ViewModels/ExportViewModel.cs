@@ -25,7 +25,8 @@ public sealed record ProfileChoice(ExportProfile Profile, string Text, bool IsBu
 /// The export settings of the open project (#21, REQ-EXP-01): pick a preset or a saved
 /// profile, change any value, then apply it to the project. Applying re-plans the automatic
 /// crops; manual crops that a new ratio would refit are named first (the page asks). Profiles
-/// can be saved for the user, to be copied into other projects.
+/// can be saved for the user, to be copied into other projects. The export itself is in
+/// ExportViewModel.Run.cs. One instance per open project (<see cref="ProjectViewModel.Export"/>).
 /// </summary>
 public sealed partial class ExportViewModel : ObservableObject
 {
@@ -46,15 +47,13 @@ public sealed partial class ExportViewModel : ObservableObject
         _project.EditsRestored += OnEditsRestored;
         LoadProfiles();
         Load(Current);
+        RefreshBatch();
     }
 
     public string Title => _project.Title;
 
     /// <summary>The open project, for the undo and redo buttons.</summary>
     public ProjectViewModel Project => _project;
-
-    /// <summary>Stops following undo and redo (the page is left).</summary>
-    public void Detach() => _project.EditsRestored -= OnEditsRestored;
 
     private ExportProfile Current => _project.Project.Settings.Export;
 
@@ -66,6 +65,7 @@ public sealed partial class ExportViewModel : ObservableObject
             Load(Current);
         }
         Update();
+        RefreshBatch();
     }
 
     public ObservableCollection<ProfileChoice> Profiles { get; } = [];
@@ -262,6 +262,8 @@ public sealed partial class ExportViewModel : ObservableObject
             : "";
         ApplyCommand.NotifyCanExecuteChanged();
         RevertCommand.NotifyCanExecuteChanged();
+        StartExportCommand.NotifyCanExecuteChanged();
+        OnPropertyChanged(nameof(UnappliedHint));
         SaveProfileCommand.NotifyCanExecuteChanged();
     }
 
@@ -301,6 +303,7 @@ public sealed partial class ExportViewModel : ObservableObject
         {
             _project.ApplyExportProfile(d, resetManualCrops: choice == ManualCropChoice.Reset);
             Update();
+            RefreshBatch();
         }
     }
 

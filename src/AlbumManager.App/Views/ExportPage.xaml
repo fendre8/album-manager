@@ -35,6 +35,44 @@
                 </Button>
             </Grid>
 
+            <!-- The export itself (#22): where, what, and the run with progress and cancel. -->
+            <Border Padding="16" Margin="0,12,0,0" CornerRadius="8" BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="ExportRunHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Uid="ExportFolderBox" Text="{x:Bind ViewModel.OutputFolder, Mode=OneWay}" IsReadOnly="True" />
+                        <Button Grid.Column="1" x:Uid="ExportChooseFolderButton" Command="{x:Bind ViewModel.ChooseFolderCommand}" VerticalAlignment="Bottom" />
+                        <Button Grid.Column="2" x:Uid="ExportDefaultFolderButton" Command="{x:Bind ViewModel.UseDefaultFolderCommand}" VerticalAlignment="Bottom" />
+                        <Button Grid.Column="3" x:Uid="ExportOpenFolderButton" Command="{x:Bind ViewModel.OpenFolderCommand}" VerticalAlignment="Bottom" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.FolderProblem, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                               Visibility="{x:Bind ViewModel.HasFolderProblem, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.BatchText, Mode=OneWay}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.BatchWarning, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                               Visibility="{x:Bind ViewModel.HasBatchWarning, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.UnappliedHint, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                               Visibility="{x:Bind ViewModel.HasUnappliedHint, Mode=OneWay}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Uid="ExportStartButton" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.StartExportCommand}" />
+                        <Button x:Uid="ExportCancelButton" Command="{x:Bind ViewModel.CancelExportCommand}" Visibility="{x:Bind ViewModel.IsExporting, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.IsExporting, Mode=OneWay}">
+                        <ProgressBar Maximum="{x:Bind ViewModel.ExportTotal, Mode=OneWay}" Value="{x:Bind ViewModel.ExportDone, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.ExportStatus, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <InfoBar x:Uid="ExportResultInfoBar" IsClosable="True" IsOpen="{x:Bind ViewModel.HasResult, Mode=OneWay}"
+                             Severity="{x:Bind local:ExportPage.ResultSeverity(ViewModel.ResultIsError, ViewModel.ResultIsCancelled), Mode=OneWay}"
+                             Message="{x:Bind ViewModel.ResultText, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
             <!-- A preset or a saved profile fills in every value below. -->
             <TextBlock x:Uid="ExportProfileHeader" Style="{StaticResource SectionHeader}" />
             <StackPanel Orientation="Horizontal" Spacing="8">
