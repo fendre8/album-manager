@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Face detection with YuNet on ONNX Runtime at two scales (1280 and 2560 px),
+  boxes as fractions of the upright image; the model ships with the app (MIT).
 - Duplicate hints: SHA-256 for identical files, a 64-bit perceptual hash
   (pHash) for re-compressed or resized copies, `DuplicateFinder` groups
   (default threshold 10).

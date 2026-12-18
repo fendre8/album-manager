@@ -32,6 +32,23 @@ public sealed class UprightImage : IDisposable
     /// <summary>Pixels as B, G, R bytes, row by row (the layout OpenCV and YuNet expect).</summary>
     public byte[] ToBgr24() => Image.GetPixels().ToByteArray(PixelMapping.BGR)!;
 
+    /// <summary>
+    /// Pixels as B, G, R bytes at another size (Triangle filter, the equivalent of Pillow's
+    /// antialiased bilinear used by the reference scripts).
+    /// </summary>
+    public byte[] ToBgr24(int width, int height)
+    {
+        if (width == Width && height == Height)
+        {
+            return ToBgr24();
+        }
+
+        using var resized = (MagickImage)Image.Clone();
+        resized.FilterType = FilterType.Triangle;
+        resized.Resize(new MagickGeometry((uint)width, (uint)height) { IgnoreAspectRatio = true });
+        return resized.GetPixels().ToByteArray(PixelMapping.BGR)!;
+    }
+
     /// <summary>Pixels as one luminance byte each, row by row.</summary>
     public byte[] ToGray8()
     {
