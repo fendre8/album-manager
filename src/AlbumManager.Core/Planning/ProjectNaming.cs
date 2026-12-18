@@ -23,12 +23,6 @@ public sealed record CameraClock(string Key, int Images, TimeSpan Offset);
 /// </summary>
 public static class ProjectNaming
 {
-    /// <summary>
-    /// The output extension until export profiles exist (#21): the default export is JPEG
-    /// (ADR-0006), so every name ends in .jpg.
-    /// </summary>
-    public const string DefaultExtension = ".jpg";
-
     /// <summary>The dates and names of the exported images (present, not excluded), in file order.</summary>
     /// <param name="project">The project.</param>
     /// <param name="override">Plans as if this image had this manual name (null: automatic), to check a name before it is stored.</param>
@@ -42,7 +36,8 @@ public static class ProjectNaming
         var requests = images.Select((image, n) => new NameRequest(
             image.File,
             Path.GetFileName(image.File),
-            DefaultExtension,
+            // .jpg, or .png for a padded PNG source when the export profile keeps PNG.
+            project.Settings.Export.OutputExtension(image.File, image.Edits.Fit ?? project.Settings.DefaultFit),
             dates[n],
             @override is { } o && SourcePath.Comparer.Equals(o.File, image.File) ? o.Name : image.Edits.Name)).ToList();
         var names = NamePlanner.Plan(requests, naming.Undated);

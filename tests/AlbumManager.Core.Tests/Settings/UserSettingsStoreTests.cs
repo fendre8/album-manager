@@ -1,3 +1,4 @@
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Settings;
 
 namespace AlbumManager.Core.Tests.Settings;
@@ -43,6 +44,36 @@ public sealed class UserSettingsStoreTests : IDisposable
 
         store.Save(new UserSettings { Window = new WindowState(0, 900, false) });
         Assert.Null(store.Load().Window);
+    }
+
+    [Fact]
+    public void Export_profiles_round_trip_and_replace_by_name()
+    {
+        var store = new UserSettingsStore(SettingsPath);
+        var lab = ExportPresets.BuiltIn[2] with { Name = "Lab", JpegQuality = 90 };
+
+        var settings = UserSettings.Default.WithExportProfile(lab).WithExportProfile(ExportProfile.Default with { Name = "Mini", PrintLongMm = 90, PrintShortMm = 60 });
+        settings = settings.WithExportProfile(lab with { Name = " lab ", JpegQuality = 80 });
+        store.Save(settings);
+        var loaded = store.Load();
+
+        Assert.Equal(["lab", "Mini"], loaded.ExportProfiles.Select(p => p.Name)); // the replacement keeps the place, the name is trimmed
+        Assert.Equal(80, loaded.ExportProfiles[0].JpegQuality);
+        Assert.Equal(["Mini"], loaded.WithoutExportProfile("LAB").ExportProfiles.Select(p => p.Name));
+        Assert.Throws<ArgumentException>(() => settings.WithExportProfile(lab with { Dpi = 1 }));
+    }
+
+    [Fact]
+    public void Repeated_export_profiles_from_a_hand_edit_keep_the_first()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+        File.WriteAllText(SettingsPath, """
+            { "exportProfiles": [ { "name": "A", "dpi": 200 }, { "name": "a", "dpi": 400 }, null ] }
+            """);
+
+        var profiles = new UserSettingsStore(SettingsPath).Load().ExportProfiles;
+
+        Assert.Equal(("A", 200), (profiles.Single().Name, profiles.Single().Dpi));
     }
 
     [Theory]

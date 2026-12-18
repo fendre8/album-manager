@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using AlbumManager.Core.Duplicates;
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Faces;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
@@ -80,6 +81,37 @@ public sealed class ProjectFileTests : IDisposable
         Assert.Equal(TimeSpan.FromMinutes(-61), loaded.Settings.ClockOffsets["canon eos 600d"]);
         Assert.Equal(-new TimeSpan(2, 3, 15, 0), loaded.Settings.ClockOffsets["Nikon D70"]);
         Assert.False(File.Exists(FilePath + ".tmp"));
+    }
+
+    [Fact]
+    public void The_export_profile_is_saved_and_drives_the_crops_and_the_resolution_warning()
+    {
+        var profile = ExportPresets.BuiltIn[1] with { Name = "Lab", Dpi = 254, Format = OutputFormat.KeepPng, PadColor = "#FFFFFF", StripGps = true };
+        var project = new Project { SourceFolder = Source, Settings = ProjectSettings.Default.WithExport(profile), Images = [Image("a.jpg")] };
+
+        ProjectFile.Save(project, FilePath);
+        var json = JsonNode.Parse(File.ReadAllText(FilePath))!;
+        var loaded = ProjectFile.Load(FilePath);
+
+        Assert.Equal("Lab", (string)json["settings"]!["export"]!["name"]!);
+        Assert.Equal(profile, loaded.Settings.Export);
+        Assert.Equal((new AspectRatio(7, 5), profile.MinimumPixels), (loaded.Settings.Aspect, loaded.Settings.MinimumPixels!.Value));
+    }
+
+    [Fact]
+    public void A_file_without_a_profile_gets_the_default_with_its_own_ratio()
+    {
+        ProjectFile.Save(new Project { SourceFolder = Source, Images = [Image("a.jpg")] }, FilePath);
+        var json = JsonNode.Parse(File.ReadAllText(FilePath))!;
+        json["settings"]!.AsObject().Remove("export");
+        json["settings"]!["aspect"] = new JsonArray(4, 3);
+        File.WriteAllText(FilePath, json.ToJsonString());
+
+        var loaded = ProjectFile.Load(FilePath).Settings;
+
+        Assert.Equal((new AspectRatio(4, 3), "4:3"), (loaded.Export.Aspect, loaded.Export.Name));
+        Assert.Equal(new AspectRatio(4, 3), loaded.Aspect);
+        Assert.Equal(ProjectSettings.DefaultMinimumPixels, loaded.MinimumPixels);
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using AlbumManager.Core.Export;
 
 namespace AlbumManager.Core.Settings;
 
@@ -23,6 +24,36 @@ public sealed record UserSettings
 
     /// <summary>Whether the review grid draws the face boxes.</summary>
     public bool ShowFaces { get; init; }
+
+    /// <summary>The user's own export profiles (REQ-EXP-01), next to the built-in presets; a project gets a copy.</summary>
+    public IReadOnlyList<ExportProfile> ExportProfiles { get; init; } = [];
+
+    /// <summary>These settings with <paramref name="profile"/> saved, replacing one of the same name (case ignored).</summary>
+    public UserSettings WithExportProfile(ExportProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        if (profile.Check() != ExportProfileProblem.None)
+        {
+            throw new ArgumentException($"The profile is not valid: {profile.Check()}.", nameof(profile));
+        }
+        var list = ExportProfiles.ToList();
+        int at = list.FindIndex(p => SameName(p.Name, profile.Name));
+        if (at >= 0)
+        {
+            list[at] = profile;
+        }
+        else
+        {
+            list.Add(profile);
+        }
+        return this with { ExportProfiles = list };
+    }
+
+    /// <summary>These settings without the profile named <paramref name="name"/>.</summary>
+    public UserSettings WithoutExportProfile(string name) =>
+        this with { ExportProfiles = ExportProfiles.Where(p => !SameName(p.Name, name)).ToList() };
+
+    internal static bool SameName(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.CurrentCultureIgnoreCase);
 
     public static UserSettings Default { get; } = new();
 

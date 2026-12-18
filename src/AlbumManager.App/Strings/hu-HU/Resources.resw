@@ -187,4 +187,67 @@
   <data name="EditKind_Date" xml:space="preserve"><value>dátum</value></data>
   <data name="EditKind_Name" xml:space="preserve"><value>név</value></data>
   <data name="EditKind_ClockOffset" xml:space="preserve"><value>órakorrekció</value></data>
+  <data name="EditKind_ExportProfile" xml:space="preserve"><value>exportprofil</value></data>
+  <data name="NavExport.Content" xml:space="preserve"><value>Exportálás</value></data>
+  <data name="ExportTitle.Text" xml:space="preserve"><value>Exportálás</value></data>
+  <data name="ExportProfileHeader.Text" xml:space="preserve"><value>Profil</value></data>
+  <data name="ExportProfileComboBox.Header" xml:space="preserve"><value>Előbeállítás vagy saját profil</value></data>
+  <data name="ExportDeleteProfileButton.Content" xml:space="preserve"><value>Profil törlése</value></data>
+  <data name="ExportSizeHeader.Text" xml:space="preserve"><value>Nyomatméret és felbontás</value></data>
+  <data name="ExportShortBox.Header" xml:space="preserve"><value>Rövid oldal (cm)</value></data>
+  <data name="ExportLongBox.Header" xml:space="preserve"><value>Hosszú oldal (cm)</value></data>
+  <data name="ExportDpiBox.Header" xml:space="preserve"><value>DPI</value></data>
+  <data name="ExportAspectShortBox.Header" xml:space="preserve"><value>Arány: rövid</value></data>
+  <data name="ExportAspectLongBox.Header" xml:space="preserve"><value>Arány: hosszú</value></data>
+  <data name="ExportAspectHint.Text" xml:space="preserve"><value>A kivágás aránya. A nyomatméretből számolom, de külön is átírhatod. Álló képek álló, fekvők fekvő formát kapnak.</value></data>
+  <data name="ExportFileHeader.Text" xml:space="preserve"><value>Fájl</value></data>
+  <data name="ExportFormatComboBox.Header" xml:space="preserve"><value>Formátum</value></data>
+  <data name="ExportQualityBox.Header" xml:space="preserve"><value>JPEG minőség</value></data>
+  <data name="ExportChromaComboBox.Header" xml:space="preserve"><value>Színalmintavétel</value></data>
+  <data name="ExportColorSpaceComboBox.Header" xml:space="preserve"><value>Színtér</value></data>
+  <data name="ExportPadComboBox.Header" xml:space="preserve"><value>Kitöltés színe</value></data>
+  <data name="ExportPadColorBox.Header" xml:space="preserve"><value>Szín</value></data>
+  <data name="ExportPadColorBox.PlaceholderText" xml:space="preserve"><value>#RRGGBB</value></data>
+  <data name="ExportPadHint.Text" xml:space="preserve"><value>A kitöltött képek (illesztés: kitöltés) üres sávjainak színe.</value></data>
+  <data name="ExportMetadataHeader.Text" xml:space="preserve"><value>Metaadatok</value></data>
+  <data name="ExportKeepExifCheckBox.Content" xml:space="preserve"><value>EXIF megtartása (a tájolás alaphelyzetbe áll)</value></data>
+  <data name="ExportStripGpsCheckBox.Content" xml:space="preserve"><value>GPS-hely eltávolítása</value></data>
+  <data name="ExportApplyButton.Content" xml:space="preserve"><value>Alkalmazás a projektre</value></data>
+  <data name="ExportRevertButton.Content" xml:space="preserve"><value>Elvetés</value></data>
+  <data name="ExportSaveHeader.Text" xml:space="preserve"><value>Mentés saját profilként</value></data>
+  <data name="ExportNameBox.Header" xml:space="preserve"><value>Profil neve</value></data>
+  <data name="ExportSaveProfileButton.Content" xml:space="preserve"><value>Mentés</value></data>
+  <data name="ExportFormat_Jpeg" xml:space="preserve"><value>JPEG minden képhez</value></data>
+  <data name="ExportFormat_KeepPng" xml:space="preserve"><value>JPEG, a kitöltött PNG-k PNG maradnak</value></data>
+  <data name="ExportChroma_Full" xml:space="preserve"><value>4:4:4 (teljes, ajánlott)</value></data>
+  <data name="ExportChroma_Half" xml:space="preserve"><value>4:2:0 (kisebb fájl)</value></data>
+  <data name="ExportColorSpace_Srgb" xml:space="preserve"><value>Átalakítás sRGB-be (ajánlott)</value></data>
+  <data name="ExportColorSpace_KeepEmbedded" xml:space="preserve"><value>Beágyazott profil megtartása</value></data>
+  <data name="ExportPad_Black" xml:space="preserve"><value>Fekete</value></data>
+  <data name="ExportPad_White" xml:space="preserve"><value>Fehér</value></data>
+  <data name="ExportPad_Custom" xml:space="preserve"><value>Egyéni</value></data>
+  <data name="Export_Current" xml:space="preserve"><value>A projekt profilja: {0} ({1})</value></data>
+  <data name="Export_Describe" xml:space="preserve"><value>{0}×{1} cm, {2}, {3} DPI</value></data>
+  <data name="Export_Pixels" xml:space="preserve"><value>Kivágás aránya {2}. Éles nyomathoz legalább {0} × {1} px kell; a kevesebbet a rács „Kis felbontás” jelzéssel mutatja.</value></data>
+  <data name="ExportProblem_Aspect" xml:space="preserve"><value>Az arány két egész szám 1 és 100 között, a hosszú oldal nem lehet kisebb a rövidnél.</value></data>
+  <data name="ExportProblem_Missing" xml:space="preserve"><value>Adj meg minden számot.</value></data>
+  <data name="ExportProblem_NameMissing" xml:space="preserve"><value>Adj nevet a profilnak.</value></data>
+  <data name="ExportProblem_PrintSizeInvalid" xml:space="preserve"><value>A nyomat oldalai 1 és 200 cm között lehetnek.</value></data>
+  <data name="ExportProblem_DpiOutOfRange" xml:space="preserve"><value>A DPI 72 és 1200 között lehet.</value></data>
+  <data name="ExportProblem_QualityOutOfRange" xml:space="preserve"><value>A JPEG minőség 1 és 100 között lehet.</value></data>
+  <data name="ExportProblem_PadColorInvalid" xml:space="preserve"><value>A kitöltés színe #RRGGBB alakú, például #808080.</value></data>
+  <data name="ExportProblem_BuiltInName" xml:space="preserve"><value>Ez egy beépített előbeállítás neve; adj más nevet a profilnak.</value></data>
+  <data name="ExportProfile_BuiltIn" xml:space="preserve"><value>{0} cm ({1})</value></data>
+  <data name="ExportProfile_Own" xml:space="preserve"><value>{0} ({1}) – saját</value></data>
+  <data name="ExportManualCrops_Title" xml:space="preserve"><value>Kézi kivágások</value></data>
+  <data name="ExportManualCrops_Text" xml:space="preserve"><value>Az új arány {0} kép kézi kivágását érinti: {1}. Igazíthatom őket az új arányhoz (a közepük marad, a szélükből vágok), vagy visszaállíthatom automatikusra. Ez visszavonható.</value></data>
+  <data name="ExportManualCrops_Refit" xml:space="preserve"><value>Igazítás</value></data>
+  <data name="ExportManualCrops_Reset" xml:space="preserve"><value>Automatikusra</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="ExportReplace_Title" xml:space="preserve"><value>Profil felülírása</value></data>
+  <data name="ExportReplace_Text" xml:space="preserve"><value>Már van „{0}” nevű saját profilod. Felülírod?</value></data>
+  <data name="ExportReplace_Replace" xml:space="preserve"><value>Felülírás</value></data>
+  <data name="ExportDelete_Title" xml:space="preserve"><value>Profil törlése</value></data>
+  <data name="ExportDelete_Text" xml:space="preserve"><value>Törlöd a(z) „{0}” profilt? A projektekbe már átmásolt beállítások megmaradnak.</value></data>
+  <data name="ExportDelete_Delete" xml:space="preserve"><value>Törlés</value></data>
 </root>
