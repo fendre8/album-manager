@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Review grid: virtualized thumbnails with the print window, the outside
+  darkened, face boxes on demand and flag badges; filters by flag, source,
+  excluded, undated and possible duplicates; exclude/include with X.
+  Screenshots default to pad. Thumbnails are cached per user.
 - App shell: new project from a folder, open a project, recent projects;
   background analysis (faces + hash) with progress and cancel, saved as it
   goes; unreadable files and open errors shown; Hungarian and English.

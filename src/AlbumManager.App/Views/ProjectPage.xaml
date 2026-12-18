@@ -49,7 +49,7 @@
                   Visibility="{x:Bind ViewModel.HasProblems, Mode=OneWay}">
             <ItemsRepeater ItemsSource="{x:Bind ViewModel.Problems}">
                 <ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ImageRow">
+                    <DataTemplate x:DataType="vm:ProblemRow">
                         <Grid ColumnSpacing="12" Padding="0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="2*" />
@@ -63,37 +63,84 @@
             </ItemsRepeater>
         </Expander>
 
-        <ListView Grid.Row="4" ItemsSource="{x:Bind ViewModel.Rows}" SelectionMode="None">
-            <ListView.Header>
-                <Grid ColumnSpacing="12" Padding="12,0,12,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="3*" />
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Uid="ProjectColumnFile" Style="{StaticResource CaptionTextBlockStyle}" />
-                    <TextBlock Grid.Column="1" x:Uid="ProjectColumnKind" Style="{StaticResource CaptionTextBlockStyle}" />
-                    <TextBlock Grid.Column="2" x:Uid="ProjectColumnFaces" Style="{StaticResource CaptionTextBlockStyle}" />
-                    <TextBlock Grid.Column="3" x:Uid="ProjectColumnStatus" Style="{StaticResource CaptionTextBlockStyle}" />
-                </Grid>
-            </ListView.Header>
-            <ListView.ItemTemplate>
-                <DataTemplate x:DataType="vm:ImageRow">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="2*" />
-                            <ColumnDefinition Width="2*" />
-                            <ColumnDefinition Width="2*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{x:Bind File}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Grid.Column="1" Text="{x:Bind Kind}" />
-                        <TextBlock Grid.Column="2" Text="{x:Bind Faces}" />
-                        <TextBlock Grid.Column="3" Text="{x:Bind Status}" />
-                    </Grid>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+        <Grid Grid.Row="4" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox x:Uid="ReviewFilterComboBox" MinWidth="220" ItemsSource="{x:Bind ViewModel.Filters}"
+                          SelectedItem="{x:Bind ViewModel.SelectedFilter, Mode=TwoWay}" DisplayMemberPath="Text" />
+                <ComboBox x:Uid="ReviewCategoryComboBox" MinWidth="180" ItemsSource="{x:Bind ViewModel.Categories}"
+                          SelectedItem="{x:Bind ViewModel.SelectedCategory, Mode=TwoWay}" DisplayMemberPath="Text" />
+                <ToggleButton x:Uid="ReviewShowFacesButton" IsChecked="{x:Bind ViewModel.ShowFaces, Mode=TwoWay}" VerticalAlignment="Bottom" />
+                <Button x:Uid="ReviewToggleExcludedButton" Click="OnToggleExcluded" VerticalAlignment="Bottom">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="X" />
+                    </Button.KeyboardAccelerators>
+                </Button>
+                <TextBlock Text="{x:Bind ViewModel.ShownCount, Mode=OneWay}" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <GridView x:Name="Grid" x:Uid="ReviewGrid" Grid.Row="1" ItemsSource="{x:Bind ViewModel.Tiles}" SelectionMode="Extended"
+                      ContainerContentChanging="OnContainerContentChanging">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ImageTileViewModel">
+                        <StackPanel Width="196" Padding="6" Spacing="4" Opacity="{x:Bind Opacity, Mode=OneWay}">
+                            <Grid Width="184" Height="184">
+                                <Canvas Width="{x:Bind CanvasWidth, Mode=OneWay}" Height="{x:Bind CanvasHeight, Mode=OneWay}"
+                                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="{x:Bind CanvasMargin, Mode=OneWay}"
+                                        Background="{ThemeResource ControlStrongFillColorDefaultBrush}">
+                                    <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="Fill"
+                                           Canvas.Left="{x:Bind Picture.Left, Mode=OneWay}" Canvas.Top="{x:Bind Picture.Top, Mode=OneWay}"
+                                           Width="{x:Bind Picture.Width, Mode=OneWay}" Height="{x:Bind Picture.Height, Mode=OneWay}" />
+                                    <Rectangle Fill="#99000000" Canvas.Left="{x:Bind ShadeTop.Left, Mode=OneWay}" Canvas.Top="{x:Bind ShadeTop.Top, Mode=OneWay}"
+                                               Width="{x:Bind ShadeTop.Width, Mode=OneWay}" Height="{x:Bind ShadeTop.Height, Mode=OneWay}" />
+                                    <Rectangle Fill="#99000000" Canvas.Left="{x:Bind ShadeBottom.Left, Mode=OneWay}" Canvas.Top="{x:Bind ShadeBottom.Top, Mode=OneWay}"
+                                               Width="{x:Bind ShadeBottom.Width, Mode=OneWay}" Height="{x:Bind ShadeBottom.Height, Mode=OneWay}" />
+                                    <Rectangle Fill="#99000000" Canvas.Left="{x:Bind ShadeLeft.Left, Mode=OneWay}" Canvas.Top="{x:Bind ShadeLeft.Top, Mode=OneWay}"
+                                               Width="{x:Bind ShadeLeft.Width, Mode=OneWay}" Height="{x:Bind ShadeLeft.Height, Mode=OneWay}" />
+                                    <Rectangle Fill="#99000000" Canvas.Left="{x:Bind ShadeRight.Left, Mode=OneWay}" Canvas.Top="{x:Bind ShadeRight.Top, Mode=OneWay}"
+                                               Width="{x:Bind ShadeRight.Width, Mode=OneWay}" Height="{x:Bind ShadeRight.Height, Mode=OneWay}" />
+                                    <Rectangle Stroke="White" StrokeThickness="1.5" Canvas.Left="{x:Bind Window.Left, Mode=OneWay}" Canvas.Top="{x:Bind Window.Top, Mode=OneWay}"
+                                               Width="{x:Bind Window.Width, Mode=OneWay}" Height="{x:Bind Window.Height, Mode=OneWay}" />
+                                    <ItemsControl ItemsSource="{x:Bind Faces, Mode=OneWay}" Visibility="{x:Bind ShowFaces, Mode=OneWay}" IsTabStop="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <Canvas />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TileRect">
+                                                <Rectangle Stroke="#FF4CC2FF" StrokeThickness="1.5" Width="{x:Bind Width}" Height="{x:Bind Height}"
+                                                           Margin="{x:Bind vm:Bool.Offset(Left, Top)}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Canvas>
+                            </Grid>
+                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                            <ItemsControl ItemsSource="{x:Bind Badges, Mode=OneWay}" IsTabStop="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VariableSizedWrapGrid Orientation="Horizontal" ItemHeight="22" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:Badge">
+                                        <Border CornerRadius="4" Padding="6,1" Margin="0,0,4,2"
+                                                Background="{x:Bind vm:Bool.BadgeBrush(IsWarning)}">
+                                            <TextBlock Text="{x:Bind Text}" FontSize="11" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+        </Grid>
     </Grid>
 </Page>

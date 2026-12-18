@@ -21,6 +21,15 @@ public sealed record FaceBox(double X, double Y, double Width, double Height, do
 {
     public double Area => Width * Height;
 
+    /// <summary>The same face after the image is turned clockwise by <paramref name="degrees"/> (0, 90, 180, 270).</summary>
+    public FaceBox Rotate(int degrees) => (((degrees % 360) + 360) % 360) switch
+    {
+        90 => this with { X = 1 - Y - Height, Y = X, Width = Height, Height = Width },
+        180 => this with { X = 1 - X - Width, Y = 1 - Y - Height },
+        270 => this with { X = Y, Y = 1 - X - Width, Width = Height, Height = Width },
+        _ => this,
+    };
+
     /// <summary>Intersection over union with another box (0 = disjoint, 1 = identical).</summary>
     public double IntersectionOverUnion(FaceBox other)
     {

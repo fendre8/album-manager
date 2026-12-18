@@ -4,6 +4,7 @@ using AlbumManager.Core.Import;
 using AlbumManager.Core.Localization;
 using AlbumManager.Core.Model;
 using AlbumManager.Core.Persistence;
+using AlbumManager.Core.Planning;
 using AlbumManager.Imaging.Analysis;
 using AlbumManager.Imaging.Projects;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -12,8 +13,8 @@ using Microsoft.UI.Dispatching;
 
 namespace AlbumManager.App.ViewModels;
 
-/// <summary>One image as listed until the review grid (#17) replaces the list.</summary>
-public sealed record ImageRow(string File, string Kind, string Faces, string Status, bool IsProblem, string? Problem);
+/// <summary>A file that cannot be read, with the reason.</summary>
+public sealed record ProblemRow(string File, string Problem);
 
 /// <summary>
 /// An open project: its images, the background analysis (REQ-IMP-08) and saving the results.
@@ -27,7 +28,7 @@ public sealed partial class ProjectViewModel : ObservableObject
     private readonly ILocalizer _l;
     private readonly DispatcherQueue _dispatcher;
     private readonly SemaphoreSlim _saveGate = new(1, 1);
-    private readonly Dictionary<string, int> _rowIndex = new(SourcePath.Comparer);
+    private readonly Dictionary<string, ImageTileViewModel> _tiles = new(SourcePath.Comparer);
     private CancellationTokenSource? _analysisCancel;
     private Task _analysisTask = Task.CompletedTask;
     private Project _project;
@@ -43,7 +44,16 @@ public sealed partial class ProjectViewModel : ObservableObject
         FilePath = opened.FilePath;
         Title = Path.GetFileName(_project.SourceFolder);
         RescanMessage = DescribeRescan(opened.Rescan, opened.Existed);
-        RebuildRows();
+
+        Filters = [.. Enum.GetValues<ReviewFilter>().Select(f => new FilterChoice<ReviewFilter>(f, _l.Get($"Filter_{f}")))];
+        Categories =
+        [
+            new FilterChoice<SourceCategory?>(null, _l.Get("Category_All")),
+            .. Enum.GetValues<SourceCategory>().Select(c => new FilterChoice<SourceCategory?>(c, _l.Get($"Category_{c}"))),
+        ];
+        SelectedFilter = Filters[0];
+        SelectedCategory = Categories[0];
+        BuildTiles();
     }
 
     public string FilePath { get; }
@@ -54,10 +64,59 @@ public sealed partial class ProjectViewModel : ObservableObject
 
     public Project Project => _project;
 
-    /// <summary>The images, then (if any) the problem files first for visibility.</summary>
-    public ObservableCollection<ImageRow> Rows { get; } = [];
+    /// <summary>The tiles that pass the filters, in file order.</summary>
+    public ObservableCollection<ImageTileViewModel> Tiles { get; } = [];
 
-    public ObservableCollection<ImageRow> Problems { get; } = [];
+    public ObservableCollection<ProblemRow> Problems { get; } = [];
+
+    public IReadOnlyList<FilterChoice<ReviewFilter>> Filters { get; }
+
+    public IReadOnlyList<FilterChoice<SourceCategory?>> Categories { get; }
+
+    [ObservableProperty]
+    public partial FilterChoice<ReviewFilter> SelectedFilter { get; set; }
+
+    [ObservableProperty]
+    public partial FilterChoice<SourceCategory?> SelectedCategory { get; set; }
+
+    [ObservableProperty]
+    public partial bool ShowFaces { get; set; }
+
+    [ObservableProperty]
+    public partial string ShownCount { get; set; } = "";
+
+    partial void OnSelectedFilterChanged(FilterChoice<ReviewFilter> value) => ApplyFilter();
+
+    partial void OnSelectedCategoryChanged(FilterChoice<SourceCategory?> value) => ApplyFilter();
+
+    partial void OnShowFacesChanged(bool value)
+    {
+        foreach (var tile in _tiles.Values)
+        {
+            tile.ShowFaces = value;
+        }
+    }
+
+    /// <summary>
+    /// Excludes the images from the export, or includes them again if all of them are
+    /// excluded already (REQ-PRJ-04). Saved right away.
+    /// </summary>
+    public void ToggleExcluded(IReadOnlyList<ImageTileViewModel> tiles)
+    {
+        if (tiles.Count == 0)
+        {
+            return;
+        }
+        bool exclude = !tiles.All(t => t.IsExcluded);
+        foreach (var tile in tiles)
+        {
+            _project = _project.WithImage(tile.File, i => i with { Edits = i.Edits with { Excluded = exclude } });
+        }
+        RefreshTiles(tiles.Select(t => t.File));
+        ApplyFilter();
+        UpdateStatus();
+        _ = SaveAsync();
+    }
 
     public string? RescanMessage { get; }
 
@@ -160,6 +219,8 @@ public sealed partial class ProjectViewModel : ObservableObject
         _analysisCancel?.Dispose();
         _analysisCancel = null;
         _cancelledStatus = cancelled ? _l.Format("Project_AnalysisCancelled", done, jobs.Count) : null;
+        RefreshTiles([], hints: true);
+        ApplyFilter();
         UpdateStatus();
         await SaveAsync();
     }
@@ -171,10 +232,7 @@ public sealed partial class ProjectViewModel : ObservableObject
             ? _project.WithAnalysis(job.File, job.Identity, analysis)
             : _project.WithAnalysisError(job.File, result.Outcome.Error, result.Outcome.Message);
 
-        if (_project.Find(job.File) is { } image)
-        {
-            UpdateRow(image);
-        }
+        RefreshTiles([job.File], hints: done % SaveEvery == 0 || done == total);
         ProgressValue = done;
         AnalysisStatus = _l.Format("Project_Analyzing", done, total);
 
@@ -217,24 +275,73 @@ public sealed partial class ProjectViewModel : ObservableObject
         return done.Task;
     }
 
-    private void RebuildRows()
+    private ProjectPlan _plan = new(new Dictionary<string, ImagePlan>(), new Dictionary<string, IReadOnlyList<string>>(), new HashSet<string>());
+
+    private void BuildTiles()
     {
-        Rows.Clear();
-        _rowIndex.Clear();
-        foreach (var image in _project.Images)
+        _plan = ImagePlanner.PlanAll(_project);
+        _tiles.Clear();
+        foreach (var image in _project.Images.Where(i => i.Status == ImageStatus.Present))
         {
-            _rowIndex[image.File] = Rows.Count;
-            Rows.Add(ToRow(image));
+            if (_plan.Plans.TryGetValue(image.File, out var plan))
+            {
+                var tile = new ImageTileViewModel(image, plan, _project.SourceFolder, _l, _services.Thumbnails);
+                tile.Update(image, plan, _plan.DuplicateOf.ContainsKey(image.File), _plan.Undated.Contains(image.File));
+                _tiles[image.File] = tile;
+            }
         }
+        ApplyFilter();
         UpdateStatus();
     }
 
-    private void UpdateRow(ProjectImage image)
+    /// <summary>
+    /// Re-plans the given images; with <paramref name="hints"/> also the duplicate and undated
+    /// hints of every tile (they depend on other images).
+    /// </summary>
+    private void RefreshTiles(IEnumerable<string> files, bool hints = false)
     {
-        if (_rowIndex.TryGetValue(image.File, out int i))
+        IEnumerable<string> targets = files;
+        if (hints)
         {
-            Rows[i] = ToRow(image);
+            _plan = ImagePlanner.PlanAll(_project);
+            targets = _tiles.Keys.ToList();
         }
+        foreach (string file in targets)
+        {
+            if (_tiles.TryGetValue(file, out var tile) && _project.Find(file) is { } image)
+            {
+                if (image.Status != ImageStatus.Present)
+                {
+                    _tiles.Remove(file);
+                    Tiles.Remove(tile);
+                    continue;
+                }
+                var plan = hints && _plan.Plans.TryGetValue(file, out var p) ? p : ImagePlanner.Plan(image, _project.Settings);
+                if (plan is not null)
+                {
+                    tile.Update(image, plan, _plan.DuplicateOf.ContainsKey(file), _plan.Undated.Contains(file));
+                }
+            }
+        }
+    }
+
+    private void ApplyFilter()
+    {
+        var filter = SelectedFilter?.Value ?? ReviewFilter.All;
+        var category = SelectedCategory?.Value;
+        var shown = _tiles.Values.Where(t => ReviewFilters.Matches(t, filter, category))
+            .OrderBy(t => t.File, SourcePath.Comparer).ToList();
+
+        // Rebuilding only when the set changed keeps the grid's scroll position and selection.
+        if (!shown.SequenceEqual(Tiles))
+        {
+            Tiles.Clear();
+            foreach (var tile in shown)
+            {
+                Tiles.Add(tile);
+            }
+        }
+        ShownCount = _l.Format("Project_Shown", Tiles.Count, _tiles.Count);
     }
 
     private void UpdateStatus()
@@ -254,32 +361,10 @@ public sealed partial class ProjectViewModel : ObservableObject
         Problems.Clear();
         foreach (var image in images.Where(i => i.Status == ImageStatus.Unreadable))
         {
-            Problems.Add(ToRow(image));
+            Problems.Add(new ProblemRow(image.File, Messages.ForReadError(_l, image.Error)));
         }
         OnPropertyChanged(nameof(HasProblems));
         OnPropertyChanged(nameof(ProblemsHeader));
-    }
-
-    private ImageRow ToRow(ProjectImage image)
-    {
-        string kind = image.Classification?.Category switch
-        {
-            SourceCategory.Camera => _l.Get("Category_Camera"),
-            SourceCategory.Screenshot => _l.Get("Category_Screenshot"),
-            SourceCategory.Downloaded => _l.Get("Category_Downloaded"),
-            SourceCategory.Unknown => _l.Get("Category_Unknown"),
-            _ => "",
-        };
-        string faces = image.Analysis is { IsCurrent: true } a ? _l.Format("Project_Faces", a.Faces.Count)
-            : image.Status == ImageStatus.Present ? _l.Get("Project_FacesPending") : "";
-        string status = image.Status switch
-        {
-            ImageStatus.Removed => _l.Get("Status_Removed"),
-            ImageStatus.Unreadable => _l.Get("Status_Unreadable"),
-            _ => image.Edits.Excluded ? _l.Get("Status_Excluded") : "",
-        };
-        string? problem = image.Status == ImageStatus.Unreadable ? Messages.ForReadError(_l, image.Error) : null;
-        return new ImageRow(image.File, kind, faces, status, problem is not null, problem);
     }
 
     private string? DescribeRescan(RescanSummary s, bool existed)

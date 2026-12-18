@@ -29,10 +29,6 @@
   <data name="ProjectErrorInfoBar.Title" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="ProjectCancelAnalysisButton.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="ProjectStartAnalysisButton.Content" xml:space="preserve"><value>Analyse</value></data>
-  <data name="ProjectColumnFile.Text" xml:space="preserve"><value>File</value></data>
-  <data name="ProjectColumnKind.Text" xml:space="preserve"><value>Source</value></data>
-  <data name="ProjectColumnFaces.Text" xml:space="preserve"><value>Faces</value></data>
-  <data name="ProjectColumnStatus.Text" xml:space="preserve"><value>Status</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>The project file no longer exists.</value></data>
   <data name="Error_ProjectNewerVersion" xml:space="preserve"><value>This project was saved by a newer version of Album Manager. Update the app to open it.</value></data>
   <data name="Error_ProjectCorrupt" xml:space="preserve"><value>The project file is damaged: {0}</value></data>
@@ -52,15 +48,42 @@
   <data name="Project_AnalysisDone" xml:space="preserve"><value>All images are analysed.</value></data>
   <data name="Project_AnalysisPending" xml:space="preserve"><value>{0} images still need analysis.</value></data>
   <data name="Project_Summary" xml:space="preserve"><value>{0} images · {1} removed · {2} unreadable</value></data>
-  <data name="Project_Faces" xml:space="preserve"><value>{0}</value></data>
-  <data name="Project_FacesPending" xml:space="preserve"><value>…</value></data>
   <data name="Project_Created" xml:space="preserve"><value>New project with {0} images. The analysis runs in the background; you can keep working.</value></data>
   <data name="Project_RescanChanges" xml:space="preserve"><value>Since the last time: {0} new, {1} changed, {2} removed, {3} back again.</value></data>
-  <data name="Status_Removed" xml:space="preserve"><value>Removed</value></data>
-  <data name="Status_Unreadable" xml:space="preserve"><value>Unreadable</value></data>
-  <data name="Status_Excluded" xml:space="preserve"><value>Excluded</value></data>
   <data name="Category_Camera" xml:space="preserve"><value>Camera</value></data>
   <data name="Category_Screenshot" xml:space="preserve"><value>Screenshot</value></data>
   <data name="Category_Downloaded" xml:space="preserve"><value>Downloaded</value></data>
   <data name="Category_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="ReviewFilterComboBox.Header" xml:space="preserve"><value>Show</value></data>
+  <data name="ReviewCategoryComboBox.Header" xml:space="preserve"><value>Source</value></data>
+  <data name="ReviewShowFacesButton.Content" xml:space="preserve"><value>Faces</value></data>
+  <data name="ReviewShowFacesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Show the detected faces</value></data>
+  <data name="ReviewToggleExcludedButton.Content" xml:space="preserve"><value>Exclude / include</value></data>
+  <data name="ReviewToggleExcludedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Leave the selected images out of the export, or take them back (X). Nothing is deleted.</value></data>
+  <data name="ReviewGrid.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Images</value></data>
+  <data name="Filter_All" xml:space="preserve"><value>All images</value></data>
+  <data name="Filter_Problems" xml:space="preserve"><value>Needs a look</value></data>
+  <data name="Filter_NoFace" xml:space="preserve"><value>No face</value></data>
+  <data name="Filter_FacesDontFit" xml:space="preserve"><value>Faces don't fit</value></data>
+  <data name="Filter_FaceAtEdge" xml:space="preserve"><value>Face at the edge</value></data>
+  <data name="Filter_WrongOrientation" xml:space="preserve"><value>Wrong orientation</value></data>
+  <data name="Filter_Manual" xml:space="preserve"><value>Edited by hand</value></data>
+  <data name="Filter_Excluded" xml:space="preserve"><value>Excluded</value></data>
+  <data name="Filter_Undated" xml:space="preserve"><value>No date</value></data>
+  <data name="Filter_Duplicates" xml:space="preserve"><value>Possible duplicates</value></data>
+  <data name="Filter_Pending" xml:space="preserve"><value>Not analysed yet</value></data>
+  <data name="Category_All" xml:space="preserve"><value>All sources</value></data>
+  <data name="Badge_Excluded" xml:space="preserve"><value>Excluded</value></data>
+  <data name="Badge_Pending" xml:space="preserve"><value>Analysing…</value></data>
+  <data name="Badge_NoFace" xml:space="preserve"><value>No face</value></data>
+  <data name="Badge_FacesDontFit" xml:space="preserve"><value>Faces don't fit</value></data>
+  <data name="Badge_FaceAtEdge" xml:space="preserve"><value>Face at edge</value></data>
+  <data name="Badge_WrongOrientation" xml:space="preserve"><value>Orientation</value></data>
+  <data name="Badge_LowResolution" xml:space="preserve"><value>Low resolution</value></data>
+  <data name="Badge_Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Badge_Pad" xml:space="preserve"><value>Padded</value></data>
+  <data name="Badge_PadTrim" xml:space="preserve"><value>Padded, trimmed</value></data>
+  <data name="Badge_Duplicate" xml:space="preserve"><value>Duplicate?</value></data>
+  <data name="Badge_Undated" xml:space="preserve"><value>No date</value></data>
+  <data name="Project_Shown" xml:space="preserve"><value>Showing {0} of {1}</value></data>
 </root>
