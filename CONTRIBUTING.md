@@ -39,6 +39,10 @@ Notes:
   with the build), so no package deployment is needed. Release packaging is
   MSIX ([ADR-0007](docs/adr/0007-distribution-msix-github-releases.md)).
 - Warnings are errors. Code style: `.editorconfig`.
+- CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same
+  build and tests in Release on every pull request, plus
+  `pwsh build/Test-ResourceKeys.ps1`, which fails when a locale is missing a
+  resource key. *Build and test* is a required check for merging into `main`.
 
 The reference scripts in `scripts/` need Python 3.12 — see
 [scripts/README.md](scripts/README.md).

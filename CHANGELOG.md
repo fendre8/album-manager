@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- CI: GitHub Actions build and test on Windows for every pull request and
+  push to `main`, with a check that all locales have the same resource keys.
 - Solution skeleton: `AlbumManager.Core`, `AlbumManager.Imaging`, the WinUI 3
   app with an empty localized (hu-HU, en-US) main window, and xUnit v3 test
   projects; central package management, pinned SDK, `.editorconfig`.
