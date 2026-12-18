@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Crop editor (Enter or double click in the grid): move and resize the
+  frame with the ratio locked, by mouse and keyboard; rotate left/right;
+  fit mode; reset to automatic; low-resolution warning (10×15 cm at
+  300 DPI until export profiles); previous/next image.
 - Review grid: virtualized thumbnails with the print window, the outside
   darkened, face boxes on demand and flag badges; filters by flag, source,
   excluded, undated and possible duplicates; exclude/include with X.

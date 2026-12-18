@@ -61,4 +61,57 @@ public static class CropFrame
         var request = new CropRect((int)Math.Round(cx - (newWidth / 2.0)), (int)Math.Round(cy - (rect.Height / 2.0)), newWidth, rect.Height);
         return Constrain(request, imageWidth, imageHeight, settings);
     }
+
+    /// <summary>
+    /// Resizes by dragging a corner: the opposite corner stays put and the frame keeps the
+    /// target ratio, follows the pointer as far as the image allows, and is never smaller
+    /// than <see cref="MinimumSide"/> or larger than the planned window.
+    /// </summary>
+    /// <param name="rect">The frame before the drag.</param>
+    /// <param name="corner">The corner being dragged.</param>
+    /// <param name="pointerX">The pointer, in image pixels.</param>
+    /// <param name="pointerY">The pointer, in image pixels.</param>
+    public static CropRect ResizeFromCorner(CropRect rect, FrameCorner corner, double pointerX, double pointerY, int imageWidth, int imageHeight, CropSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        var window = CropPlanner.Window(imageWidth, imageHeight, settings);
+        double ratio = window.Width / (double)window.Height;
+        bool left = corner is FrameCorner.TopLeft or FrameCorner.BottomLeft;
+        bool top = corner is FrameCorner.TopLeft or FrameCorner.TopRight;
+        int ax = left ? rect.Right : rect.X, ay = top ? rect.Bottom : rect.Y;
+
+        // The room from the anchor towards the dragged corner, and the size the pointer asks for.
+        double roomW = left ? ax : imageWidth - ax, roomH = top ? ay : imageHeight - ay;
+        double wantW = Math.Max(Math.Abs(pointerX - ax), Math.Abs(pointerY - ay) * ratio);
+        double width = Math.Min(Math.Min(wantW, roomW), Math.Min(roomH * ratio, window.Width));
+        int minimum = Math.Min(MinimumSide, Math.Min(window.Width, window.Height));
+        width = Math.Max(width, ratio >= 1 ? minimum * ratio : minimum);
+
+        int w = Math.Min((int)Math.Round(width), window.Width);
+        int h = Math.Min(Math.Max(1, (int)Math.Round(w / ratio)), window.Height);
+        int x = Math.Clamp(left ? ax - w : ax, 0, imageWidth - w);
+        int y = Math.Clamp(top ? ay - h : ay, 0, imageHeight - h);
+        return new CropRect(x, y, w, h);
+    }
+
+    /// <summary>
+    /// The same region after the image is turned clockwise by <paramref name="degrees"/>
+    /// (a multiple of 90); <paramref name="imageWidth"/> × <paramref name="imageHeight"/> is the size before.
+    /// </summary>
+    public static CropRect Rotate(CropRect rect, int degrees, int imageWidth, int imageHeight) => (((degrees % 360) + 360) % 360) switch
+    {
+        90 => new CropRect(imageHeight - rect.Bottom, rect.X, rect.Height, rect.Width),
+        180 => new CropRect(imageWidth - rect.Right, imageHeight - rect.Bottom, rect.Width, rect.Height),
+        270 => new CropRect(rect.Y, imageWidth - rect.Right, rect.Height, rect.Width),
+        _ => rect,
+    };
+}
+
+/// <summary>A corner of the crop frame.</summary>
+public enum FrameCorner
+{
+    TopLeft,
+    TopRight,
+    BottomLeft,
+    BottomRight,
 }

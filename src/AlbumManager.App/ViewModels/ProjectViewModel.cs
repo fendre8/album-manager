@@ -97,6 +97,18 @@ public sealed partial class ProjectViewModel : ObservableObject
         }
     }
 
+    /// <summary>The tile of an image, if it is shown in the project.</summary>
+    public ImageTileViewModel? TileOf(string file) => _tiles.GetValueOrDefault(file);
+
+    /// <summary>Changes one image's edits (crop editor), re-plans its tile and saves.</summary>
+    public void UpdateEdits(string file, Func<ProjectImage, ImageEdits> change)
+    {
+        _project = _project.WithImage(file, i => i with { Edits = change(i) });
+        RefreshTiles([file]);
+        UpdateStatus();
+        _ = SaveAsync();
+    }
+
     /// <summary>
     /// Excludes the images from the export, or includes them again if all of them are
     /// excluded already (REQ-PRJ-04). Saved right away.

@@ -22,11 +22,15 @@ public sealed class ThumbnailCache(IImageReader reader, string folder, int maxCo
 
     public string Folder { get; } = folder;
 
+    /// <summary>The size of the crop editor's preview.</summary>
+    public const int PreviewLongSide = 1600;
+
     /// <summary>The cached thumbnail's path, made now if needed; null if the image cannot be read.</summary>
-    public async Task<string?> GetAsync(string fullPath, FileIdentity identity, int rotation, CancellationToken cancellationToken = default)
+    /// <param name="longSide">The long side: <see cref="LongSide"/> for the grid, <see cref="PreviewLongSide"/> for the editor.</param>
+    public async Task<string?> GetAsync(string fullPath, FileIdentity identity, int rotation, CancellationToken cancellationToken = default, int longSide = LongSide)
     {
         ArgumentNullException.ThrowIfNull(identity);
-        string target = PathFor(fullPath, identity, rotation);
+        string target = PathFor(fullPath, identity, rotation, longSide);
         if (File.Exists(target))
         {
             return target;
@@ -39,7 +43,7 @@ public sealed class ThumbnailCache(IImageReader reader, string folder, int maxCo
             {
                 return target;
             }
-            return await Task.Run(() => Make(fullPath, rotation, target), cancellationToken).ConfigureAwait(false);
+            return await Task.Run(() => Make(fullPath, rotation, target, longSide), cancellationToken).ConfigureAwait(false);
         }
         finally
         {
@@ -48,18 +52,18 @@ public sealed class ThumbnailCache(IImageReader reader, string folder, int maxCo
     }
 
     /// <summary>Where the thumbnail for this file version and rotation is stored.</summary>
-    public string PathFor(string fullPath, FileIdentity identity, int rotation)
+    public string PathFor(string fullPath, FileIdentity identity, int rotation, int longSide = LongSide)
     {
         ArgumentNullException.ThrowIfNull(identity);
         string key = string.Create(CultureInfo.InvariantCulture,
-            $"{Path.GetFullPath(fullPath).Normalize(NormalizationForm.FormC).ToUpperInvariant()}|{identity.Size}|{identity.ModifiedUtc.UtcTicks}|{rotation}|{LongSide}");
+            $"{Path.GetFullPath(fullPath).Normalize(NormalizationForm.FormC).ToUpperInvariant()}|{identity.Size}|{identity.ModifiedUtc.UtcTicks}|{rotation}|{longSide}");
         string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(key)))[..32];
         return Path.Combine(Folder, hash[..2], hash + ".jpg");
     }
 
-    private string? Make(string fullPath, int rotation, string target)
+    private string? Make(string fullPath, int rotation, string target, int longSide)
     {
-        var decoded = reader.Decode(fullPath, LongSide);
+        var decoded = reader.Decode(fullPath, longSide);
         if (!decoded.Succeeded)
         {
             return null;
