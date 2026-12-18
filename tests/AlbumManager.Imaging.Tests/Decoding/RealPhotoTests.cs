@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using AlbumManager.Imaging.Decoding;
+using AlbumManager.Imaging.Import;
 
 namespace AlbumManager.Imaging.Tests.Decoding;
 
@@ -54,5 +55,25 @@ public class RealPhotoTests(ITestOutputHelper output)
 
         output.WriteLine($"{files.Count} files; metadata {metaTime.ElapsedMilliseconds / files.Count} ms/file, decode to 1280 px {decodeTime.ElapsedMilliseconds / files.Count} ms/file");
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    [Fact]
+    public async Task Folder_scan_reads_every_photo_and_reports_categories()
+    {
+        string? folder = Environment.GetEnvironmentVariable(Variable);
+        Assert.SkipWhen(string.IsNullOrWhiteSpace(folder), $"Set {Variable} to a photo folder to run this test.");
+
+        var result = await new FolderScanner(new MagickImageReader()).ScanAsync(folder!, cancellationToken: TestContext.Current.CancellationToken);
+
+        foreach (var group in result.Images.GroupBy(i => (i.Classification!.Category, i.Classification.Rule)).OrderBy(g => g.Key.Category))
+        {
+            output.WriteLine($"{group.Key.Category,-11} {group.Key.Rule,-20} {group.Count(),4}  e.g. {string.Join(", ", group.Take(3).Select(i => Path.GetExtension(i.RelativePath)))}");
+        }
+        foreach (var skipped in result.Skipped)
+        {
+            output.WriteLine($"skipped: {Path.GetExtension(skipped.RelativePath)} {skipped.Error}");
+        }
+        Assert.NotEmpty(result.Images);
+        Assert.DoesNotContain(result.Skipped, s => SupportedFormats.IsSupported(s.RelativePath));
     }
 }

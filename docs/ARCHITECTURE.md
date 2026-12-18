@@ -80,6 +80,29 @@ Neither throws for a bad file: `ImageReadResult` carries `NotFound`,
 HEIC containers rotate their pixels themselves, so their EXIF orientation is
 ignored (otherwise they would be turned twice).
 
+## Scanning the source folder
+
+`AlbumManager.Imaging.Import.FolderScanner` lists the folder (subfolders only
+on request), reads each file's metadata in parallel with progress and
+cancellation, and returns a `ScanResult`: usable images and skipped files with
+their reason. It only reads. OS leftovers (`Thumbs.db`, `desktop.ini`,
+`.DS_Store`, `._*`, hidden and system files) are ignored, not listed.
+
+- **Paths** (`SourcePath`): relative to the folder, `/` separated, Unicode NFC;
+  `SourcePath.Comparer` compares like Windows does (NFC, case-insensitive)
+  (REQ-IMP-05).
+- **Identity** (`FileIdentity`): size + last-write time in whole seconds; a
+  SHA-256 is added on demand and then decides on its own.
+- **Category** (`SourceClassifier`, REQ-IMP-04), first rule that fits:
+  1. screenshot file name (`Screenshot_…`, `Képernyőkép …`, …) → screenshot,
+     even with camera metadata (phone screenshots carry it);
+  2. EXIF make or model → camera;
+  3. PNG → screenshot;
+  4. messaging name (`received_…`, `FB_IMG_…`, `IMG-…-WA…`, long hex or digit
+     names, …) → downloaded;
+  5. no capture date at all → downloaded;
+  6. otherwise unknown (e.g. an edited export that kept its dates).
+
 ## Coordinates
 
 All geometry is in **upright pixel coordinates** of the source: the image
