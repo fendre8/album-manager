@@ -147,7 +147,6 @@
   <data name="NameProblem_ReservedName" xml:space="preserve"><value>Windows reserves this name (e.g. CON, NUL, COM1).</value></data>
   <data name="NameProblem_EndsWithDotOrSpace" xml:space="preserve"><value>The name cannot end with a dot or a space.</value></data>
   <data name="NameProblem_TooLong" xml:space="preserve"><value>The name is too long (255 characters at most).</value></data>
-  <data name="NameProblem_None" xml:space="preserve"><value></value></data>
   <data name="NameProblem_Conflict" xml:space="preserve"><value>{0} already gets this name.</value></data>
   <data name="NamingNoSelection.Text" xml:space="preserve"><value>Select one or more images in the list to set the date or the name.</value></data>
   <data name="Naming_SelectionDetail" xml:space="preserve"><value>{0} · {1}</value></data>

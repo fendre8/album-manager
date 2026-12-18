@@ -147,7 +147,6 @@
   <data name="NameProblem_ReservedName" xml:space="preserve"><value>Ezt a nevet a Windows foglalja (pl. CON, NUL, COM1).</value></data>
   <data name="NameProblem_EndsWithDotOrSpace" xml:space="preserve"><value>A név nem végződhet pontra vagy szóközre.</value></data>
   <data name="NameProblem_TooLong" xml:space="preserve"><value>A név túl hosszú (legfeljebb 255 karakter).</value></data>
-  <data name="NameProblem_None" xml:space="preserve"><value></value></data>
   <data name="NameProblem_Conflict" xml:space="preserve"><value>Ezt a nevet már a(z) {0} kapja.</value></data>
   <data name="NamingNoSelection.Text" xml:space="preserve"><value>Jelölj ki egy vagy több képet a listában a dátum vagy a név megadásához.</value></data>
   <data name="Naming_SelectionDetail" xml:space="preserve"><value>{0} · {1}</value></data>
