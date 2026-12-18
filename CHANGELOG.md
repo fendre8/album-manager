@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Crop planner (`CropPlanner`): face-aware crop for any aspect ratio, square
+  orientation setting, flags, manual position and free manual frame
+  (`CropFrame` move/resize with the ratio locked); 1590 golden cases from the
+  reference script.
 - Windows built-in face detector as a second opinion and the merge step
   (largest first, IoU < 0.3); degrades to YuNet alone where Windows has no
   detector or it fails.

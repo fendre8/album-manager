@@ -13,4 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AlbumManager.Core\AlbumManager.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Golden data generated from the reference scripts (tests/fixtures/golden). -->
+    <None Include="..\fixtures\golden\*.csv" LinkBase="fixtures\golden" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
