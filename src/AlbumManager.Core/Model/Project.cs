@@ -24,6 +24,35 @@ public sealed record Project
 
     public ProjectImage? Find(string relativePath) =>
         Images.FirstOrDefault(i => SourcePath.Comparer.Equals(i.File, relativePath));
+
+    /// <summary>This project with one image changed; unchanged if there is no such image.</summary>
+    public Project WithImage(string relativePath, Func<ProjectImage, ProjectImage> change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        for (int i = 0; i < Images.Count; i++)
+        {
+            if (SourcePath.Comparer.Equals(Images[i].File, relativePath))
+            {
+                var images = Images.ToArray();
+                images[i] = change(images[i]);
+                return this with { Images = images };
+            }
+        }
+        return this;
+    }
+
+    /// <summary>
+    /// Stores an analysis result (REQ-PRJ-06) if the image is still the file that was analysed;
+    /// a file that changed or vanished meanwhile is left for the next scan.
+    /// </summary>
+    public Project WithAnalysis(string relativePath, FileIdentity analysedFile, ImageAnalysis analysis) =>
+        WithImage(relativePath, image => image.Status == ImageStatus.Present && image.Identity.Matches(analysedFile) ? image with { Analysis = analysis } : image);
+
+    /// <summary>Marks an image unreadable when the analysis could not decode it.</summary>
+    public Project WithAnalysisError(string relativePath, ImageReadError error, string? message) =>
+        WithImage(relativePath, image => image.Status == ImageStatus.Present
+            ? image with { Status = error == ImageReadError.NotFound ? ImageStatus.Removed : ImageStatus.Unreadable, Error = error == ImageReadError.NotFound ? ImageReadError.None : error, ErrorMessage = message }
+            : image);
 }
 
 /// <summary>How an image is fitted to the print ratio (REQ-CROP-05).</summary>

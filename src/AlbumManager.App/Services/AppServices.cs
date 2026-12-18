@@ -1,5 +1,10 @@
 using AlbumManager.Core.Localization;
 using AlbumManager.Core.Settings;
+using AlbumManager.Imaging.Analysis;
+using AlbumManager.Imaging.Decoding;
+using AlbumManager.Imaging.Faces;
+using AlbumManager.Imaging.Import;
+using AlbumManager.Imaging.Projects;
 
 namespace AlbumManager.App.Services;
 
@@ -9,10 +14,18 @@ namespace AlbumManager.App.Services;
 /// </summary>
 public sealed class AppServices
 {
+    private readonly Lazy<AnalysisRunner> _analysis;
+
     private AppServices(UserSettingsStore settingsStore, UserSettings settings)
     {
         SettingsStore = settingsStore;
         Settings = settings;
+        var reader = new MagickImageReader();
+        Reader = reader;
+        ProjectLoader = new ProjectLoader(new FolderScanner(reader));
+        // The face model is loaded on first use, not at startup.
+        Shell = new ViewModels.ShellViewModel(this);
+        _analysis = new(() => new AnalysisRunner(new ImageAnalyzer(reader, MergedFaceDetector.CreateDefault(new YuNetFaceDetector()))));
     }
 
     public UserSettingsStore SettingsStore { get; }
@@ -21,6 +34,18 @@ public sealed class AppServices
     public UserSettings Settings { get; }
 
     public ILocalizer Localizer { get; } = new ResourceLocalizer();
+
+    public IImageReader Reader { get; }
+
+    public ProjectLoader ProjectLoader { get; }
+
+    public AnalysisRunner Analysis => _analysis.Value;
+
+    /// <summary>Which project is open.</summary>
+    public ViewModels.ShellViewModel Shell { get; }
+
+    /// <summary>Folder and file pickers; MainWindow gives it its window.</summary>
+    public PickerService Pickers { get; } = new();
 
     /// <summary>%LOCALAPPDATA%\AlbumManager — per-user, not roamed.</summary>
     public static string DataFolder { get; } =

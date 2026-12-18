@@ -16,6 +16,8 @@ public sealed class UserSettingsStore(string path)
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
+    private readonly Lock _gate = new();
+
     public string Path { get; } = path;
 
     public UserSettings Load()
@@ -51,6 +53,22 @@ public sealed class UserSettingsStore(string path)
         File.Move(temp, Path, overwrite: true);
     }
 
+    /// <summary>Loads, changes and saves in one step, so separate parts of the app do not overwrite each other's settings.</summary>
+    public UserSettings Update(Func<UserSettings, UserSettings> change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        lock (_gate)
+        {
+            var updated = change(Load());
+            Save(updated);
+            return updated;
+        }
+    }
+
     private static UserSettings Sanitize(UserSettings settings) =>
-        settings with { Language = AppLanguages.Normalize(settings.Language) };
+        settings with
+        {
+            Language = AppLanguages.Normalize(settings.Language),
+            RecentProjects = (settings.RecentProjects ?? []).Where(p => !string.IsNullOrWhiteSpace(p)).Take(UserSettings.MaxRecentProjects).ToList(),
+        };
 }

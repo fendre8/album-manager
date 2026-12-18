@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- App shell: new project from a folder, open a project, recent projects;
+  background analysis (faces + hash) with progress and cancel, saved as it
+  goes; unreadable files and open errors shown; Hungarian and English.
 - Project file (`.albumproj`): model, JSON load/save with schema version and
   migrations, source folder relative to the project file, analysis cache
   invalidated by size + modification time, rescan that adds new images and

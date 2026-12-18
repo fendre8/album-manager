@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <Grid x:Name="AppTitleBar" Height="48" Padding="16,0">
-            <TextBlock x:Uid="AppTitleText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock x:Name="AppTitleText" x:Uid="AppTitleText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
         </Grid>
 
         <NavigationView
@@ -28,6 +28,11 @@
                 <NavigationViewItem x:Uid="NavHome" Tag="Home">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Home" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="NavProject" x:Uid="NavProject" Tag="Project" IsEnabled="False">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Pictures" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
