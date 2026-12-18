@@ -1,0 +1,56 @@
+using System.Text.Json;
+using AlbumManager.Core.Localization;
+
+namespace AlbumManager.Core.Settings;
+
+/// <summary>
+/// Loads and saves <see cref="UserSettings"/> as JSON. A missing or unreadable file never
+/// stops the app: it falls back to the defaults. Saving writes a temporary file first and
+/// then replaces the old one, so a crash cannot leave half a file behind.
+/// </summary>
+public sealed class UserSettingsStore(string path)
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    };
+
+    public string Path { get; } = path;
+
+    public UserSettings Load()
+    {
+        try
+        {
+            if (!File.Exists(Path))
+            {
+                return UserSettings.Default;
+            }
+
+            var loaded = JsonSerializer.Deserialize<UserSettings>(File.ReadAllText(Path), Options);
+            return loaded is null ? UserSettings.Default : Sanitize(loaded);
+        }
+        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return UserSettings.Default;
+        }
+    }
+
+    public void Save(UserSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        string? folder = System.IO.Path.GetDirectoryName(Path);
+        if (!string.IsNullOrEmpty(folder))
+        {
+            Directory.CreateDirectory(folder);
+        }
+
+        string temp = Path + ".tmp";
+        File.WriteAllText(temp, JsonSerializer.Serialize(Sanitize(settings) with { SchemaVersion = UserSettings.CurrentSchemaVersion }, Options));
+        File.Move(temp, Path, overwrite: true);
+    }
+
+    private static UserSettings Sanitize(UserSettings settings) =>
+        settings with { Language = AppLanguages.Normalize(settings.Language) };
+}

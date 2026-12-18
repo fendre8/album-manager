@@ -61,6 +61,21 @@ The reference scripts in `scripts/` need Python 3.12 — see
 5. Pull requests are **squash-merged**; the PR title becomes the commit
    message, so make it a good Conventional Commit.
 
+## Localization
+
+Every user-visible string is a resource, in **both** `hu-HU` and `en-US`
+(`src/AlbumManager.App/Strings/<locale>/Resources.resw`):
+
+- In XAML, give the element an `x:Uid` and add `<Uid>.<Property>` keys, e.g.
+  `SettingsTitle.Text`, `NavHome.Content`, and for attached properties
+  `<Uid>.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name`.
+- In code, inject `ILocalizer` and use plain keys (`Settings_LanguageSystem`);
+  `Format` for placeholders (`{0}`), never string concatenation.
+- File names, report column names and log messages are not localized.
+- `pwsh build/Test-ResourceKeys.ps1` (also run by CI) checks that both files
+  have the same keys and no empty values.
+- To try the other language: Settings → Language, then restart.
+
 ## Definition of done
 
 - The issue's acceptance criteria are met.

@@ -155,6 +155,18 @@ through one localization service so view models never hold literal strings.
 Hungarian and English from the first UI commit
 ([ADR-0005](adr/0005-localization-from-day-one.md)).
 
+- `AlbumManager.Core.Localization.ILocalizer` is what view models and services
+  use; `ResourceLocalizer` (App) implements it over MRT Core.
+- The language is chosen in Settings and stored in the user settings
+  (`%LOCALAPPDATA%\AlbumManager\settings.json`, `UserSettingsStore`). `null`
+  follows the Windows display language.
+- At startup, before any XAML is loaded, `LanguageService.Apply` sets
+  `Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride`
+  and the .NET cultures. A change takes effect after a restart (the Settings
+  page offers one). Two pitfalls: the override rejects an empty string, so
+  "follow Windows" means *not setting it*; and a `ResourceLoader` keeps the
+  language of the moment it was created, so none may exist before the override.
+
 ## Testing
 
 - **Core:** xUnit; the crop and naming planners are tested against golden

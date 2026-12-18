@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Localization: `ILocalizer`, a Settings page to choose the UI language
+  (Windows setting, Magyar, English) with restart, user settings stored in
+  `%LOCALAPPDATA%\AlbumManager\settings.json`, navigation shell with Home and
+  Settings.
 - Imaging libraries decided after a spike on real photos (ADR-0004):
   Magick.NET, MetadataExtractor, ONNX Runtime for YuNet, Windows FaceDetector.
 - CI: GitHub Actions build and test on Windows for every pull request and

@@ -8,4 +8,13 @@
   <data name="AppTitleText.Text" xml:space="preserve"><value>Album Manager</value></data>
   <data name="WelcomeTitle.Text" xml:space="preserve"><value>Album Manager</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Prepare your photos for the print lab.</value></data>
+  <data name="NavHome.Content" xml:space="preserve"><value>Home</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsLanguageHeading.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageDescription.Text" xml:space="preserve"><value>The language of the app. "Use Windows setting" follows the Windows display language.</value></data>
+  <data name="SettingsLanguageComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="SettingsRestartInfoBar.Title" xml:space="preserve"><value>Restart required</value></data>
+  <data name="SettingsRestartInfoBar.Message" xml:space="preserve"><value>The new language is used after Album Manager restarts.</value></data>
+  <data name="SettingsRestartButton.Content" xml:space="preserve"><value>Restart now</value></data>
 </root>
