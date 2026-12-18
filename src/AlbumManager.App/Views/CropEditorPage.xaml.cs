@@ -54,6 +54,12 @@ public sealed partial class CropEditorPage : Page
         Draw();
     }
 
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        base.OnNavigatedFrom(e);
+        ViewModel.Detach();
+    }
+
     private void OnBack(object sender, RoutedEventArgs e)
     {
         if (Frame.CanGoBack)

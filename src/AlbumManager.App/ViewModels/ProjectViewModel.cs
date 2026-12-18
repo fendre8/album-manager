@@ -28,6 +28,7 @@ public sealed partial class ProjectViewModel : ObservableObject
     private readonly ILocalizer _l;
     private readonly DispatcherQueue _dispatcher;
     private readonly SemaphoreSlim _saveGate = new(1, 1);
+    private readonly EditHistory _history = new();
     private readonly Dictionary<string, ImageTileViewModel> _tiles = new(SourcePath.Comparer);
     private CancellationTokenSource? _analysisCancel;
     private Task _analysisTask = Task.CompletedTask;
@@ -110,36 +111,106 @@ public sealed partial class ProjectViewModel : ObservableObject
     public ImageTileViewModel? TileOf(string file) => _tiles.GetValueOrDefault(file);
 
     /// <summary>Changes one image's edits (crop editor), re-plans its tile and saves.</summary>
-    public void UpdateEdits(string file, Func<ProjectImage, ImageEdits> change)
+    public void UpdateEdits(string file, EditKind kind, Func<ProjectImage, ImageEdits> change)
     {
-        _project = _project.WithImage(file, i => i with { Edits = change(i) });
+        Commit(kind, p => p.WithImage(file, i => i with { Edits = change(i) }));
         RefreshTiles([file]);
         UpdateStatus();
-        _ = SaveAsync();
     }
 
     /// <summary>
     /// Changes the dates or names of images (naming view) and saves. The undated hints of the
     /// grid are planned again, since a date decides them.
     /// </summary>
-    public void UpdateNaming(IEnumerable<string> files, Func<ProjectImage, ImageEdits> change)
+    public void UpdateNaming(IEnumerable<string> files, EditKind kind, Func<ProjectImage, ImageEdits> change)
     {
-        foreach (string file in files)
+        Commit(kind, p =>
         {
-            _project = _project.WithImage(file, i => i with { Edits = change(i) });
-        }
+            foreach (string file in files)
+            {
+                p = p.WithImage(file, i => i with { Edits = change(i) });
+            }
+            return p;
+        });
         RefreshTiles([], hints: true);
         ApplyFilter();
-        _ = SaveAsync();
     }
 
     /// <summary>Changes the project settings (e.g. a camera clock offset), re-plans every tile and saves.</summary>
-    public void UpdateSettings(Func<ProjectSettings, ProjectSettings> change)
+    public void UpdateSettings(EditKind kind, Func<ProjectSettings, ProjectSettings> change)
     {
-        _project = _project with { Settings = change(_project.Settings) };
+        Commit(kind, p => p with { Settings = change(p.Settings) });
         RefreshTiles([], hints: true);
         ApplyFilter();
+    }
+
+    // ---- Undo and redo (REQ-PRJ-05) ----
+
+    /// <summary>Raised after an undo or redo changed edits, so open views show them.</summary>
+    public event EventHandler? EditsRestored;
+
+    public bool CanUndo => _history.CanUndo;
+
+    public bool CanRedo => _history.CanRedo;
+
+    /// <summary>"Undo: crop – apollo_03.jpg (Ctrl+Z)", for the button's tooltip.</summary>
+    public string UndoText => _history.NextUndo is { } e ? _l.Format("Undo_Tooltip", Describe(e)) : _l.Get("Undo_Nothing");
+
+    public string RedoText => _history.NextRedo is { } e ? _l.Format("Redo_Tooltip", Describe(e)) : _l.Get("Redo_Nothing");
+
+    [RelayCommand(CanExecute = nameof(CanUndo))]
+    public void Undo() => Restore(_history.Undo(_project, out _));
+
+    [RelayCommand(CanExecute = nameof(CanRedo))]
+    public void Redo() => Restore(_history.Redo(_project, out _));
+
+    // Every manual edit goes through here: recorded for undo, then saved.
+    private void Commit(EditKind kind, Func<Project, Project> change)
+    {
+        var before = _project;
+        _project = change(before);
+        if (_history.Record(before, _project, kind, DateTimeOffset.Now))
+        {
+            HistoryChanged();
+        }
         _ = SaveAsync();
+    }
+
+    private void Restore(Project? project)
+    {
+        if (project is null)
+        {
+            return;
+        }
+        _project = project;
+        RefreshTiles([], hints: true);
+        ApplyFilter();
+        UpdateStatus();
+        HistoryChanged();
+        _ = SaveAsync();
+        EditsRestored?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void HistoryChanged()
+    {
+        OnPropertyChanged(nameof(CanUndo));
+        OnPropertyChanged(nameof(CanRedo));
+        OnPropertyChanged(nameof(UndoText));
+        OnPropertyChanged(nameof(RedoText));
+        UndoCommand.NotifyCanExecuteChanged();
+        RedoCommand.NotifyCanExecuteChanged();
+    }
+
+    private string Describe(ProjectEdit edit)
+    {
+        string what = _l.Get($"EditKind_{edit.Kind}");
+        var files = edit.Files;
+        return files.Count switch
+        {
+            0 => what,
+            1 => _l.Format("Edit_OneImage", what, files[0]),
+            _ => _l.Format("Edit_Images", what, files.Count),
+        };
     }
 
     /// <summary>
@@ -153,14 +224,17 @@ public sealed partial class ProjectViewModel : ObservableObject
             return;
         }
         bool exclude = !tiles.All(t => t.IsExcluded);
-        foreach (var tile in tiles)
+        Commit(EditKind.Exclusion, p =>
         {
-            _project = _project.WithImage(tile.File, i => i with { Edits = i.Edits with { Excluded = exclude } });
-        }
+            foreach (var tile in tiles)
+            {
+                p = p.WithImage(tile.File, i => i with { Edits = i.Edits with { Excluded = exclude } });
+            }
+            return p;
+        });
         RefreshTiles(tiles.Select(t => t.File));
         ApplyFilter();
         UpdateStatus();
-        _ = SaveAsync();
     }
 
     public string? RescanMessage { get; }
@@ -291,11 +365,14 @@ public sealed partial class ProjectViewModel : ObservableObject
         }
     }
 
+    // Autosave (REQ-PRJ-05): ProjectFile.Save writes a temporary file and then replaces the
+    // project file. The state is taken once the previous save is done (back on the UI thread),
+    // so saves that queue up while one runs never write an older state over a newer one.
     private async Task SaveAsync()
     {
-        var snapshot = _project;
         _unsaved = 0;
         await _saveGate.WaitAsync();
+        var snapshot = _project;
         try
         {
             await Task.Run(() => ProjectFile.Save(snapshot, FilePath));

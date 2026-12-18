@@ -15,6 +15,7 @@ public sealed partial class NamingPage : Page
         // Not cached: each visit plans the names from the project as it is now.
         ViewModel = new NamingViewModel(project, App.Current.Services.Localizer);
         InitializeComponent();
+        Unloaded += (_, _) => ViewModel.Detach();
     }
 
     public NamingViewModel ViewModel { get; }

@@ -8,6 +8,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Undo and redo of every manual edit (crop, rotation, fit, reset, exclusion,
+  date, name, camera clock correction) with Ctrl+Z / Ctrl+Y (or
+  Ctrl+Shift+Z) and buttons on the review, naming and crop editor pages;
+  quick keyboard nudges of a crop are one step. The history lasts while the
+  project is open. Autosave always writes the newest state.
 - Naming view: every exported image with its planned name, date and date
   source; filters for undated, manual and invalid names; a date for one or
   more images (the day alone gives `_000000`, the file modification time is

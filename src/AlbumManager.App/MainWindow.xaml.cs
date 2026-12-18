@@ -3,6 +3,7 @@ using AlbumManager.App.Views;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Windows.Graphics;
 
 namespace AlbumManager.App;
@@ -95,6 +96,24 @@ public sealed partial class MainWindow : Window
         _closing = true;
         await _shell.CloseAsync();
         Close();
+    }
+
+    private void OnUndoInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (_shell.Project is { CanUndo: true } project)
+        {
+            project.Undo();
+        }
+        args.Handled = true;
+    }
+
+    private void OnRedoInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (_shell.Project is { CanRedo: true } project)
+        {
+            project.Redo();
+        }
+        args.Handled = true;
     }
 
     private void OnNavigationSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

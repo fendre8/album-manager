@@ -82,6 +82,14 @@
                         <KeyboardAccelerator Key="X" />
                     </Button.KeyboardAccelerators>
                 </Button>
+                <Button x:Uid="UndoButton" Command="{x:Bind ViewModel.UndoCommand}" VerticalAlignment="Bottom"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.UndoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Undo" />
+                </Button>
+                <Button x:Uid="RedoButton" Command="{x:Bind ViewModel.RedoCommand}" VerticalAlignment="Bottom"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.RedoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Redo" />
+                </Button>
                 <TextBlock Text="{x:Bind ViewModel.ShownCount, Mode=OneWay}" VerticalAlignment="Bottom" Margin="0,0,0,6"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>

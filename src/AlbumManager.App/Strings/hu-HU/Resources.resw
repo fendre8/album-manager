@@ -171,4 +171,20 @@
   <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Név beállítása</value></data>
   <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatikus név</value></data>
   <data name="NamingNameManyHint.Text" xml:space="preserve"><value>Nevet egyszerre egy képnek adhatsz.</value></data>
+  <data name="UndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visszavonás</value></data>
+  <data name="RedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mégis</value></data>
+  <data name="Undo_Tooltip" xml:space="preserve"><value>Visszavonás: {0} (Ctrl+Z)</value></data>
+  <data name="Undo_Nothing" xml:space="preserve"><value>Nincs mit visszavonni (Ctrl+Z)</value></data>
+  <data name="Redo_Tooltip" xml:space="preserve"><value>Mégis: {0} (Ctrl+Y)</value></data>
+  <data name="Redo_Nothing" xml:space="preserve"><value>Nincs mit újra elvégezni (Ctrl+Y)</value></data>
+  <data name="Edit_OneImage" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Edit_Images" xml:space="preserve"><value>{0} – {1} kép</value></data>
+  <data name="EditKind_Crop" xml:space="preserve"><value>kivágás</value></data>
+  <data name="EditKind_Rotation" xml:space="preserve"><value>forgatás</value></data>
+  <data name="EditKind_Fit" xml:space="preserve"><value>illesztés</value></data>
+  <data name="EditKind_Reset" xml:space="preserve"><value>visszaállítás automatikusra</value></data>
+  <data name="EditKind_Exclusion" xml:space="preserve"><value>kihagyás / visszavétel</value></data>
+  <data name="EditKind_Date" xml:space="preserve"><value>dátum</value></data>
+  <data name="EditKind_Name" xml:space="preserve"><value>név</value></data>
+  <data name="EditKind_ClockOffset" xml:space="preserve"><value>órakorrekció</value></data>
 </root>
