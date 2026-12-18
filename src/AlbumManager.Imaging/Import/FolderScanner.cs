@@ -49,7 +49,7 @@ public sealed class FolderScanner(IImageReader reader)
             AttributesToSkip = FileAttributes.Hidden | FileAttributes.System,
         };
         var files = new DirectoryInfo(folder).EnumerateFiles("*", enumeration)
-            .Where(f => !IsIgnored(f.Name))
+            .Where(f => !IsIgnored(f.Name) && !InProjectFolder(folder, f))
             .ToList();
 
         var results = new ConcurrentBag<ScannedFile>();
@@ -71,6 +71,11 @@ public sealed class FolderScanner(IImageReader reader)
             ordered.Where(r => r.IsUsable).ToList(),
             ordered.Where(r => !r.IsUsable).ToList());
     }
+
+    // The default project folder (_album-manager) holds the project file and maybe exports.
+    private static bool InProjectFolder(string root, FileInfo file) =>
+        SourcePath.ToRelative(root, file.FullName).Split('/')[..^1]
+            .Any(d => string.Equals(d, AlbumManager.Core.Persistence.ProjectFile.DefaultFolderName, StringComparison.OrdinalIgnoreCase));
 
     // AppleDouble "._name" files hold macOS metadata, not images.
     private static bool IsIgnored(string name) => IgnoredNames.Contains(name) || name.StartsWith("._", StringComparison.Ordinal);

@@ -215,37 +215,49 @@ upright pixels. A manual rotation therefore invalidates the automatic crop
 
 ## Project file
 
-One JSON file (extension `.albumproj`), human-readable, versioned:
+One JSON file (extension `.albumproj`), human-readable, versioned. By default
+it lives in `<source>\_album-manager\<folder name>.albumproj`; the scanner
+never looks inside `_album-manager`. Values that are automatic or default are
+left out.
 
 ```jsonc
 {
   "schemaVersion": 1,
-  "sourceFolder": "..",                 // relative to the project file when possible
+  "sourceFolder": "..",                 // relative to the project file; absolute on another drive
   "settings": {
-    "squareOrientation": "landscape",
-    "datePatterns": ["..."],            // user-defined regexes (REQ-NAME-02)
+    "aspect": [3, 2],
+    "squareOrientation": "landscape",   // landscape | portrait
+    "defaultFit": "crop",               // crop | pad | padTrim
+    "datePatterns": [ { "name": "Trip", "pattern": "^trip_(?<year>\\d{4})…" } ],
     "clockOffsets": { "Canon EOS 600D": "-01:00:00" },
-    "undatedPolicy": "keepOriginalName",
-    "exportProfile": { /* see below */ }
+    "undatedPolicy": "keepOriginalName" // keepOriginalName | exclude
+    // "exportProfile": added with the export (#21)
   },
   "images": [
     {
-      "file": "IMG_1261.HEIC",          // NFC-normalized relative path
-      "identity": { "size": 2481234, "modified": "2026-11-02T10:11:12Z", "sha256": "..." },
-      "state": "active",                // active | excluded | removed | unreadable
-      "analysis": {                     // cache, recomputable
-        "uprightSize": [3024, 4032], "orientation": 6,
-        "camera": "Apple iPhone 13", "category": "camera",
-        "dates": { "exifOriginal": "2025:06:14 18:30:12", "...": "..." },
-        "faces": [ { "x": 0.41, "y": 0.22, "w": 0.12, "h": 0.16, "score": 0.93, "source": "yunet" } ],
-        "phash": "..."
+      "file": "IMG_1261.HEIC",          // NFC, '/' separated, relative to the source folder
+      "identity": { "size": 2481234, "modified": "2026-11-02T10:11:12+00:00", "sha256": "…" },
+      "status": "present",              // present | removed | unreadable
+      "error": "corrupt", "errorMessage": "…",          // only when unreadable
+      "metadata": {                     // from the last scan that could read the file
+        "format": "HEIC", "storedSize": [4032, 3024], "orientation": 6,
+        "make": "Apple", "model": "iPhone 13",
+        "dates": { "exifOriginal": "2025-06-14T18:30:12+02:00", "exifDigitized": "…", "exifDateTime": "…", "xmp": "…" },
+        "iccProfile": "Display P3", "hasIccProfile": true
+      },
+      "classification": { "category": "camera", "rule": "camera-metadata" },
+      "analysis": {                     // cache; dropped when size or time changes
+        "version": 1,
+        "faces": [ { "x": 0.41, "y": 0.22, "w": 0.12, "h": 0.16, "score": 0.93, "source": "yuNet" } ],
+        "phash": "f0e1d2c3b4a59687"
       },
       "edits": {                        // the user's decisions; absent = automatic
-        "rotation": 0,                  // 0, 90, 180, 270 on top of EXIF
-        "fit": "crop",                  // crop | pad | padTrim
-        "crop": null,                   // manual rect in upright px, or null = automatic
-        "date": null,                   // manual date
-        "name": null                    // manual output name
+        "rotation": 90,                 // 90, 180, 270 on top of EXIF
+        "fit": "pad",                   // crop | pad | padTrim; absent = settings.defaultFit
+        "crop": [10, 20, 300, 450],     // x, y, w, h in rotated upright px
+        "date": "2020-01-01",           // ISO 8601, precision kept
+        "name": "Summer",
+        "excluded": true                // REQ-PRJ-04
       }
     }
   ]
@@ -254,7 +266,35 @@ One JSON file (extension `.albumproj`), human-readable, versioned:
 
 Automatic results (planned crop, planned name, flags) are **not** stored: they
 are recomputed from analysis + settings, so a better algorithm improves old
-projects for free. Only manual edits are persisted.
+projects for free. Only manual edits are persisted. *Excluded* is an edit and
+*removed* a scan result, so an excluded file that is deleted and restored
+stays excluded.
+
+Implementation (`AlbumManager.Core`):
+
+- `Model/Project.cs`: `Project`, `ProjectSettings`, `ProjectImage`,
+  `ImageAnalysis` (with `CurrentVersion`: raising it recomputes every cache),
+  `ImageEdits`.
+- `Persistence/ProjectFile`: `Load`, `Save` (temporary file, then replace),
+  `Parse`, `Serialize`, `DefaultPath`. JSON through a source-generated
+  `JsonSerializerContext`, so it also works trimmed. Problems come as a
+  `ProjectFileException` with `NotFound`, `Unreadable`, `Corrupt` or
+  `NewerVersion`. Hand edits are tolerated where it is safe: unknown
+  properties are ignored, a duplicate entry keeps the first, an odd rotation
+  becomes a quarter turn, an empty crop is ignored.
+- `Persistence/ProjectMigrations`: upgrades the JSON tree step by step to
+  `CurrentVersion` before it is read. A schema change raises the version and
+  adds a step plus a test file of the old version.
+- `Import/ProjectRescan.Apply(project, scan)` (REQ-PRJ-03, -06):
+  - new images are added for analysis;
+  - missing ones become `removed`, keeping their edits and cache;
+  - images whose size or modification time changed lose their analysis, and
+    a manual crop that no longer fits;
+  - supported files that cannot be read are listed as `unreadable`;
+  - nothing is ever dropped.
+
+  The metadata is read again by every scan (about 0.5 s for 107 photos); only
+  the faces and hashes are worth caching.
 
 ## Export profile
 

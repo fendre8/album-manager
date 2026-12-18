@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Project file (`.albumproj`): model, JSON load/save with schema version and
+  migrations, source folder relative to the project file, analysis cache
+  invalidated by size + modification time, rescan that adds new images and
+  marks missing ones removed; only manual edits are stored.
 - Capture date resolution (manual > file name > EXIF > XMP, with the source
   shown), built-in and user file-name patterns, per-camera clock offsets, and
   the naming planner (`YYYYMMdd_HHmmss`, `_2`/`_3`, case-insensitive
