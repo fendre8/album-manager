@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AlbumManager.App/AlbumManager.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/AlbumManager.Core/AlbumManager.Core.csproj" />
+    <Project Path="src/AlbumManager.Imaging/AlbumManager.Imaging.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AlbumManager.Core.Tests/AlbumManager.Core.Tests.csproj" />
+    <Project Path="tests/AlbumManager.Imaging.Tests/AlbumManager.Imaging.Tests.csproj" />
+  </Folder>
+</Solution>

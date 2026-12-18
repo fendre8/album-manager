@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Solution skeleton: `AlbumManager.Core`, `AlbumManager.Imaging`, the WinUI 3
+  app with an empty localized (hu-HU, en-US) main window, and xUnit v3 test
+  projects; central package management, pinned SDK, `.editorconfig`.
 - Project documentation: vision, requirements, architecture, crop algorithm
   specification, architecture decision records, contributing guide.
 - GitHub issue and pull request templates, Dependabot configuration.
