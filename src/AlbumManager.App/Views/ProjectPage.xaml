@@ -11,7 +11,7 @@
         <MenuFlyout x:Key="BatchMenu" Opening="OnBatchMenuOpening">
             <MenuFlyoutItem x:Uid="BatchExcludeItem" Click="OnToggleExcluded">
                 <MenuFlyoutItem.Icon>
-                    <SymbolIcon Symbol="Hide" />
+                    <FontIcon Glyph="&#xED1A;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutSeparator />
