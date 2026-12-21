@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 ### Added
 
 - User guide in English and Hungarian (`docs/user-guide/`), with screenshots of
@@ -118,5 +120,6 @@ and the project uses [Semantic Versioning](https://semver.org/).
   2:3 cropping, padding, date-based renaming and PNG/HEIC conversion
   (`scripts/`).
 
-[Unreleased]: https://github.com/fendre8/album-manager/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fendre8/album-manager/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fendre8/album-manager/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fendre8/album-manager/releases/tag/v0.1.0
