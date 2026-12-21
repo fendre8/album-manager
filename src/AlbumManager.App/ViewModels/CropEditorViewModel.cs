@@ -185,7 +185,10 @@ public sealed partial class CropEditorViewModel : ObservableObject
         // A padded canvas is printed at the print size too, so it is checked the same way.
         if ((IsCrop ? crop : Plan.Pad?.Window) is { } c && ImageEditing.Resolution(c, Settings) is { IsLow: true } r)
         {
-            ResolutionWarning = _l.Format(IsCrop ? "Editor_LowResolution" : "Editor_LowResolutionPad", r.Width, r.Height, r.NeededWidth, r.NeededHeight);
+            // The print size and DPI come from the export profile, which also sets the needed pixels.
+            var profile = Settings.Export;
+            ResolutionWarning = _l.Format(IsCrop ? "Editor_LowResolution" : "Editor_LowResolutionPad", r.Width, r.Height, r.NeededWidth, r.NeededHeight,
+                ExportViewModel.Cm(profile.PrintShortMm), ExportViewModel.Cm(profile.PrintLongMm), profile.Dpi);
         }
     }
 

@@ -270,7 +270,8 @@ public sealed partial class ExportViewModel : ObservableObject
     private string Describe(ExportProfile p) => _l.Format("Export_Describe",
         Cm(p.PrintShortMm), Cm(p.PrintLongMm), p.Aspect.ToString(), p.Dpi);
 
-    private static string Cm(double mm) => (mm / 10).ToString("0.#", CultureInfo.CurrentCulture);
+    /// <summary>Millimetres as centimetres for the UI, e.g. 150 → "15", 127 → "12.7".</summary>
+    internal static string Cm(double mm) => (mm / 10).ToString("0.#", CultureInfo.CurrentCulture);
 
     // ---- Applying ----
 

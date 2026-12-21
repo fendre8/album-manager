@@ -1,3 +1,4 @@
+using AlbumManager.Core.Export;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
 using AlbumManager.Core.Model;
@@ -120,6 +121,19 @@ public class ImageEditingTests
 
         Assert.Equal((low, nw, nh), (r.IsLow, r.NeededWidth, r.NeededHeight));
         Assert.False(ImageEditing.Resolution(new CropRect(0, 0, w, h), ProjectSettings.Default with { MinimumPixels = null }).IsLow);
+    }
+
+    [Theory]
+    [InlineData(300, 300, 3000, 2000, true, 3543, 2362)]    // 20×30 cm at 300 DPI
+    [InlineData(300, 300, 2000, 3000, true, 2362, 3543)]
+    [InlineData(300, 200, 3000, 2000, false, 2362, 1575)]   // 20×30 cm at 200 DPI
+    [InlineData(150, 100, 3000, 2000, false, 1772, 1181)]   // 10×15 cm at 300 DPI
+    public void Resolution_warning_follows_the_export_profile(int longMm, int dpi, int w, int h, bool low, int nw, int nh)
+    {
+        var profile = ExportProfile.Default with { PrintLongMm = longMm, PrintShortMm = longMm * 2 / 3.0, Dpi = dpi };
+        var r = ImageEditing.Resolution(new CropRect(0, 0, w, h), ProjectSettings.Default.WithExport(profile));
+
+        Assert.Equal((low, nw, nh), (r.IsLow, r.NeededWidth, r.NeededHeight));
     }
 
     [Fact]

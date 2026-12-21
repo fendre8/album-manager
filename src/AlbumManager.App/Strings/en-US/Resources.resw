@@ -119,8 +119,8 @@
   <data name="Editor_DetailsPad" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px</value></data>
   <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px, surplus trimmed at export</value></data>
   <data name="Editor_Manual" xml:space="preserve"><value>set by hand</value></data>
-  <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
-  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>The padded image is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a {4}×{5} cm print at {6} DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>The padded image is {0}×{1} px; a {4}×{5} cm print at {6} DPI needs at least {2}×{3} px. It may look soft.</value></data>
   <data name="NavNaming.Content" xml:space="preserve"><value>Naming</value></data>
   <data name="NamingTitle.Text" xml:space="preserve"><value>Naming</value></data>
   <data name="NamingUndatedInfoBar.Title" xml:space="preserve"><value>Images without a date</value></data>

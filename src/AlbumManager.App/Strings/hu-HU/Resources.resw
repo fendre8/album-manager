@@ -119,8 +119,8 @@
   <data name="Editor_DetailsPad" xml:space="preserve"><value>Kép: {0}×{1} px · kitöltve: {2}×{3} px</value></data>
   <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Kép: {0}×{1} px · kitöltve: {2}×{3} px, a felesleg exportkor levágva</value></data>
   <data name="Editor_Manual" xml:space="preserve"><value>kézzel beállítva</value></data>
-  <data name="Editor_LowResolution" xml:space="preserve"><value>A kivágás {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
-  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>A kitöltött kép {0}×{1} px; egy 10×15 cm-es nyomathoz 300 DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
+  <data name="Editor_LowResolution" xml:space="preserve"><value>A kivágás {0}×{1} px; egy {4}×{5} cm-es nyomathoz {6} DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
+  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>A kitöltött kép {0}×{1} px; egy {4}×{5} cm-es nyomathoz {6} DPI-n legalább {2}×{3} px kell. Elmosódott lehet.</value></data>
   <data name="NavNaming.Content" xml:space="preserve"><value>Elnevezés</value></data>
   <data name="NamingTitle.Text" xml:space="preserve"><value>Elnevezés</value></data>
   <data name="NamingUndatedInfoBar.Title" xml:space="preserve"><value>Dátum nélküli képek</value></data>

@@ -83,7 +83,7 @@ megnézni:
 | **Arcok nem férnek be** | Az arcok nem férnek bele mind a nyomat arányába, valamelyik levágódik. |
 | **Arc a szélén** | Egy arc közel van a kivágás széléhez. |
 | **Tájolás** | A kép valószínűleg el van fordulva. |
-| **Kis felbontás** | A kivágásban kevesebb a pixel, mint ami éles nyomathoz kell (10×15 cm-hez 300 DPI-n 1772×1181). Kinyomtatható, de elmosódott lehet. |
+| **Kis felbontás** | A kivágásban kevesebb a pixel, mint ami éles nyomathoz kell az exportprofil nyomatméretén és DPI-jén (10×15 cm-hez 300 DPI-n 1772×1181). Kinyomtatható, de elmosódott lehet. |
 | **Duplikátum?** | Egy másik képre hasonlít (például ugyanaz a fotó csevegőn keresztül elküldve). |
 | **Nincs dátum** | Nem talált készítési dátumot; lásd [nevek és dátumok](#4-nevek-és-dátumok). |
 | **Kitöltve** | A teljes kép megmarad, sávokkal kiegészítve (alapból a képernyőképek). |
@@ -121,7 +121,8 @@ megnyitásához.
     üres széleket (például egy videóról készült képernyőkép fekete sávjait).
 - A **Vissza automatikusra** elveti a képen végzett módosításaidat.
 
-A sárga **Kis felbontás** sáv jelzi, ha a kivágás túl kicsi az éles nyomathoz.
+A sárga **Kis felbontás** sáv jelzi, ha a kivágás túl kicsi az éles nyomathoz az exportprofil
+nyomatméretén és DPI-jén, és meg is nevezi mindkettőt.
 
 ### Visszavonás
 

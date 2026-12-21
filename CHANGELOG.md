@@ -6,6 +6,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The crop editor's low-resolution warning names the export profile's print size
+  and DPI instead of always saying 10×15 cm at 300 DPI (#63).
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

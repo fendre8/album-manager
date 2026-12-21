@@ -82,7 +82,7 @@ look:
 | **Faces don't fit** | The faces do not all fit in the print ratio; some are cut. |
 | **Face at edge** | A face is close to the edge of the crop. |
 | **Orientation** | The image is probably on its side. |
-| **Low resolution** | The crop has fewer pixels than a sharp print needs (10×15 cm at 300 DPI needs 1772×1181). It can still be printed, but it may look soft. |
+| **Low resolution** | The crop has fewer pixels than a sharp print needs at the export profile's print size and DPI (10×15 cm at 300 DPI needs 1772×1181). It can still be printed, but it may look soft. |
 | **Duplicate?** | It looks like another image (e.g. the same photo sent through a chat app). |
 | **No date** | No capture date was found; see [names and dates](#4-check-names-and-dates). |
 | **Padded** | The whole image is kept, with bands added (screenshots, by default). |
@@ -117,7 +117,8 @@ Double-click an image (or select it and press **Enter**) to open the crop editor
     (e.g. black bars around a screenshot of a video).
 - **Reset to automatic** drops your changes to this image.
 
-A yellow **Low resolution** bar tells you when the crop is too small for a sharp print.
+A yellow **Low resolution** bar tells you when the crop is too small for a sharp print at the
+export profile's print size and DPI, and names both.
 
 ### Undo
 
