@@ -10,9 +10,11 @@ Messenger, downloads, screenshots — into a clean, print-ready set for a photo 
 - sources are never modified: all edits live in a project file and are applied
   in a single export step.
 
-> **Status:** early development. The working logic exists as Python/PowerShell
-> scripts in [`scripts/`](scripts/README.md) (the *reference implementation*);
-> the WinUI 3 app is being built from them. See the [roadmap](#roadmap).
+> **Status:** first release, [0.1.0](https://github.com/fendre8/album-manager/releases).
+> Install it with [docs/INSTALL.md](docs/INSTALL.md) and read the user guide in
+> [English](docs/user-guide/en.md) or [Hungarian](docs/user-guide/hu.md). The app was built
+> from the Python/PowerShell scripts in [`scripts/`](scripts/README.md) (the *reference
+> implementation*). See the [roadmap](#roadmap).
 
 ## Documentation
 
@@ -23,6 +25,7 @@ Messenger, downloads, screenshots — into a clean, print-ready set for a photo 
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Solution structure, project file, processing pipeline |
 | [docs/algorithms/crop.md](docs/algorithms/crop.md) | The face-aware crop algorithm, language-independent |
 | [docs/adr/](docs/adr/README.md) | Architecture decision records |
+| [docs/user-guide/en.md](docs/user-guide/en.md), [hu.md](docs/user-guide/hu.md) | User guide in English and Hungarian |
 | [docs/INSTALL.md](docs/INSTALL.md) | Installing the app from GitHub Releases |
 | [docs/RELEASING.md](docs/RELEASING.md) | Signing certificate and cutting a release |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, pull requests, building |

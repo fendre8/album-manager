@@ -18,6 +18,14 @@
   <data name="SettingsRestartInfoBar.Title" xml:space="preserve"><value>Restart required</value></data>
   <data name="SettingsRestartInfoBar.Message" xml:space="preserve"><value>The new language is used after Album Manager restarts.</value></data>
   <data name="SettingsRestartButton.Content" xml:space="preserve"><value>Restart now</value></data>
+  <data name="SettingsAboutHeading.Text" xml:space="preserve"><value>About</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="SettingsUserGuideLink.Content" xml:space="preserve"><value>User guide</value></data>
+  <data name="SettingsUserGuideLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/blob/main/docs/user-guide/en.md</value></data>
+  <data name="SettingsReleasesLink.Content" xml:space="preserve"><value>New versions and release notes</value></data>
+  <data name="SettingsReleasesLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/releases</value></data>
+  <data name="SettingsIssuesLink.Content" xml:space="preserve"><value>Report a problem or suggest an idea</value></data>
+  <data name="SettingsIssuesLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/issues</value></data>
   <data name="NavProject.Content" xml:space="preserve"><value>Project</value></data>
   <data name="HomeNewProjectButton.Content" xml:space="preserve"><value>New project from folder…</value></data>
   <data name="HomeOpenProjectButton.Content" xml:space="preserve"><value>Open project…</value></data>

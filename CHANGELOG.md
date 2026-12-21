@@ -6,6 +6,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- User guide in English and Hungarian (`docs/user-guide/`), with screenshots of
+  demo photos: install, first project, checking the crops, names and dates,
+  export to a lab.
+- About section in Settings: the app version and links to the user guide (in
+  the app's language), new versions and the issue tracker.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added

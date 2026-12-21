@@ -1,3 +1,4 @@
+using System.Reflection;
 using AlbumManager.Core.Localization;
 using AlbumManager.Core.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -31,7 +32,19 @@ public sealed partial class SettingsViewModel : ObservableObject
             .. AppLanguages.Shipped.Select(l => new LanguageChoice(l.Tag, l.NativeName)),
         ];
         SelectedLanguage = Languages.First(l => l.Tag == _settings.Language);
+        VersionText = localizer.Format("Settings_Version", AppVersion);
     }
+
+    /// <summary>
+    /// The app's version: the release tag's for a package, 0.0.0-dev for a local build
+    /// (Directory.Build.props), without the commit hash the SDK appends.
+    /// </summary>
+    public static string AppVersion { get; } =
+        typeof(SettingsViewModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            .Split('+')[0] ?? "?";
+
+    /// <summary>"Version …" for the About section.</summary>
+    public string VersionText { get; }
 
     public IReadOnlyList<LanguageChoice> Languages { get; }
 
