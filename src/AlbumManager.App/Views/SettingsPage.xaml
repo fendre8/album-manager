@@ -32,6 +32,16 @@
                         <Button x:Uid="SettingsRestartButton" Command="{x:Bind ViewModel.RestartCommand}" />
                     </InfoBar.ActionButton>
                 </InfoBar>
+
+                <TextBlock x:Uid="SettingsAboutHeading" Margin="0,16,0,0" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.VersionText}" Style="{StaticResource BodyTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
+                <!-- The addresses are in Resources.resw, so the user guide opens in the app's language. -->
+                <StackPanel Spacing="4">
+                    <HyperlinkButton x:Uid="SettingsUserGuideLink" Padding="0,4" />
+                    <HyperlinkButton x:Uid="SettingsReleasesLink" Padding="0,4" />
+                    <HyperlinkButton x:Uid="SettingsIssuesLink" Padding="0,4" />
+                </StackPanel>
             </StackPanel>
         </Grid>
     </ScrollViewer>

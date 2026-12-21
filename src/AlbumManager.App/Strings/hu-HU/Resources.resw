@@ -18,6 +18,14 @@
   <data name="SettingsRestartInfoBar.Title" xml:space="preserve"><value>Újraindítás szükséges</value></data>
   <data name="SettingsRestartInfoBar.Message" xml:space="preserve"><value>Az új nyelv az Albumkezelő újraindítása után lép életbe.</value></data>
   <data name="SettingsRestartButton.Content" xml:space="preserve"><value>Újraindítás most</value></data>
+  <data name="SettingsAboutHeading.Text" xml:space="preserve"><value>Névjegy</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Verzió: {0}</value></data>
+  <data name="SettingsUserGuideLink.Content" xml:space="preserve"><value>Felhasználói útmutató</value></data>
+  <data name="SettingsUserGuideLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/blob/main/docs/user-guide/hu.md</value></data>
+  <data name="SettingsReleasesLink.Content" xml:space="preserve"><value>Új verziók és kiadási megjegyzések</value></data>
+  <data name="SettingsReleasesLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/releases</value></data>
+  <data name="SettingsIssuesLink.Content" xml:space="preserve"><value>Hiba bejelentése vagy ötlet beküldése</value></data>
+  <data name="SettingsIssuesLink.NavigateUri" xml:space="preserve"><value>https://github.com/fendre8/album-manager/issues</value></data>
   <data name="NavProject.Content" xml:space="preserve"><value>Projekt</value></data>
   <data name="HomeNewProjectButton.Content" xml:space="preserve"><value>Új projekt mappából…</value></data>
   <data name="HomeOpenProjectButton.Content" xml:space="preserve"><value>Projekt megnyitása…</value></data>

@@ -2,7 +2,8 @@
 
 Album Manager is distributed as an MSIX package on
 [GitHub Releases](https://github.com/fendre8/album-manager/releases).
-It needs Windows 11 (build 22000 or later).
+It needs Windows 11 (build 22000 or later). After installing, the
+[user guide](user-guide/en.md) ([magyarul](user-guide/hu.md)) shows how to use it.
 
 ## 1. Download
 

@@ -13,6 +13,8 @@ venv/
 
 # App icons are drawn by build/assets/New-AppIcons.py and committed
 !src/AlbumManager.App/Assets/**
+# User guide screenshots show only demo photos (public domain NASA photos, test images)
+!docs/user-guide/images/**
 *.heic
 *.HEIC
 
