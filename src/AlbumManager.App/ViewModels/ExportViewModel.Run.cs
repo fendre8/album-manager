@@ -52,6 +52,10 @@ public sealed partial class ExportViewModel
     [ObservableProperty]
     public partial string? FolderProblem { get; set; }
 
+    /// <summary>How many included images are below the profile's DPI at its print size, if any.</summary>
+    [ObservableProperty]
+    public partial string? LowResolutionText { get; set; }
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartExportCommand), nameof(CancelExportCommand), nameof(ChooseFolderCommand), nameof(UseDefaultFolderCommand), nameof(VerifyCommand))]
     public partial bool IsExporting { get; set; }
@@ -80,6 +84,8 @@ public sealed partial class ExportViewModel
 
     public bool HasFolderProblem => FolderProblem is not null;
 
+    public bool HasLowResolution => LowResolutionText is not null;
+
     public bool HasResult => ResultText is not null;
 
     /// <summary>Why the export waits: the profile has changes that are not applied yet.</summary>
@@ -92,6 +98,8 @@ public sealed partial class ExportViewModel
     partial void OnPlanTextChanged(string? value) => OnPropertyChanged(nameof(HasPlanText));
 
     partial void OnFolderProblemChanged(string? value) => OnPropertyChanged(nameof(HasFolderProblem));
+
+    partial void OnLowResolutionTextChanged(string? value) => OnPropertyChanged(nameof(HasLowResolution));
 
     partial void OnResultTextChanged(string? value) => OnPropertyChanged(nameof(HasResult));
 
@@ -133,10 +141,21 @@ public sealed partial class ExportViewModel
             warnings.Add(_l.Format("ExportUnrecordedNote", c.UnrecordedCount));
         }
         BatchWarning = warnings.Count == 0 ? null : string.Join(" ", warnings);
+        var profile = _batch.EffectiveProfile;
+        LowResolutionText = _batch.LowResolutionCount == 0 ? null
+            : _l.Format("ExportLowResolution", _batch.LowResolutionCount, _batch.Jobs.Count, profile.Dpi, Cm(profile.PrintShortMm), Cm(profile.PrintLongMm));
         StartExportCommand.NotifyCanExecuteChanged();
         VerifyCommand.NotifyCanExecuteChanged();
         string report = Path.Combine(_batch.OutputFolder, ExportReport.FileName);
         ReportPath = _batch.FolderProblem == ExportFolderProblem.None && File.Exists(report) ? report : null;
+    }
+
+    /// <summary>Opens the review grid filtered to the low-resolution images.</summary>
+    [RelayCommand]
+    public void ShowLowResolution()
+    {
+        _project.ShowFilter(ReviewFilter.LowResolution);
+        _services.Shell.ShowGrid();
     }
 
     private bool CanChooseFolder => !IsExporting;

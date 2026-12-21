@@ -76,6 +76,7 @@
   <data name="Filter_FacesDontFit" xml:space="preserve"><value>Faces don't fit</value></data>
   <data name="Filter_FaceAtEdge" xml:space="preserve"><value>Face at the edge</value></data>
   <data name="Filter_WrongOrientation" xml:space="preserve"><value>Wrong orientation</value></data>
+  <data name="Filter_LowResolution" xml:space="preserve"><value>Low resolution</value></data>
   <data name="Filter_Manual" xml:space="preserve"><value>Edited by hand</value></data>
   <data name="Filter_Excluded" xml:space="preserve"><value>Excluded</value></data>
   <data name="Filter_Undated" xml:space="preserve"><value>No date</value></data>
@@ -119,8 +120,9 @@
   <data name="Editor_DetailsPad" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px</value></data>
   <data name="Editor_DetailsPadTrim" xml:space="preserve"><value>Image {0}×{1} px · padded to {2}×{3} px, surplus trimmed at export</value></data>
   <data name="Editor_Manual" xml:space="preserve"><value>set by hand</value></data>
-  <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
-  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>The padded image is {0}×{1} px; a 10×15 cm print at 300 DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="Editor_LowResolution" xml:space="preserve"><value>The crop is {0}×{1} px; a {4}×{5} cm print at {6} DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="Editor_LowResolutionPad" xml:space="preserve"><value>The padded image is {0}×{1} px; a {4}×{5} cm print at {6} DPI needs at least {2}×{3} px. It may look soft.</value></data>
+  <data name="Editor_PrintSize" xml:space="preserve"><value>Sharp at {2} DPI up to {0}×{1} cm · {5} DPI at {3}×{4} cm</value></data>
   <data name="NavNaming.Content" xml:space="preserve"><value>Naming</value></data>
   <data name="NamingTitle.Text" xml:space="preserve"><value>Naming</value></data>
   <data name="NamingUndatedInfoBar.Title" xml:space="preserve"><value>Images without a date</value></data>
@@ -287,6 +289,8 @@
   <data name="ExportSkip_InvalidName" xml:space="preserve"><value>{0} with an invalid name</value></data>
   <data name="ExportSkip_NotPlanned" xml:space="preserve"><value>{0} unreadable</value></data>
   <data name="ExportProvisional" xml:space="preserve"><value>{0} images are not analysed yet: their crop is centred, not placed by the faces.</value></data>
+  <data name="ExportLowResolution" xml:space="preserve"><value>{0} of {1} images are below {2} DPI at {3}×{4} cm: they may look soft.</value></data>
+  <data name="ExportLowResolutionLink.Content" xml:space="preserve"><value>Show them</value></data>
   <data name="ExportUnapplied" xml:space="preserve"><value>The profile has changes that are not applied: apply or discard them before exporting.</value></data>
   <data name="ExportProgress" xml:space="preserve"><value>{0} of {1} images done</value></data>
   <data name="ExportCancelling" xml:space="preserve"><value>Cancelling… half-written files are removed.</value></data>
@@ -339,6 +343,7 @@
   <data name="Report_OutputSize" xml:space="preserve"><value>Output size</value></data>
   <data name="Report_Fit" xml:space="preserve"><value>Fit</value></data>
   <data name="Report_Area" xml:space="preserve"><value>Crop / canvas</value></data>
+  <data name="Report_Dpi" xml:space="preserve"><value>DPI at print size</value></data>
   <data name="Report_Flags" xml:space="preserve"><value>Flags</value></data>
   <data name="Report_DateSource" xml:space="preserve"><value>Date source</value></data>
   <data name="Report_Date" xml:space="preserve"><value>Date</value></data>
