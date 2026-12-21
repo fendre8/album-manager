@@ -44,6 +44,7 @@ public sealed partial class MainWindow : Window
         };
         // The navigation follows the selection, so selecting the item opens the page.
         _shell.NamingRequested += (_, _) => NavView.SelectedItem = NavNaming;
+        _shell.GridRequested += (_, _) => NavView.SelectedItem = NavProject;
         AppWindow.Closing += OnClosing;
         RestoreWindowState();
 

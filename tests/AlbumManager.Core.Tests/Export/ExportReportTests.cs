@@ -32,10 +32,10 @@ public sealed class ExportReportTests : IDisposable
 
         string[] lines = ExportReport.ToCsv(Batch(), outcomes, verify, new KeyLocalizer()).Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
 
-        Assert.Equal("Report_Source;Report_Output;Report_Status;Report_SourceSize;Report_OutputSize;Report_Fit;Report_Area;Report_Flags;Report_DateSource;Report_Date;Report_Check", lines[0]);
-        Assert.Equal("a.jpg;;Report_Skip_Undated;;;;;;Report_DateSource_None;;", lines[1]);
-        Assert.Equal("\"b;c.jpg\";20250614_183012.jpg;Report_Status_Written;4000×3000;4000×2667;Report_Fit_Crop;0,166 4000×2667;Report_Flag_NoFace, Report_Flag_Manual;Report_DateSource_ExifOriginal;2025-06-14 18:30:12;Report_CheckOk", lines[2]);
-        Assert.Equal("s.png;s.jpg;Report_Status_NotStarted;1000×1000;;Report_Fit_Pad;1500×1000 @ 250,0;;;;Verify_Missing (s.jpg)", lines[3]);
+        Assert.Equal("Report_Source;Report_Output;Report_Status;Report_SourceSize;Report_OutputSize;Report_Fit;Report_Area;Report_Dpi;Report_Flags;Report_DateSource;Report_Date;Report_Check", lines[0]);
+        Assert.Equal("a.jpg;;Report_Skip_Undated;;;;;;;Report_DateSource_None;;", lines[1]);
+        Assert.Equal("\"b;c.jpg\";20250614_183012.jpg;Report_Status_Written;4000×3000;4000×2667;Report_Fit_Crop;0,166 4000×2667;677;Report_Flag_NoFace, Report_Flag_Manual;Report_DateSource_ExifOriginal;2025-06-14 18:30:12;Report_CheckOk", lines[2]);
+        Assert.Equal("s.png;s.jpg;Report_Status_NotStarted;1000×1000;;Report_Fit_Pad;1500×1000 @ 250,0;254;;;;Verify_Missing (s.jpg)", lines[3]);
         Assert.Equal(4, lines.Length);
     }
 

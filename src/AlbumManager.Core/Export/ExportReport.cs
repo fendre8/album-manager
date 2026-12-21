@@ -9,7 +9,7 @@ namespace AlbumManager.Core.Export;
 
 /// <summary>
 /// The export report (REQ-EXP-04): one row per included image with the source, the output, the
-/// sizes, the fit, the crop or canvas, the flags, the date source, what happened and what the
+/// sizes, the fit, the crop or canvas, the DPI it gets at the print size, the flags, the date source, what happened and what the
 /// verification found. CSV for Excel: <c>;</c>-separated, UTF-8 with BOM, in the app's language.
 /// </summary>
 public static class ExportReport
@@ -18,7 +18,7 @@ public static class ExportReport
     public const string FileName = "export-report.csv";
 
     private static readonly string[] Columns =
-        ["Source", "Output", "Status", "SourceSize", "OutputSize", "Fit", "Area", "Flags", "DateSource", "Date", "Check"];
+        ["Source", "Output", "Status", "SourceSize", "OutputSize", "Fit", "Area", "Dpi", "Flags", "DateSource", "Date", "Check"];
 
     /// <summary>The report as CSV text (without the BOM, which <see cref="Write"/> adds).</summary>
     /// <param name="batch">The export.</param>
@@ -56,6 +56,7 @@ public static class ExportReport
                     outcome is { Width: > 0 } o ? Size(o.Width, o.Height) : "",
                     l.Get($"Report_Fit_{plan.Fit}"),
                     Area(plan),
+                    Dpi(plan, batch.EffectiveProfile),
                     Flags(plan.Flags, l),
                     Source(job.Date, l),
                     Date(job.Date),
@@ -66,7 +67,7 @@ public static class ExportReport
             {
                 Line(csv,
                 [
-                    file, "", l.Get($"Report_Skip_{skip!.Reason}"), "", "", "", "", "",
+                    file, "", l.Get($"Report_Skip_{skip!.Reason}"), "", "", "", "", "", "",
                     Source(skip.Date, l), Date(skip.Date), check,
                 ]);
             }
@@ -103,6 +104,12 @@ public static class ExportReport
         { Pad: { } p } => Invariant($"{p.CanvasWidth}×{p.CanvasHeight} @ {p.ImageX},{p.ImageY}"),
         _ => "",
     };
+
+    // Whole DPI, rounded: the pixels per inch the printed area gets at the profile's print size.
+    private static string Dpi(ImagePlan plan, ExportProfile profile) =>
+        PrintResolution.PrintedArea(plan) is { } area
+            ? Math.Round(PrintResolution.EffectiveDpi(area.Width, area.Height, profile)).ToString(CultureInfo.InvariantCulture)
+            : "";
 
     private static string Flags(CropFlags flags, ILocalizer l) =>
         string.Join(", ", Enum.GetValues<CropFlags>().Where(f => f != CropFlags.None && flags.HasFlag(f)).Select(f => l.Get($"Report_Flag_{f}")));

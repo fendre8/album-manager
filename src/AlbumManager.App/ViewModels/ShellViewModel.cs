@@ -17,6 +17,12 @@ public sealed partial class ShellViewModel(AppServices services) : ObservableObj
     /// <summary>Raised when a project was opened and should be shown.</summary>
     public event EventHandler? ProjectShown;
 
+    /// <summary>Raised when a page asks for the review grid of the open project.</summary>
+    public event EventHandler? GridRequested;
+
+    /// <summary>Opens the review grid, with the filter the caller set on <see cref="Project"/>.</summary>
+    public void ShowGrid() => GridRequested?.Invoke(this, EventArgs.Empty);
+
     public async Task ShowProjectAsync(OpenedProject opened)
     {
         if (Project is { } old)

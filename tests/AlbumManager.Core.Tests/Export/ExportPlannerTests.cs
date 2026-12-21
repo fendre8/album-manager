@@ -79,6 +79,25 @@ public class ExportPlannerTests
         Assert.Equal(1, batch.ProvisionalCount);   // a.jpg: no faces yet, not a manual crop
     }
 
+    [Theory]
+    [InlineData(150, 100, 0)]   // 10×15 cm: both crops are large enough
+    [InlineData(300, 200, 1)]   // 20×30 cm: the 3000×2000 manual crop is not
+    public void Low_resolution_images_are_counted_for_the_project_profile(double longMm, double shortMm, int low)
+    {
+        var profile = ExportProfile.Default with { PrintLongMm = longMm, PrintShortMm = shortMm };
+        var project = new Project
+        {
+            SourceFolder = Source,
+            Settings = ProjectSettings.Default.WithExport(profile),
+            Images = [Image("a.jpg"), Image("b.jpg", exif: "2025:06:14 18:30:13", edits: new ImageEdits { Crop = new CropRect(0, 0, 3000, 2000) })],
+        };
+
+        var batch = ExportPlanner.Plan(project, @"D:\prints", exists: _ => false);
+
+        Assert.Equal(low, batch.LowResolutionCount);
+        Assert.Equal(profile, batch.EffectiveProfile);
+    }
+
     [Fact]
     public void A_folder_in_the_photos_stops_the_export()
     {

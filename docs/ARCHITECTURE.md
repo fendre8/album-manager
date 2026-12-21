@@ -440,7 +440,8 @@ Implementation (`AlbumManager.Core`):
    - **`Export/ExportReport`** writes `export-report.csv` in the output
      folder (REQ-EXP-04): `;`-separated, UTF-8 with BOM, in the app's
      language, one row per included image with the source, the output, what
-     happened, the sizes, the fit, the crop or canvas, the flags, the date
+     happened, the sizes, the fit, the crop or canvas, the DPI it gets at the
+     profile's print size (`Planning/PrintResolution`), the flags, the date
      source and date, and what the verification found. Images left out have
      a row with the reason.
    - The Export page keeps its view model on the project
@@ -546,7 +547,10 @@ Implementation (`AlbumManager.Core`):
   switches a padded image to crop.
 - **Reset to automatic** drops the manual crop.
 - **Low resolution** (REQ-CROP-07): shown while dragging, with the crop's
-  pixels and the pixels the print needs in the same orientation.
+  pixels and the pixels the print needs in the same orientation, and the
+  profile's print size and DPI. Under the file name, the largest print the
+  crop is sharp for at the profile's DPI and the DPI it gets at the profile's
+  print size (`Planning/PrintResolution`).
 
 ## Localization
 

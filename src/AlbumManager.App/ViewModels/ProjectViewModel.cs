@@ -525,6 +525,13 @@ public sealed partial class ProjectViewModel : ObservableObject
         }
     }
 
+    /// <summary>Shows only the images of <paramref name="filter"/>, in every category (e.g. from the Export page).</summary>
+    public void ShowFilter(ReviewFilter filter)
+    {
+        SelectedCategory = Categories[0];
+        SelectedFilter = Filters.First(f => f.Value == filter);
+    }
+
     private void ApplyFilter()
     {
         var filter = SelectedFilter?.Value ?? ReviewFilter.All;

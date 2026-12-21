@@ -76,8 +76,15 @@ public enum ExportFolderProblem
 /// <param name="Jobs">The images to write, in file order.</param>
 /// <param name="Skipped">Exportable images without an output, with the reason.</param>
 /// <param name="FolderProblem">Why the folder cannot be used, if it cannot.</param>
-public sealed record ExportBatch(string OutputFolder, IReadOnlyList<ExportJob> Jobs, IReadOnlyList<ExportSkip> Skipped, ExportFolderProblem FolderProblem)
+/// <param name="Profile">The export profile the jobs were planned for (null: the default).</param>
+public sealed record ExportBatch(string OutputFolder, IReadOnlyList<ExportJob> Jobs, IReadOnlyList<ExportSkip> Skipped, ExportFolderProblem FolderProblem, ExportProfile? Profile = null)
 {
+    /// <summary>The profile the jobs were planned for.</summary>
+    public ExportProfile EffectiveProfile => Profile ?? ExportProfile.Default;
+
+    /// <summary>Images with fewer pixels than the profile's print size needs at its DPI.</summary>
+    public int LowResolutionCount => Jobs.Count(j => j.Plan.Flags.HasFlag(CropFlags.LowResolution));
+
     /// <summary>Outputs that are already in the folder: never replaced without the user's yes.</summary>
     public int ExistingCount => Jobs.Count(j => j.Exists);
 
@@ -180,6 +187,6 @@ public static class ExportPlanner
                     row.Date));
             }
         }
-        return new ExportBatch(problem == ExportFolderProblem.None ? Path.GetFullPath(folder) : folder, jobs, skipped, problem);
+        return new ExportBatch(problem == ExportFolderProblem.None ? Path.GetFullPath(folder) : folder, jobs, skipped, problem, project.Settings.Export);
     }
 }
