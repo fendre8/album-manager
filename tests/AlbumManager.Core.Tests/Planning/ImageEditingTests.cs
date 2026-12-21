@@ -127,7 +127,7 @@ public class ImageEditingTests
     [InlineData(300, 300, 3000, 2000, true, 3543, 2362)]    // 20×30 cm at 300 DPI
     [InlineData(300, 300, 2000, 3000, true, 2362, 3543)]
     [InlineData(300, 200, 3000, 2000, false, 2362, 1575)]   // 20×30 cm at 200 DPI
-    [InlineData(150, 100, 3000, 2000, false, 1772, 1181)]   // 10×15 cm at 300 DPI
+    [InlineData(150, 300, 3000, 2000, false, 1772, 1181)]   // 10×15 cm at 300 DPI
     public void Resolution_warning_follows_the_export_profile(int longMm, int dpi, int w, int h, bool low, int nw, int nh)
     {
         var profile = ExportProfile.Default with { PrintLongMm = longMm, PrintShortMm = longMm * 2 / 3.0, Dpi = dpi };
