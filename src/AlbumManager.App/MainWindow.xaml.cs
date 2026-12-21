@@ -42,6 +42,8 @@ public sealed partial class MainWindow : Window
                 NavView.SelectedItem = NavProject;
             }
         };
+        // The navigation follows the selection, so selecting the item opens the page.
+        _shell.NamingRequested += (_, _) => NavView.SelectedItem = NavNaming;
         AppWindow.Closing += OnClosing;
         RestoreWindowState();
 

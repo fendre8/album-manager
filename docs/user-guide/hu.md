@@ -100,6 +100,27 @@ A rács feletti listákkal szűkítheted a képeket:
 - **Kihagyás / visszavétel** (vagy az **X** billentyű): a kijelölt képek kihagyása az
   exportból, vagy visszavétele. Semmi nem törlődik.
 
+### Több kép módosítása egyszerre
+
+Több képet a **Ctrl+kattintással** és a **Shift+kattintással** jelölhetsz ki, a **Ctrl+A**
+pedig az összes látható képet kijelöli. A kijelölt képek száma a szűrők mellett látszik. A
+**Kijelölés** gomb (vagy jobb kattintás a rácson) műveletei mindegyikükre hatnak:
+
+| Művelet | Billentyű | Mit csinál |
+|---|---|---|
+| **Kihagyás / visszavétel** | X | Kihagyja a képeket az exportból, vagy visszaveszi őket. |
+| **Illesztés: vágás** / **Illesztés: kitöltés** | C / P | Levágja őket, vagy minden képet egészben megtart, a profil színével kitöltve. |
+| **Vissza automatikusra** | Ctrl+0 | Elveti a kézi kivágást és illesztést; a forgatás megmarad. |
+| **Forgatás balra / jobbra** | Ctrl+L / Ctrl+R | Minden képet 90°-kal elforgat. |
+| **Dátum megadása…** | D | Minden képnek ugyanazt a dátumot adja (egy napot, és ha kell, időpontot). |
+| **Dátumok eltolása…** | Shift+D | Minden kép dátumához ugyanannyit ad hozzá, például +1:00-t egy órát késő gépnél. A dátum nélküli képek nem változnak. |
+| **Megnyitás az elnevezés nézetben** | N | Megmutatja a kijelölt képek nevét és dátumát. |
+
+A billentyűk akkor működnek, ha a rácson van a fókusz. A szűrők és a kijelölés együtt is
+használhatók: például válaszd a **Megjelenítés: Nincs arc** szűrőt, nyomd meg a **Ctrl+A**-t,
+majd a **P**-t, és mindegyik kép kitöltést kap. Minden művelet egyetlen lépés a **Ctrl+Z**
+számára, akárhány képet módosított.
+
 ### Kivágás javítása
 
 Kattints duplán egy képre (vagy jelöld ki, és nyomd meg az **Enter**t) a kivágásszerkesztő

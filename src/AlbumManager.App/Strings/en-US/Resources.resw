@@ -70,6 +70,40 @@
   <data name="ReviewToggleExcludedButton.Content" xml:space="preserve"><value>Exclude / include</value></data>
   <data name="ReviewToggleExcludedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Leave the selected images out of the export, or take them back (X). Nothing is deleted.</value></data>
   <data name="ReviewGrid.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Images</value></data>
+  <data name="ReviewBatchButton.Content" xml:space="preserve"><value>Selection</value></data>
+  <data name="ReviewBatchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Actions on the selected images. Also on a right click. Ctrl+A selects every image shown.</value></data>
+  <data name="Review_SelectedCount" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="BatchExcludeItem.Text" xml:space="preserve"><value>Exclude / include</value></data>
+  <data name="BatchExcludeItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>X</value></data>
+  <data name="BatchCropItem.Text" xml:space="preserve"><value>Fit: crop</value></data>
+  <data name="BatchCropItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>C</value></data>
+  <data name="BatchPadItem.Text" xml:space="preserve"><value>Fit: pad (nothing is cut)</value></data>
+  <data name="BatchPadItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>P</value></data>
+  <data name="BatchResetItem.Text" xml:space="preserve"><value>Reset to automatic</value></data>
+  <data name="BatchResetItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+0</value></data>
+  <data name="BatchRotateLeftItem.Text" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="BatchRotateLeftItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+L</value></data>
+  <data name="BatchRotateRightItem.Text" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="BatchRotateRightItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+R</value></data>
+  <data name="BatchSetDateItem.Text" xml:space="preserve"><value>Set date…</value></data>
+  <data name="BatchSetDateItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>D</value></data>
+  <data name="BatchShiftDateItem.Text" xml:space="preserve"><value>Shift dates…</value></data>
+  <data name="BatchShiftDateItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Shift+D</value></data>
+  <data name="BatchOpenNamingItem.Text" xml:space="preserve"><value>Open in the naming view</value></data>
+  <data name="BatchOpenNamingItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>N</value></data>
+  <data name="ReviewBatchInfoBar.Title" xml:space="preserve"><value>Selection</value></data>
+  <data name="BatchDate_Title" xml:space="preserve"><value>Set the date of {0} images</value></data>
+  <data name="BatchDate_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="BatchDate_Time" xml:space="preserve"><value>Time (optional)</value></data>
+  <data name="BatchDate_TimePlaceholder" xml:space="preserve"><value>hh:mm</value></data>
+  <data name="BatchDate_Hint" xml:space="preserve"><value>The day alone is enough: the name then ends in _000000. Images of the same second get _2, _3.</value></data>
+  <data name="BatchDate_Set" xml:space="preserve"><value>Set date</value></data>
+  <data name="BatchShift_Title" xml:space="preserve"><value>Shift the dates of {0} images</value></data>
+  <data name="BatchShift_Text" xml:space="preserve"><value>How much to add to each date, e.g. +1:00, -0:30 or +2.03:00:00 (days.hours:minutes:seconds). The shifted dates are stored as dates entered by hand.</value></data>
+  <data name="BatchShift_Header" xml:space="preserve"><value>Shift by</value></data>
+  <data name="BatchShift_Apply" xml:space="preserve"><value>Shift</value></data>
+  <data name="BatchShift_Missing" xml:space="preserve"><value>Enter how much to shift the dates by.</value></data>
+  <data name="BatchShift_Undated" xml:space="preserve"><value>{0} of the selected images have no date, so they were not shifted. Set their date instead.</value></data>
   <data name="Filter_All" xml:space="preserve"><value>All images</value></data>
   <data name="Filter_Problems" xml:space="preserve"><value>Needs a look</value></data>
   <data name="Filter_NoFace" xml:space="preserve"><value>No face</value></data>

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using AlbumManager.App.Services;
 using AlbumManager.Core.Export;
+using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
 using AlbumManager.Core.Localization;
 using AlbumManager.Core.Model;
@@ -228,26 +229,79 @@ public sealed partial class ProjectViewModel : ObservableObject
         };
     }
 
+    // ---- Batch actions on the grid's selection (#61) ----
+
+    /// <summary>"3 selected", or empty without a selection.</summary>
+    [ObservableProperty]
+    public partial string SelectionText { get; set; } = "";
+
+    /// <summary>What the last batch action could not do (e.g. images without a date to shift).</summary>
+    [ObservableProperty]
+    public partial string? BatchMessage { get; set; }
+
+    [ObservableProperty]
+    public partial bool HasBatchMessage { get; set; }
+
+    partial void OnBatchMessageChanged(string? value) => HasBatchMessage = value is not null;
+
+    /// <summary>The images the grid had selected, for the naming view to select them again.</summary>
+    public IReadOnlyList<string>? NamingSelection { get; set; }
+
+    /// <summary>Called by the grid when its selection changes.</summary>
+    public void SetSelection(int count) =>
+        SelectionText = count == 0 ? "" : _l.Format("Review_SelectedCount", count);
+
     /// <summary>
     /// Excludes the images from the export, or includes them again if all of them are
-    /// excluded already (REQ-PRJ-04). Saved right away.
+    /// excluded already (REQ-PRJ-04). One undo step; saved right away.
     /// </summary>
-    public void ToggleExcluded(IReadOnlyList<ImageTileViewModel> tiles)
+    public void ToggleExcluded(IReadOnlyList<ImageTileViewModel> tiles) =>
+        Batch(tiles, EditKind.Exclusion, BatchEditing.ToggleExcluded);
+
+    /// <summary>Crop or pad for every image (REQ-CROP-05); pad uses the export profile's colour.</summary>
+    public void SetFit(IReadOnlyList<ImageTileViewModel> tiles, FitMode fit) =>
+        Batch(tiles, EditKind.Fit, (p, files) => BatchEditing.SetFit(p, files, fit));
+
+    /// <summary>Back to the automatic crop and fit (REQ-CROP-07).</summary>
+    public void ResetCrop(IReadOnlyList<ImageTileViewModel> tiles) =>
+        Batch(tiles, EditKind.Reset, BatchEditing.ResetCrop);
+
+    /// <summary>A quarter turn of every image (90 = right, -90 = left).</summary>
+    public void Rotate(IReadOnlyList<ImageTileViewModel> tiles, int quarterTurnDegrees) =>
+        Batch(tiles, EditKind.Rotation, (p, files) => BatchEditing.Rotate(p, files, quarterTurnDegrees));
+
+    /// <summary>The same manual date on every image (REQ-NAME-04).</summary>
+    public void SetDate(IReadOnlyList<ImageTileViewModel> tiles, CaptureDate date) =>
+        Batch(tiles, EditKind.Date, (p, files) => BatchEditing.SetDate(p, files, date), hints: true);
+
+    /// <summary>Moves the date of every image by <paramref name="offset"/>; images without a date are reported, not changed.</summary>
+    public void ShiftDates(IReadOnlyList<ImageTileViewModel> tiles, TimeSpan offset)
+    {
+        int undated = 0;
+        Batch(tiles, EditKind.Date, (p, files) => BatchEditing.ShiftDates(p, files, offset, out undated), hints: true);
+        BatchMessage = undated == 0 ? null : _l.Format("BatchShift_Undated", undated);
+    }
+
+    /// <summary>The date the images share (manual or automatic), to start the date dialog from; null if they differ.</summary>
+    public CaptureDate? CommonDate(IReadOnlyList<ImageTileViewModel> tiles)
+    {
+        var naming = _project.Settings.ToNamingSettings(out _);
+        var dates = tiles.Select(t => ProjectNaming.Resolve(t.Image, naming).Date).Distinct().ToList();
+        return dates.Count == 1 ? dates[0] : null;
+    }
+
+    // One batch action is one undo step and one save, however many images it touches.
+    private void Batch(IReadOnlyList<ImageTileViewModel> tiles, EditKind kind, Func<Project, IReadOnlyCollection<string>, Project> change, bool hints = false)
     {
         if (tiles.Count == 0)
         {
             return;
         }
-        bool exclude = !tiles.All(t => t.IsExcluded);
-        Commit(EditKind.Exclusion, p =>
-        {
-            foreach (var tile in tiles)
-            {
-                p = p.WithImage(tile.File, i => i with { Edits = i.Edits with { Excluded = exclude } });
-            }
-            return p;
-        });
-        RefreshTiles(tiles.Select(t => t.File));
+        BatchMessage = null;
+        var files = tiles.Select(t => t.File).ToList();
+        Commit(kind, p => change(p, files));
+        // A date decides the undated hints of every tile, so those are planned again.
+        RefreshTiles(files, hints);
         ApplyFilter();
         UpdateStatus();
     }

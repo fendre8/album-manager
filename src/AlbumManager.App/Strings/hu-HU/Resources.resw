@@ -70,6 +70,40 @@
   <data name="ReviewToggleExcludedButton.Content" xml:space="preserve"><value>Kihagyás / visszavétel</value></data>
   <data name="ReviewToggleExcludedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>A kijelölt képek kihagyása az exportból, vagy visszavétele (X). Semmi nem törlődik.</value></data>
   <data name="ReviewGrid.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Képek</value></data>
+  <data name="ReviewBatchButton.Content" xml:space="preserve"><value>Kijelölés</value></data>
+  <data name="ReviewBatchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Műveletek a kijelölt képeken. Jobb kattintással is elérhetők. A Ctrl+A az összes látható képet kijelöli.</value></data>
+  <data name="Review_SelectedCount" xml:space="preserve"><value>{0} kijelölve</value></data>
+  <data name="BatchExcludeItem.Text" xml:space="preserve"><value>Kihagyás / visszavétel</value></data>
+  <data name="BatchExcludeItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>X</value></data>
+  <data name="BatchCropItem.Text" xml:space="preserve"><value>Illesztés: vágás</value></data>
+  <data name="BatchCropItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>C</value></data>
+  <data name="BatchPadItem.Text" xml:space="preserve"><value>Illesztés: kitöltés (semmi nem vész el)</value></data>
+  <data name="BatchPadItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>P</value></data>
+  <data name="BatchResetItem.Text" xml:space="preserve"><value>Vissza automatikusra</value></data>
+  <data name="BatchResetItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+0</value></data>
+  <data name="BatchRotateLeftItem.Text" xml:space="preserve"><value>Forgatás balra</value></data>
+  <data name="BatchRotateLeftItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+L</value></data>
+  <data name="BatchRotateRightItem.Text" xml:space="preserve"><value>Forgatás jobbra</value></data>
+  <data name="BatchRotateRightItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Ctrl+R</value></data>
+  <data name="BatchSetDateItem.Text" xml:space="preserve"><value>Dátum megadása…</value></data>
+  <data name="BatchSetDateItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>D</value></data>
+  <data name="BatchShiftDateItem.Text" xml:space="preserve"><value>Dátumok eltolása…</value></data>
+  <data name="BatchShiftDateItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>Shift+D</value></data>
+  <data name="BatchOpenNamingItem.Text" xml:space="preserve"><value>Megnyitás az elnevezés nézetben</value></data>
+  <data name="BatchOpenNamingItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>N</value></data>
+  <data name="ReviewBatchInfoBar.Title" xml:space="preserve"><value>Kijelölés</value></data>
+  <data name="BatchDate_Title" xml:space="preserve"><value>{0} kép dátumának megadása</value></data>
+  <data name="BatchDate_Day" xml:space="preserve"><value>Nap</value></data>
+  <data name="BatchDate_Time" xml:space="preserve"><value>Időpont (nem kötelező)</value></data>
+  <data name="BatchDate_TimePlaceholder" xml:space="preserve"><value>óó:pp</value></data>
+  <data name="BatchDate_Hint" xml:space="preserve"><value>Elég a napot megadni: ilyenkor a név _000000-ra végződik. Az egy másodpercre esők _2, _3 végződést kapnak.</value></data>
+  <data name="BatchDate_Set" xml:space="preserve"><value>Dátum megadása</value></data>
+  <data name="BatchShift_Title" xml:space="preserve"><value>{0} kép dátumának eltolása</value></data>
+  <data name="BatchShift_Text" xml:space="preserve"><value>Mennyit kell hozzáadni az egyes dátumokhoz, például +1:00, -0:30 vagy +2.03:00:00 (nap.óra:perc:mp). Az eltolt dátumok kézzel megadott dátumként tárolódnak.</value></data>
+  <data name="BatchShift_Header" xml:space="preserve"><value>Eltolás</value></data>
+  <data name="BatchShift_Apply" xml:space="preserve"><value>Eltolás</value></data>
+  <data name="BatchShift_Missing" xml:space="preserve"><value>Add meg, mennyivel tolódjanak el a dátumok.</value></data>
+  <data name="BatchShift_Undated" xml:space="preserve"><value>A kijelölt képek közül {0} képnek nincs dátuma, ezért ezek nem tolódtak el. Ezeknek add meg a dátumát.</value></data>
   <data name="Filter_All" xml:space="preserve"><value>Minden kép</value></data>
   <data name="Filter_Problems" xml:space="preserve"><value>Átnézendő</value></data>
   <data name="Filter_NoFace" xml:space="preserve"><value>Nincs arc</value></data>
