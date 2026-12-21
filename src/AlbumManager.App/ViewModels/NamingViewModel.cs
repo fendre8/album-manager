@@ -6,8 +6,11 @@ using AlbumManager.Core.Localization;
 using AlbumManager.Core.Model;
 using AlbumManager.Core.Naming;
 using AlbumManager.Core.Planning;
+using AlbumManager.Imaging.Thumbnails;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace AlbumManager.App.ViewModels;
 
@@ -24,18 +27,24 @@ public enum NamingFilter
 /// The naming view (#19, REQ-NAME-02..05): every exported image with its planned name, date
 /// and date source; dates typed for undated images, camera clock offsets and manual names.
 /// Changes go through the project, which saves them; the names are planned again after each.
+/// The images are shown as they will be exported (#46): a thumbnail per row, a preview of the
+/// selection, and a large view that steps through the list.
 /// </summary>
 public sealed partial class NamingViewModel : ObservableObject
 {
     private readonly ProjectViewModel _project;
     private readonly ILocalizer _l;
+    private readonly ThumbnailCache _thumbnails;
     private readonly Dictionary<string, NameRowViewModel> _rows = new(SourcePath.Comparer);
     private IReadOnlyList<NameRowViewModel> _selection = [];
+    private int _previewRequest;
+    private int _viewerRequest;
 
-    public NamingViewModel(ProjectViewModel project, ILocalizer localizer)
+    public NamingViewModel(ProjectViewModel project, ILocalizer localizer, ThumbnailCache thumbnails)
     {
         _project = project;
         _l = localizer;
+        _thumbnails = thumbnails;
         Filters = [.. Enum.GetValues<NamingFilter>().Select(f => new FilterChoice<NamingFilter>(f, _l.Get($"NamingFilter_{f}")))];
         SelectedFilter = Filters[0];
         _project.EditsRestored += OnEditsRestored;
@@ -86,6 +95,127 @@ public sealed partial class NamingViewModel : ObservableObject
     public bool HasSelection => _selection.Count > 0;
 
     public bool IsSingle => _selection.Count == 1;
+
+    /// <summary>The first selected image, as it will be exported (manual rotation applied).</summary>
+    [ObservableProperty]
+    public partial ImageSource? SelectionPreview { get; set; }
+
+    [ObservableProperty]
+    public partial string SelectionPreviewName { get; set; } = "";
+
+    /// <summary>"apollo_03.jpg and 4 more" when several images are selected; empty for one.</summary>
+    [ObservableProperty]
+    public partial string? SelectionPreviewCaption { get; set; }
+
+    public bool HasSelectionPreviewCaption => SelectionPreviewCaption is not null;
+
+    partial void OnSelectionPreviewCaptionChanged(string? value) => OnPropertyChanged(nameof(HasSelectionPreviewCaption));
+
+    // ---- The large view (#46) ----
+
+    [ObservableProperty]
+    public partial bool IsViewerOpen { get; set; }
+
+    /// <summary>The row shown large; it is also the selected row while the view is open.</summary>
+    public NameRowViewModel? ViewerRow { get; private set; }
+
+    [ObservableProperty]
+    public partial ImageSource? ViewerImage { get; set; }
+
+    [ObservableProperty]
+    public partial string ViewerTitle { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ViewerDetail { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ViewerPosition { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool CanViewPrevious { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanViewNext { get; set; }
+
+    /// <summary>Shows <paramref name="row"/> large.</summary>
+    public void OpenViewer(NameRowViewModel row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ShowInViewer(row);
+        IsViewerOpen = true;
+    }
+
+    public void CloseViewer()
+    {
+        IsViewerOpen = false;
+        ViewerImage = null;
+        _viewerRequest++;
+    }
+
+    /// <summary>
+    /// Moves the large view by <paramref name="delta"/> rows in the list as it is filtered,
+    /// stopping at either end; returns the row now shown (for the page to select), or null
+    /// when it did not move.
+    /// </summary>
+    public NameRowViewModel? StepViewer(int delta)
+    {
+        if (ViewerRow is null || Rows.Count == 0)
+        {
+            return null;
+        }
+        int current = Rows.IndexOf(ViewerRow);
+        int index = Math.Clamp(current + delta, 0, Rows.Count - 1);
+        if (index == current)
+        {
+            return null;
+        }
+        ShowInViewer(Rows[index]);
+        return ViewerRow;
+    }
+
+    private void ShowInViewer(NameRowViewModel row)
+    {
+        ViewerRow = row;
+        ViewerTitle = row.File;
+        ViewerDetail = _l.Format("Naming_ViewerDetail", row.PlannedName, row.DateText);
+        int index = Rows.IndexOf(row);
+        ViewerPosition = index < 0 ? "" : _l.Format("Editor_Position", index + 1, Rows.Count);
+        CanViewPrevious = index > 0;
+        CanViewNext = index >= 0 && index < Rows.Count - 1;
+        int request = ++_viewerRequest;
+        _ = LoadViewerImageAsync(row.File, request);
+    }
+
+    private async Task LoadViewerImageAsync(string file, int request)
+    {
+        string? path = await GetPreviewPathAsync(file, ThumbnailCache.PreviewLongSide);
+        if (request == _viewerRequest)
+        {
+            ViewerImage = path is null ? null : new BitmapImage(new Uri(path));
+        }
+    }
+
+    /// <summary>The cached preview of <paramref name="file"/> at <paramref name="longSide"/>, with the manual rotation; null if it cannot be read.</summary>
+    internal async Task<string?> GetPreviewPathAsync(string file, int longSide)
+    {
+        if (_project.Project.Find(file) is not { } image)
+        {
+            return null;
+        }
+        string full = Path.Combine(_project.SourceFolder, file.Replace('/', Path.DirectorySeparatorChar));
+        try
+        {
+            return await _thumbnails.GetAsync(full, image.Identity, image.Edits.Rotation, longSide: longSide);
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
 
     [ObservableProperty]
     public partial string SelectionTitle { get; set; } = "";
@@ -237,13 +367,14 @@ public sealed partial class NamingViewModel : ObservableObject
         foreach (var row in plan)
         {
             seen.Add(row.File);
+            var edits = project.Find(row.File)?.Edits;
             if (_rows.TryGetValue(row.File, out var vm))
             {
-                vm.Update(row, project.Find(row.File)?.Edits.Name);
+                vm.Update(row, edits?.Name, edits?.Rotation ?? 0);
             }
             else
             {
-                _rows[row.File] = new NameRowViewModel(row, project.Find(row.File)?.Edits.Name, _l);
+                _rows[row.File] = new NameRowViewModel(row, edits?.Name, edits?.Rotation ?? 0, _l, GetPreviewPathAsync);
             }
         }
         foreach (string gone in _rows.Keys.Where(k => !seen.Contains(k)).ToList())
@@ -311,6 +442,7 @@ public sealed partial class NamingViewModel : ObservableObject
     private void LoadEditor()
     {
         DateError = null;
+        LoadSelectionPreview();
         if (_selection.Count == 0)
         {
             SelectionTitle = "";
@@ -368,6 +500,34 @@ public sealed partial class NamingViewModel : ObservableObject
         }
     }
 
+    private void LoadSelectionPreview()
+    {
+        int request = ++_previewRequest;
+        if (_selection.Count == 0)
+        {
+            SelectionPreview = null;
+            SelectionPreviewName = "";
+            SelectionPreviewCaption = null;
+            return;
+        }
+        var first = _selection[0];
+        SelectionPreviewName = _l.Format("Naming_PreviewName", first.File);
+        SelectionPreviewCaption = _selection.Count > 1 ? _l.Format("Naming_PreviewMany", first.File, _selection.Count - 1) : null;
+        _ = LoadSelectionPreviewAsync(first.File, request);
+    }
+
+    private async Task LoadSelectionPreviewAsync(string file, int request)
+    {
+        string? path = await GetPreviewPathAsync(file, ThumbnailCache.PreviewLongSide);
+        if (request == _previewRequest)
+        {
+            SelectionPreview = path is null ? null : new BitmapImage(new Uri(path)) { DecodePixelType = DecodePixelType.Logical, DecodePixelWidth = PreviewWidth };
+        }
+    }
+
+    /// <summary>The width of the preview in the editor panel, in logical pixels.</summary>
+    public const int PreviewWidth = 360;
+
     // Live check while typing: the name the text gives, or why it is refused.
     private void CheckName()
     {
@@ -388,14 +548,43 @@ public sealed partial class NamingViewModel : ObservableObject
 /// <summary>One exported image in the naming list.</summary>
 public sealed partial class NameRowViewModel : ObservableObject
 {
-    private readonly ILocalizer _l;
+    /// <summary>The square a row's thumbnail is fitted into, in logical pixels.</summary>
+    public const int ThumbnailBox = 48;
 
-    public NameRowViewModel(NameRow row, string? manualName, ILocalizer localizer)
+    private readonly ILocalizer _l;
+    private readonly Func<string, int, Task<string?>> _previews;
+    private int _rotation;
+    private bool _thumbnailRequested;
+    private int _thumbnailRotation;
+
+    /// <param name="previews">Gives the cached preview of a file at a long side (<see cref="NamingViewModel.GetPreviewPathAsync"/>).</param>
+    public NameRowViewModel(NameRow row, string? manualName, int rotation, ILocalizer localizer, Func<string, int, Task<string?>> previews)
     {
         _l = localizer;
+        _previews = previews;
         File = row.File;
         Row = row;
-        Update(row, manualName);
+        Update(row, manualName, rotation);
+    }
+
+    [ObservableProperty]
+    public partial ImageSource? Thumbnail { get; set; }
+
+    /// <summary>Called when the row becomes visible: loads the thumbnail once (again after a turn).</summary>
+    public async Task LoadThumbnailAsync()
+    {
+        if (_thumbnailRequested)
+        {
+            return;
+        }
+        _thumbnailRequested = true;
+        int rotation = _rotation;
+        _thumbnailRotation = rotation;
+        string? path = await _previews(File, ThumbnailCache.LongSide);
+        if (path is not null && _thumbnailRotation == rotation)
+        {
+            Thumbnail = new BitmapImage(new Uri(path)) { DecodePixelType = DecodePixelType.Logical, DecodePixelWidth = ThumbnailBox };
+        }
     }
 
     public string File { get; }
@@ -430,8 +619,18 @@ public sealed partial class NameRowViewModel : ObservableObject
 
     partial void OnProblemChanged(string? value) => OnPropertyChanged(nameof(HasProblem));
 
-    public void Update(NameRow row, string? manualName)
+    public void Update(NameRow row, string? manualName, int rotation)
     {
+        // An undo or redo can turn the image back: the thumbnail follows.
+        if (rotation != _rotation)
+        {
+            _rotation = rotation;
+            if (_thumbnailRequested)
+            {
+                _thumbnailRequested = false;
+                _ = LoadThumbnailAsync();
+            }
+        }
         Row = row;
         ManualName = manualName;
         var name = row.Name;

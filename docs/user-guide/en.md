@@ -143,6 +143,11 @@ capture date and where that date comes from:
 Exported files are named `YYYYMMdd_HHmmss.jpg`, so a lab or a photo viewer shows them in
 the order they were taken. Photos from the same second get `_2`, `_3`.
 
+Each row shows a small picture of the image, and the panel on the right a larger one of the
+selected image, both as they will be exported (turned if you turned them). To see an image
+large, press **Space**, double-click its row or click the picture in the panel. The arrow
+keys step to the previous or next image, and **Esc** or **Space** closes the large view.
+
 **Images without a date** (typical for images saved from chat apps) keep their original
 names, and they would print out of order. To give them a date:
 

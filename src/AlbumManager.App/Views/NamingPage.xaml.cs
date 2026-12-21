@@ -13,7 +13,7 @@ public sealed partial class NamingPage : Page
     {
         var project = App.Current.Services.Shell.Project ?? throw new InvalidOperationException("No project is open.");
         // Not cached: each visit plans the names from the project as it is now.
-        ViewModel = new NamingViewModel(project, App.Current.Services.Localizer);
+        ViewModel = new NamingViewModel(project, App.Current.Services.Localizer, App.Current.Services.Thumbnails);
         InitializeComponent();
         Unloaded += (_, _) => ViewModel.Detach();
     }
@@ -22,6 +22,126 @@ public sealed partial class NamingPage : Page
 
     private void OnSelectionChanged(object sender, SelectionChangedEventArgs e) =>
         ViewModel.Select(List.SelectedItems.OfType<NameRowViewModel>().ToList());
+
+    // Thumbnails are loaded only for the rows that are shown, as in the review grid.
+    private void OnContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        if (!args.InRecycleQueue && args.Item is NameRowViewModel row)
+        {
+            _ = row.LoadThumbnailAsync();
+        }
+    }
+
+    // ---- The large view (#46) ----
+
+    // Space opens the focused (or first selected) image large; Space alone, so Ctrl+Space still selects.
+    private void OnListPreviewKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == VirtualKey.Space && !IsDown(VirtualKey.Control) && !IsDown(VirtualKey.Shift)
+            && ((FocusManager.GetFocusedElement(XamlRoot) as ListViewItem)?.Content as NameRowViewModel ?? List.SelectedItem as NameRowViewModel) is { } row)
+        {
+            OpenViewer(row);
+            e.Handled = true;
+        }
+    }
+
+    private void OnListDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+    {
+        if ((e.OriginalSource as FrameworkElement)?.DataContext is NameRowViewModel row)
+        {
+            OpenViewer(row);
+            e.Handled = true;
+        }
+    }
+
+    private void OnPreviewClick(object sender, RoutedEventArgs e)
+    {
+        if (List.SelectedItems.OfType<NameRowViewModel>().FirstOrDefault() is { } row)
+        {
+            OpenViewer(row);
+        }
+    }
+
+    private void OpenViewer(NameRowViewModel row)
+    {
+        // One row selected, so the editor panel matches the image shown.
+        if (List.SelectedItems.Count != 1 || List.SelectedItem != row)
+        {
+            List.SelectedItem = row;
+        }
+        ViewModel.OpenViewer(row);
+        // After the layout, so the button is visible and can take the focus.
+        DispatcherQueue.TryEnqueue(() => ViewerCloseButton.Focus(FocusState.Programmatic));
+    }
+
+    private void CloseViewer()
+    {
+        var row = ViewModel.ViewerRow;
+        ViewModel.CloseViewer();
+        if (row is not null)
+        {
+            List.ScrollIntoView(row);
+            DispatcherQueue.TryEnqueue(() => (List.ContainerFromItem(row) as ListViewItem)?.Focus(FocusState.Keyboard));
+        }
+    }
+
+    private void StepViewer(int delta)
+    {
+        if (ViewModel.StepViewer(delta) is { } row)
+        {
+            List.SelectedItem = row;
+            List.ScrollIntoView(row);
+        }
+    }
+
+    // Before the buttons see them, so the arrows step and Space closes wherever the focus is.
+    private void OnViewerPreviewKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case VirtualKey.Escape:
+            case VirtualKey.Space:
+                CloseViewer();
+                break;
+            case VirtualKey.Left:
+            case VirtualKey.Up:
+            case VirtualKey.PageUp:
+                StepViewer(-1);
+                break;
+            case VirtualKey.Right:
+            case VirtualKey.Down:
+            case VirtualKey.PageDown:
+                StepViewer(1);
+                break;
+            case VirtualKey.Home:
+                StepViewer(-ViewModel.Rows.Count);
+                break;
+            case VirtualKey.End:
+                StepViewer(ViewModel.Rows.Count);
+                break;
+            default:
+                return;
+        }
+        e.Handled = true;
+    }
+
+    // A click on the background (not on the image or a button) closes the view.
+    private void OnViewerTapped(object sender, TappedRoutedEventArgs e)
+    {
+        if (ReferenceEquals(e.OriginalSource, Viewer))
+        {
+            CloseViewer();
+        }
+    }
+
+    private void OnViewerCloseClick(object sender, RoutedEventArgs e) => CloseViewer();
+
+    private void OnViewerPreviousClick(object sender, RoutedEventArgs e) => StepViewer(-1);
+
+    private void OnViewerNextClick(object sender, RoutedEventArgs e) => StepViewer(1);
+
+    private static bool IsDown(VirtualKey key) =>
+        Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
 
     private void OnTimeKeyDown(object sender, KeyRoutedEventArgs e)
     {

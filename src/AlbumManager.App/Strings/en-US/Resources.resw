@@ -180,6 +180,17 @@
   <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Set name</value></data>
   <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatic name</value></data>
   <data name="NamingNameManyHint.Text" xml:space="preserve"><value>A name can be set for one image at a time.</value></data>
+  <data name="NamingPreviewHint.Text" xml:space="preserve"><value>Space, a double click in the list or a click on the picture shows it large; the arrow keys step through the images.</value></data>
+  <data name="Naming_PreviewName" xml:space="preserve"><value>Preview of {0}</value></data>
+  <data name="Naming_PreviewMany" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="Naming_ViewerDetail" xml:space="preserve"><value>New name: {0} · {1}</value></data>
+  <data name="NamingViewer.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Large preview</value></data>
+  <data name="NamingViewerCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Close (Esc)</value></data>
+  <data name="NamingViewerCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close the large preview</value></data>
+  <data name="NamingViewerPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Previous image (←)</value></data>
+  <data name="NamingViewerPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Previous image</value></data>
+  <data name="NamingViewerNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Next image (→)</value></data>
+  <data name="NamingViewerNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Next image</value></data>
   <data name="UndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Undo</value></data>
   <data name="RedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Redo</value></data>
   <data name="Undo_Tooltip" xml:space="preserve"><value>Undo: {0} (Ctrl+Z)</value></data>

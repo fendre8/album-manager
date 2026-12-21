@@ -13,6 +13,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   export to a lab.
 - About section in Settings: the app version and links to the user guide (in
   the app's language), new versions and the issue tracker.
+- Image previews in the naming view: a thumbnail in every row (loaded only for
+  the rows shown), a larger preview of the selection in the editor panel, and a
+  large view opened with Space, a double click or a click on the preview, with
+  the arrow keys stepping through the list and Esc closing it. The manual
+  rotation is applied, so the images look as they will be exported.
 
 ## [0.1.0] - 2026-12-21
 
