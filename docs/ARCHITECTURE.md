@@ -388,7 +388,8 @@ Implementation (`AlbumManager.Core`):
        never resampling (REQ-CROP-04);
      - write `~<name>.<random>.albumtmp`, give it the source's modification
        time, and rename it into place; an existing output is replaced only
-       when the user said so.
+       when the user said so (or, on a re-export, when an earlier export
+       wrote it and its inputs changed).
    - **`ExportRunner`** runs the jobs in the background, a few at a time
      (full-resolution pixels are large), with progress and cancel. A
      cancelled image leaves no file, and leftover temporary files from a
@@ -403,6 +404,39 @@ Implementation (`AlbumManager.Core`):
      `Imaging/Export/ExportVerification` reads the sizes and orientations
      from the file headers. The Export page runs it after every finished
      export, and on demand with **Verify** for the folder as it is.
+   - **Incremental re-export** (#64): `Export/ExportManifest` (Core) keeps
+     `export-manifest.json` in the output folder, one entry per output the
+     app wrote: the output name, the source, the fingerprint of its inputs,
+     the pixel size, and the file's size and modification time as written.
+     - `ExportFingerprint` hashes the inputs: the source path, size and
+       modification time, the output name, the rotation, the fit with its
+       crop or pad (and, for pad-trim, the ratio it trims to), and the
+       profile settings that change the file (JPEG quality and chroma for
+       JPEG, the padding colour for padded images, the colour space, EXIF and
+       GPS), plus a renderer version for encoder changes. Review flags and
+       settings such as the DPI do not count.
+     - `IncrementalExport.Compare` sorts each job as *new* (no output),
+       *changed* (other inputs, or the output was changed or deleted by
+       hand), *unchanged* (same inputs, the file as written) or *unrecorded*
+       (a file of that name that no export recorded), and lists the recorded
+       outputs still in the folder that the export no longer makes
+       (*obsolete*: excluded, renamed or removed images).
+     - The Export page shows these counts. Into a folder exported to before,
+       **Start export** shows the plan and asks: write the changes or rewrite
+       all; replace the unrecorded files (default: keep, REQ-EXP-02); keep,
+       move (to `obsolete-<date>`) or delete the obsolete outputs (default:
+       keep); and whether to copy the written files to `changes-<date>`, to
+       send them to the lab on their own.
+     - `IncrementalExport.Decide` turns that into an `ExportWork` for the
+       runner: unchanged images get an *unchanged* outcome without being
+       read, and only changed (and, on a yes, unrecorded) outputs are
+       replaced. After the run `IncrementalExport.Record` records the written
+       outputs; a failed image keeps its old entry, so it is tried again. A
+       missing or unreadable manifest is empty, so nothing is replaced
+       without a yes.
+     - The verification and the report still cover every included image,
+       the unchanged ones too (a pad-trim is checked against its recorded
+       size).
    - **`Export/ExportReport`** writes `export-report.csv` in the output
      folder (REQ-EXP-04): `;`-separated, UTF-8 with BOM, in the app's
      language, one row per included image with the source, the output, what

@@ -14,6 +14,18 @@ and the project uses [Semantic Versioning](https://semver.org/).
   set or shift their dates, or open them in the naming view. Keys: X, C, P,
   Ctrl+0, Ctrl+L, Ctrl+R, D, Shift+D, N. The number selected is shown (and read
   out by screen readers). Each action is one undo step and is saved right away.
+- Incremental re-export (#64): the export remembers what it wrote into the
+  folder (`export-manifest.json`), with a fingerprint of each output's inputs
+  (source file, crop, rotation, fit, name and the profile settings that change
+  the file). Exporting into the same folder again writes only new and changed
+  images, and outputs changed or deleted by hand; unchanged files are not
+  touched. The Export page shows the plan (new, changed, unchanged, obsolete)
+  and, before it runs, asks whether to write the changes or rewrite all, what
+  to do with outputs of excluded, renamed or removed images (keep, move to an
+  `obsolete-<date>` subfolder, or delete), and whether to copy the new and
+  changed files to a dated `changes-<date>` subfolder for the lab. Files of the
+  same name that no export recorded are still replaced only on a yes. The
+  verification and the report cover the whole folder.
 
 ## [0.2.0] - 2026-12-21
 

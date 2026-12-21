@@ -125,6 +125,93 @@ public sealed class ExportRunnerTests : IDisposable
         Assert.Equal(["old.jpg"], found.OtherFiles);
     }
 
+    // An export as the Export page runs it into a folder exported to before (#64).
+    private async Task<(ExportResult Result, ExportChangeSet Changes, ExportBatch Batch)> Reexport(Project project, ExportMode mode = ExportMode.Changes, ObsoleteAction obsolete = ObsoleteAction.Keep)
+    {
+        var batch = ExportPlanner.Plan(project, Output);
+        var manifest = ExportManifest.Load(Output);
+        var changes = IncrementalExport.Compare(batch, manifest, project.Settings.Export, project.Settings.ToCropSettings());
+        var work = IncrementalExport.Decide(changes, mode, replaceUnrecorded: false);
+        var result = await ExportRunner.RunAsync(batch, project.Settings.Export, project.Settings.ToCropSettings(), work, null, Token);
+        var cleared = IncrementalExport.ClearObsolete(Output, changes.Obsolete, obsolete, DateTime.Now);
+        IncrementalExport.Record(manifest, changes, result.Items, cleared.Cleared).Save(Output);
+        return (result, changes, batch);
+    }
+
+    private static Project Edit(Project project, string file, Func<ImageEdits, ImageEdits> edit) =>
+        project with { Images = project.Images.Select(i => i.File == file ? i with { Edits = edit(i.Edits) } : i).ToList() };
+
+    private Dictionary<string, (DateTime, long)> Stamps() =>
+        Directory.GetFiles(Output, "*.jpg").ToDictionary(f => Path.GetFileName(f)!, f => (File.GetLastWriteTimeUtc(f), new FileInfo(f).Length));
+
+    [Fact]
+    public async Task A_re_export_writes_only_new_and_changed_images()
+    {
+        var project = ProjectOf(null, ("scene_a.jpg", "a.jpg", null), ("scene_b.jpg", "b.jpg", null), ("orientation_1.jpg", "c.jpg", null));
+        var settings = project.Settings.ToCropSettings();
+
+        var first = await Reexport(project);
+        Assert.True(first.Changes.IsFresh);
+        Assert.Equal(3, first.Result.Written);
+        string Out(string file) => first.Batch.Jobs.Single(j => j.File == file).OutputName;
+
+        // Nothing changed: nothing is written, and the whole folder still verifies.
+        var stamps = Stamps();
+        var second = await Reexport(project);
+        Assert.Equal((0, 3), (second.Result.Written, second.Result.Unchanged));
+        Assert.Equal(stamps, Stamps());
+        var verify = ExportVerification.Run(second.Batch, second.Result, settings);
+        Assert.True(verify.IsClean, string.Join("; ", verify.Findings));
+        Assert.Equal(3, verify.Checked);
+
+        // One rotated, one output deleted by hand, one overwritten by hand: all three written again.
+        project = Edit(project, "a.jpg", e => e with { Rotation = 90 });
+        File.Delete(Path.Combine(Output, Out("b.jpg")));
+        File.Copy(Fixtures.Path("scene_a.jpg"), Path.Combine(Output, Out("c.jpg")), overwrite: true);
+        var third = await Reexport(project);
+        Assert.Equal(
+            [ExportChangeReason.Inputs, ExportChangeReason.OutputMissing, ExportChangeReason.OutputEdited],
+            third.Changes.Items.Select(i => i.Reason));
+        Assert.Equal((3, 0), (third.Result.Written, third.Result.Unchanged));
+        Assert.True(ExportVerification.Run(third.Batch, third.Result, settings).IsClean);
+
+        // Excluded: its output is obsolete, moved away only when asked, and then forgotten.
+        project = Edit(project, "b.jpg", e => e with { Excluded = true });
+        var fourth = await Reexport(project);
+        Assert.Equal([Out("b.jpg")], fourth.Changes.Obsolete.Select(o => o.Output));
+        Assert.True(File.Exists(Path.Combine(Output, Out("b.jpg"))));
+        Assert.Equal((0, 2), (fourth.Result.Written, fourth.Result.Unchanged));
+
+        var fifth = await Reexport(project, obsolete: ObsoleteAction.Move);
+        Assert.False(File.Exists(Path.Combine(Output, Out("b.jpg"))));
+        string moved = Assert.Single(Directory.GetDirectories(Output, IncrementalExport.ObsoleteFolderPrefix + "*"));
+        Assert.True(File.Exists(Path.Combine(moved, Out("b.jpg"))));
+        Assert.Null(ExportManifest.Load(Output).Find(Out("b.jpg")));
+        Assert.Empty((await Reexport(project)).Changes.Obsolete);
+
+        // Rewrite all keeps the old behaviour.
+        var all = await Reexport(project, ExportMode.RewriteAll);
+        Assert.Equal((2, 0), (all.Result.Written, all.Result.Unchanged));
+    }
+
+    [Fact]
+    public async Task Files_no_export_recorded_are_kept_unless_the_user_says_so()
+    {
+        var project = ProjectOf(null, ("scene_a.jpg", "a.jpg", null));
+        var batch = ExportPlanner.Plan(project, Output);
+        Directory.CreateDirectory(Output);
+        string target = Path.Combine(Output, batch.Jobs[0].OutputName);
+        File.Copy(Fixtures.Path("scene_b.jpg"), target);
+        byte[] before = File.ReadAllBytes(target);
+
+        var (result, changes, _) = await Reexport(project);
+
+        Assert.Equal(ExportChangeKind.Unrecorded, changes.Items[0].Kind);
+        Assert.Equal(1, result.Kept);
+        Assert.Equal(before, File.ReadAllBytes(target));
+        Assert.Null(ExportManifest.Load(Output).Find(batch.Jobs[0].OutputName));
+    }
+
     [Fact]
     public async Task The_manual_rotation_turns_the_output()
     {

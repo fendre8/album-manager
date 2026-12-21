@@ -225,8 +225,22 @@ profile** and choose **Save**.
 3. Choose **Start export**. It runs in the background; **Cancel** stops it without leaving
    half-written files.
 
-If files from an earlier export are in the folder, the app asks whether to keep them (those
-images are skipped) or replace them.
+#### Export again after corrections
+
+The app remembers what it wrote into the folder (in `export-manifest.json`). When you export
+into the same folder again, the page shows how many images are new, changed, unchanged and
+obsolete, and **Start export** asks how to go on:
+
+- **Write changes** writes only the new images and the changed ones: a different source file,
+  crop, rotation, fit, name or profile, or a file that was edited or deleted in the folder.
+  Unchanged files are not touched. **Rewrite all** writes every image again.
+- Files of the same name that no export of the app wrote are kept (those images are
+  skipped) unless you tick **Replace**.
+- Files of images that you excluded, renamed or removed since are *obsolete*: keep them, move
+  them to an `obsolete-<date>` subfolder, or delete them. Nothing is removed unless you choose
+  so.
+- Tick **Also copy the new and changed files** to get them in a `changes-<date>` subfolder as
+  well, so you can send only those to the lab.
 
 ![The result of an export](images/en/07-export-done.png)
 
