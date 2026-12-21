@@ -405,4 +405,56 @@
   <data name="Report_DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (taken)</value></data>
   <data name="Report_DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitized)</value></data>
   <data name="Report_DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
+  <data name="Badge_DuplicateSettled" xml:space="preserve"><value>Duplicate (decided)</value></data>
+  <data name="Badge_DuplicateTip" xml:space="preserve"><value>Compare the copies (U)</value></data>
+  <data name="Review_DuplicatesButton" xml:space="preserve"><value>Review duplicates ({0})</value></data>
+  <data name="ReviewDuplicatesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Compare the copies of each duplicate group side by side and choose which to keep. Groups that still need a decision come first.</value></data>
+  <data name="BatchCompareDuplicatesItem.Text" xml:space="preserve"><value>Compare duplicates…</value></data>
+  <data name="BatchCompareDuplicatesItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>U</value></data>
+  <data name="EditKind_Duplicates" xml:space="preserve"><value>duplicates</value></data>
+  <data name="DuplicatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Back to the images</value></data>
+  <data name="DuplicatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back to the images</value></data>
+  <data name="DuplicatesPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Previous group (Page Up)</value></data>
+  <data name="DuplicatesPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Previous group</value></data>
+  <data name="DuplicatesNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Next group (Page Down)</value></data>
+  <data name="DuplicatesNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Next group</value></data>
+  <data name="DuplicatesKeepSuggestedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep the suggested copy and exclude the others from the export (K)</value></data>
+  <data name="DuplicatesNotDuplicatesButton.Content" xml:space="preserve"><value>Not duplicates</value></data>
+  <data name="DuplicatesNotDuplicatesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>These are different pictures: the hint goes away and stays away after a rescan (N)</value></data>
+  <data name="DuplicatesZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoom out (−)</value></data>
+  <data name="DuplicatesZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="DuplicatesZoomFitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Whole picture (0)</value></data>
+  <data name="DuplicatesZoomFitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Whole picture</value></data>
+  <data name="DuplicatesZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoom in (+)</value></data>
+  <data name="DuplicatesZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="DuplicatesKeysHint.Text" xml:space="preserve"><value>The previews zoom and pan together: Ctrl+wheel, + and −, 0 for the whole picture, arrows to pan. K keeps the suggestion, 1–9 keep that copy, N: not duplicates, Page Up/Down change group, Esc goes back.</value></data>
+  <data name="Duplicates_Title" xml:space="preserve"><value>Duplicate group {0} of {1}</value></data>
+  <data name="Duplicates_None" xml:space="preserve"><value>No duplicate groups</value></data>
+  <data name="Duplicates_Empty" xml:space="preserve"><value>This group has no images in the project any more.</value></data>
+  <data name="Duplicates_NotAGroup" xml:space="preserve"><value>Not a duplicate group any more</value></data>
+  <data name="Duplicates_KindIdentical" xml:space="preserve"><value>Identical files</value></data>
+  <data name="Duplicates_KindSimilar" xml:space="preserve"><value>Look the same (difference {0} of 64)</value></data>
+  <data name="Duplicates_StateOpen" xml:space="preserve"><value>{0} copies are exported: choose one to keep</value></data>
+  <data name="Duplicates_StateKept" xml:space="preserve"><value>Kept: {0}</value></data>
+  <data name="Duplicates_StateNoneKept" xml:space="preserve"><value>All copies are excluded</value></data>
+  <data name="Duplicates_KeepSuggested" xml:space="preserve"><value>Keep the suggestion: {0}</value></data>
+  <data name="Duplicates_KeepSuggestedNone" xml:space="preserve"><value>Keep the suggestion</value></data>
+  <data name="Duplicates_KeptAnnouncement" xml:space="preserve"><value>Kept {0}; {1} other copies excluded.</value></data>
+  <data name="Duplicates_NotDuplicatesAnnouncement" xml:space="preserve"><value>Marked as not duplicates.</value></data>
+  <data name="Duplicates_Suggested" xml:space="preserve"><value>Suggested keeper</value></data>
+  <data name="Duplicates_Included" xml:space="preserve"><value>Exported</value></data>
+  <data name="Duplicates_KeepThis" xml:space="preserve"><value>Keep this ({0})</value></data>
+  <data name="Duplicates_KeepThisName" xml:space="preserve"><value>Keep {0} and exclude the others</value></data>
+  <data name="Duplicates_PreviewName" xml:space="preserve"><value>Preview of {0}. Ctrl+wheel or + and − zoom, arrows pan; the other previews follow.</value></data>
+  <data name="Duplicates_MemberName" xml:space="preserve"><value>Copy {0}: {1}. {2}. Pixel size {3}, file size {4}, format {5}, source {6}, capture date {7}, EXIF {8}.</value></data>
+  <data name="Duplicates_PixelSizeLabel" xml:space="preserve"><value>Pixel size</value></data>
+  <data name="Duplicates_FileSizeLabel" xml:space="preserve"><value>File size</value></data>
+  <data name="Duplicates_FormatLabel" xml:space="preserve"><value>Format</value></data>
+  <data name="Duplicates_SourceLabel" xml:space="preserve"><value>Source</value></data>
+  <data name="Duplicates_DateLabel" xml:space="preserve"><value>Capture date</value></data>
+  <data name="Duplicates_ExifLabel" xml:space="preserve"><value>EXIF</value></data>
+  <data name="Duplicates_PixelSize" xml:space="preserve"><value>{0} × {1} px ({2} MP)</value></data>
+  <data name="Duplicates_Date" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Duplicates_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Duplicates_No" xml:space="preserve"><value>No</value></data>
 </root>

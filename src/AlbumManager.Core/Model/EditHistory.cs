@@ -15,6 +15,9 @@ public enum EditKind
     ClockOffset,
     ExportProfile,
     OutputFolder,
+
+    /// <summary>A decision in the duplicate comparison (#62): which copy to keep, or "not duplicates".</summary>
+    Duplicates,
 }
 
 /// <summary>
@@ -28,18 +31,37 @@ public enum EditKind
 /// <param name="SettingsBefore">The settings before, when the edit changed them.</param>
 /// <param name="SettingsAfter">The settings after, when the edit changed them.</param>
 /// <param name="At">When the edit was made (the last change of a merged edit).</param>
+/// <param name="NotDuplicatesBefore">The "not duplicates" groups before, when the edit changed them (#62).</param>
+/// <param name="NotDuplicatesAfter">The same after.</param>
 public sealed record ProjectEdit(
     EditKind Kind,
     IReadOnlyDictionary<string, ImageEdits> Before,
     IReadOnlyDictionary<string, ImageEdits> After,
     ProjectSettings? SettingsBefore,
     ProjectSettings? SettingsAfter,
-    DateTimeOffset At)
+    DateTimeOffset At,
+    IReadOnlyList<IReadOnlyList<string>>? NotDuplicatesBefore = null,
+    IReadOnlyList<IReadOnlyList<string>>? NotDuplicatesAfter = null)
 {
-    /// <summary>The changed images, in file order.</summary>
-    public IReadOnlyList<string> Files => [.. Before.Keys.Order(SourcePath.Comparer)];
+    /// <summary>The changed images, in file order: those whose edits changed, and those marked or unmarked as not duplicates.</summary>
+    public IReadOnlyList<string> Files => [.. Before.Keys.Concat(ChangedNotDuplicates()).Distinct(SourcePath.Comparer).Order(SourcePath.Comparer)];
 
-    internal bool IsEmpty => Before.Count == 0 && SettingsBefore is null;
+    internal bool IsEmpty => Before.Count == 0 && SettingsBefore is null && NotDuplicatesBefore is null;
+
+    private IEnumerable<string> ChangedNotDuplicates()
+    {
+        if (NotDuplicatesBefore is null || NotDuplicatesAfter is null)
+        {
+            return [];
+        }
+        var before = NotDuplicatesBefore.Select(Key).ToHashSet();
+        var after = NotDuplicatesAfter.Select(Key).ToHashSet();
+        return NotDuplicatesBefore.Where(g => !after.Contains(Key(g)))
+            .Concat(NotDuplicatesAfter.Where(g => !before.Contains(Key(g))))
+            .SelectMany(g => g);
+    }
+
+    private static string Key(IReadOnlyList<string> group) => string.Join('\n', group);
 }
 
 /// <summary>
@@ -117,7 +139,7 @@ public sealed class EditHistory
         }
         _undo.RemoveLast();
         _redo.Push(edit);
-        return Apply(current, edit.Before, edit.SettingsBefore);
+        return Apply(current, edit.Before, edit.SettingsBefore, edit.NotDuplicatesBefore);
     }
 
     /// <summary>Applies the last undone step again; null when there is nothing to redo.</summary>
@@ -131,7 +153,7 @@ public sealed class EditHistory
         }
         edit = _redo.Pop();
         _undo.AddLast(edit);
-        return Apply(current, edit.After, edit.SettingsAfter);
+        return Apply(current, edit.After, edit.SettingsAfter, edit.NotDuplicatesAfter);
     }
 
     public void Clear()
@@ -140,10 +162,10 @@ public sealed class EditHistory
         _redo.Clear();
     }
 
-    private static Project Apply(Project project, IReadOnlyDictionary<string, ImageEdits> edits, ProjectSettings? settings)
+    private static Project Apply(Project project, IReadOnlyDictionary<string, ImageEdits> edits, ProjectSettings? settings, IReadOnlyList<IReadOnlyList<string>>? notDuplicates)
     {
         var images = project.Images.Select(i => edits.TryGetValue(i.File, out var e) ? i with { Edits = e } : i).ToList();
-        return project with { Images = images, Settings = settings ?? project.Settings };
+        return project with { Images = images, Settings = settings ?? project.Settings, NotDuplicateGroups = notDuplicates ?? project.NotDuplicateGroups };
     }
 
     private static ProjectEdit Diff(Project before, Project after, EditKind kind, DateTimeOffset now)
@@ -160,12 +182,16 @@ public sealed class EditHistory
             }
         }
         bool settings = !ReferenceEquals(before.Settings, after.Settings) && !SameSettings(before.Settings, after.Settings);
-        return new ProjectEdit(kind, old, @new, settings ? before.Settings : null, settings ? after.Settings : null, now);
+        bool notDuplicates = !ReferenceEquals(before.NotDuplicateGroups, after.NotDuplicateGroups)
+            && !before.NotDuplicateGroups.SequenceEqual(after.NotDuplicateGroups, GroupComparer.Instance);
+        return new ProjectEdit(kind, old, @new, settings ? before.Settings : null, settings ? after.Settings : null, now,
+            notDuplicates ? before.NotDuplicateGroups : null, notDuplicates ? after.NotDuplicateGroups : null);
     }
 
     private static bool CanMerge(ProjectEdit last, ProjectEdit next) =>
         last.Kind == EditKind.Crop && next.Kind == EditKind.Crop
         && last.SettingsBefore is null && next.SettingsBefore is null
+        && last.NotDuplicatesBefore is null && next.NotDuplicatesBefore is null
         && last.Before.Count == 1 && next.Before.Count == 1
         && SourcePath.Comparer.Equals(last.Before.Keys.First(), next.Before.Keys.First())
         && next.At - last.At <= MergeWindow;
@@ -183,4 +209,14 @@ public sealed class EditHistory
     private static readonly IReadOnlyList<DatePattern> NoPatterns = [];
 
     private static readonly IReadOnlyDictionary<string, TimeSpan> NoOffsets = new Dictionary<string, TimeSpan>();
+
+    private sealed class GroupComparer : IEqualityComparer<IReadOnlyList<string>>
+    {
+        public static GroupComparer Instance { get; } = new();
+
+        public bool Equals(IReadOnlyList<string>? x, IReadOnlyList<string>? y) =>
+            ReferenceEquals(x, y) || (x is not null && y is not null && x.SequenceEqual(y, SourcePath.Comparer));
+
+        public int GetHashCode(IReadOnlyList<string> obj) => obj.Count;
+    }
 }

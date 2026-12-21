@@ -23,6 +23,12 @@ public sealed record Project
     /// <summary>The images, ordered by <see cref="ProjectImage.File"/>.</summary>
     public IReadOnlyList<ProjectImage> Images { get; init; } = [];
 
+    /// <summary>
+    /// Images the user said are not duplicates of each other (#62), as groups of files; kept
+    /// across rescans, so the hint does not come back.
+    /// </summary>
+    public IReadOnlyList<IReadOnlyList<string>> NotDuplicateGroups { get; init; } = [];
+
     public ProjectImage? Find(string relativePath) =>
         Images.FirstOrDefault(i => SourcePath.Comparer.Equals(i.File, relativePath));
 

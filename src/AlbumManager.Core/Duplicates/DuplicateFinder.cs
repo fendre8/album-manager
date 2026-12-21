@@ -37,9 +37,10 @@ public static class DuplicateFinder
     /// Groups the candidates. Two images are linked when their SHA-256 are equal or their
     /// perceptual distance is at most <paramref name="threshold"/>; groups are the connected
     /// sets, so A~B and B~C put A, B and C together. Groups come in input order of their first
-    /// member.
+    /// member. Pairs the user marked as different (<paramref name="notDuplicates"/>) are never
+    /// linked directly.
     /// </summary>
-    public static IReadOnlyList<DuplicateGroup> Find(IReadOnlyList<DuplicateCandidate> candidates, int threshold = DefaultThreshold)
+    public static IReadOnlyList<DuplicateGroup> Find(IReadOnlyList<DuplicateCandidate> candidates, int threshold = DefaultThreshold, NotDuplicates? notDuplicates = null)
     {
         ArgumentNullException.ThrowIfNull(candidates);
         ArgumentOutOfRangeException.ThrowIfNegative(threshold);
@@ -48,19 +49,26 @@ public static class DuplicateFinder
         int n = candidates.Count;
         int[] parent = Enumerable.Range(0, n).ToArray();
 
-        var bySha = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        bool Separate(int i, int j) => notDuplicates is not null && notDuplicates.Separates(candidates[i].Id, candidates[j].Id);
+
+        var bySha = new Dictionary<string, List<int>>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < n; i++)
         {
             if (candidates[i].Sha256 is { } sha)
             {
-                if (bySha.TryGetValue(sha, out int first))
+                if (!bySha.TryGetValue(sha, out var same))
                 {
-                    Union(parent, first, i);
+                    bySha[sha] = same = [];
                 }
-                else
+                // Every earlier copy, not only the first: the user may have separated some pairs.
+                foreach (int j in same)
                 {
-                    bySha[sha] = i;
+                    if (!Separate(j, i))
+                    {
+                        Union(parent, j, i);
+                    }
                 }
+                same.Add(i);
             }
         }
 
@@ -73,7 +81,7 @@ public static class DuplicateFinder
             }
             for (int j = i + 1; j < n; j++)
             {
-                if (candidates[j].Hash is { } b && a.DistanceTo(b) <= threshold)
+                if (candidates[j].Hash is { } b && a.DistanceTo(b) <= threshold && !Separate(i, j))
                 {
                     Union(parent, i, j);
                 }

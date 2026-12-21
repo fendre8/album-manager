@@ -84,7 +84,7 @@ megnézni:
 | **Arc a szélén** | Egy arc közel van a kivágás széléhez. |
 | **Tájolás** | A kép valószínűleg el van fordulva. |
 | **Kis felbontás** | A kivágásban kevesebb a pixel, mint ami éles nyomathoz kell az exportprofil nyomatméretén és DPI-jén (10×15 cm-hez 300 DPI-n 1772×1181). Kinyomtatható, de elmosódott lehet. |
-| **Duplikátum?** | Egy másik képre hasonlít (például ugyanaz a fotó csevegőn keresztül elküldve). |
+| **Duplikátum?** | Egy másik képre hasonlít (például ugyanaz a fotó csevegőn keresztül elküldve). Rákattintva [összevetheted a másolatokat](#duplikátumok-összevetése). Ha már eldöntötted, melyik marad, **Duplikátum (eldöntve)** a címke. |
 | **Nincs dátum** | Nem talált készítési dátumot; lásd [nevek és dátumok](#4-nevek-és-dátumok). |
 | **Kitöltve** | A teljes kép megmarad, sávokkal kiegészítve (alapból a képernyőképek). |
 | **Kézi** | Kézzel módosítottad. |
@@ -115,11 +115,36 @@ pedig az összes látható képet kijelöli. A kijelölt képek száma a szűrő
 | **Dátum megadása…** | D | Minden képnek ugyanazt a dátumot adja (egy napot, és ha kell, időpontot). |
 | **Dátumok eltolása…** | Shift+D | Minden kép dátumához ugyanannyit ad hozzá, például +1:00-t egy órát késő gépnél. A dátum nélküli képek nem változnak. |
 | **Megnyitás az elnevezés nézetben** | N | Megmutatja a kijelölt képek nevét és dátumát. |
+| **Duplikátumok összevetése…** | U | Megnyitja a kijelölt kép duplikátumcsoportjának [összevetését](#duplikátumok-összevetése). |
 
 A billentyűk akkor működnek, ha a rácson van a fókusz. A szűrők és a kijelölés együtt is
 használhatók: például válaszd a **Megjelenítés: Nincs arc** szűrőt, nyomd meg a **Ctrl+A**-t,
 majd a **P**-t, és mindegyik kép kitöltést kap. Minden művelet egyetlen lépés a **Ctrl+Z**
 számára, akárhány képet módosított.
+
+### Duplikátumok összevetése
+
+Ugyanaz a kép gyakran kétszer is megvan: az eredeti fényképezőgépes fotó és egy csevegőn
+elküldött, kisebb másolat. Kattints egy **Duplikátum?** címkére (vagy nyomd meg az **U**-t a
+képen), és a csoport másolatai egymás mellett jelennek meg. A rács feletti **Duplikátumok
+átnézése** gombbal sorban végigmehetsz az összes még eldöntendő csoporton.
+
+Minden másolat alatt látszik a képmérete, a fájlmérete, a formátuma, a forrása, a felvétel
+ideje, és hogy van-e benne EXIF adat. A program színes kerettel javasolja, melyik maradjon: a
+legtöbb pixelből álló; ha ez egyforma, az, amelyiknek a fájljában benne van a felvétel ideje;
+végül a fényképezőgépes fotó a letöltött vagy csevegős másolattal szemben.
+
+| Művelet | Billentyű | Mit csinál |
+|---|---|---|
+| **A javaslat marad** | K | A javasolt másolat marad, a többi kimarad az exportból. |
+| **Ez maradjon** | 1–9 | Az a másolat marad (balról számozva), a többi kimarad. |
+| **Nem duplikátumok** | N | Különböző képek: a címke eltűnik, a mappa újraolvasása után sem jön vissza. |
+| Nagyítás | Ctrl+görgő, + / −, 0 | Az összes másolatot együtt nagyítja; húzással, görgetéssel vagy a nyilakkal mozoghatsz. A **0** a teljes képet mutatja. |
+| Előző / következő csoport | Page Up / Page Down | |
+| Vissza a rácshoz | Esc | |
+
+Döntés után a következő csoport nyílik meg. Semmi nem törlődik: a többi másolat csak kimarad
+az exportból, és a **Ctrl+Z** egy lépésben visszavonja a döntést.
 
 ### Kivágás javítása
 

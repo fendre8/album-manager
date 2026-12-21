@@ -83,7 +83,7 @@ look:
 | **Face at edge** | A face is close to the edge of the crop. |
 | **Orientation** | The image is probably on its side. |
 | **Low resolution** | The crop has fewer pixels than a sharp print needs at the export profile's print size and DPI (10×15 cm at 300 DPI needs 1772×1181). It can still be printed, but it may look soft. |
-| **Duplicate?** | It looks like another image (e.g. the same photo sent through a chat app). |
+| **Duplicate?** | It looks like another image (e.g. the same photo sent through a chat app). Click it to [compare the copies](#compare-duplicates). Once you kept one copy it says **Duplicate (decided)**. |
 | **No date** | No capture date was found; see [names and dates](#4-check-names-and-dates). |
 | **Padded** | The whole image is kept, with bands added (screenshots, by default). |
 | **Manual** | You changed it by hand. |
@@ -113,10 +113,35 @@ click on the grid) then acts on all of them:
 | **Set date…** | D | Gives every image the same date (a day, and optionally a time). |
 | **Shift dates…** | Shift+D | Adds the same amount to each image's date, e.g. +1:00 for a camera an hour behind. Images without a date are left alone. |
 | **Open in the naming view** | N | Shows the names and dates of the selected images. |
+| **Compare duplicates…** | U | Opens the [comparison](#compare-duplicates) of the selected image's duplicate group. |
 
 The keys work while the grid has the focus. Filters and selection go together: for example,
 choose **Show: No face**, press **Ctrl+A**, then **P** to pad all of them. Each action is a
 single step for **Ctrl+Z**, however many images it changed.
+
+### Compare duplicates
+
+The same picture often arrives twice: the camera original and a smaller copy sent through a
+chat app. Click a **Duplicate?** label (or press **U** on the image) to see the copies of its
+group side by side, or press **Review duplicates** above the grid to go through every group
+that still needs a decision, one after another.
+
+Under each copy you see its pixel size, file size, format, source, capture date and whether
+it has EXIF data. The app suggests which copy to keep, with a coloured frame: the one with the
+most pixels; if they are equal, the one whose file says when it was taken; then a camera
+photo over a downloaded or chat copy.
+
+| Action | Key | What it does |
+|---|---|---|
+| **Keep the suggestion** | K | Keeps the suggested copy and excludes the others. |
+| **Keep this** | 1–9 | Keeps that copy (numbered from the left) and excludes the others. |
+| **Not duplicates** | N | They are different pictures: the label goes away, also after the folder is read again. |
+| Zoom | Ctrl+wheel, + / −, 0 | Zooms all copies together; drag, scroll or use the arrows to move around. **0** shows the whole picture. |
+| Previous / next group | Page Up / Page Down | |
+| Back to the grid | Esc | |
+
+After a decision the next group opens. Nothing is deleted: the other copies are only
+excluded from the export, and **Ctrl+Z** takes a decision back in one step.
 
 ### Fix a crop
 

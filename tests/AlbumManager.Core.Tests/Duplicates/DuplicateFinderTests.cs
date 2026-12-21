@@ -73,4 +73,32 @@ public class DuplicateFinderTests
         Assert.Throws<ArgumentOutOfRangeException>(() => DuplicateFinder.Find([], -1));
         Assert.Throws<ArgumentOutOfRangeException>(() => DuplicateFinder.Find([], 65));
     }
+
+    [Fact]
+    public void Pairs_marked_not_duplicates_are_not_linked()
+    {
+        DuplicateCandidate[] items = [C("a", "x", 0), C("b", "x", 0), C("c", "y", 0), C("d", "z", ulong.MaxValue)];
+
+        Assert.Empty(DuplicateFinder.Find(items, notDuplicates: new NotDuplicates([["a", "b", "c"]])));
+        Assert.Equal(["a", "c"], Assert.Single(DuplicateFinder.Find(items, notDuplicates: new NotDuplicates([["a", "b"], ["b", "c"]]))).Ids);
+    }
+
+    [Fact]
+    public void Identical_copies_are_linked_past_a_separated_pair()
+    {
+        // a and b are separated, but c is the same file as both: one group through c.
+        var group = Assert.Single(DuplicateFinder.Find([C("a", "x"), C("b", "x"), C("c", "x")], notDuplicates: new NotDuplicates([["a", "b"]])));
+
+        Assert.Equal(["a", "b", "c"], group.Ids);
+    }
+
+    [Fact]
+    public void Not_duplicates_uses_the_given_comparer()
+    {
+        var marks = new NotDuplicates([["Sub/A.jpg", "b.jpg"]], StringComparer.OrdinalIgnoreCase);
+
+        Assert.True(marks.Separates("sub/a.jpg", "B.JPG"));
+        Assert.False(marks.Separates("sub/a.jpg", "sub/a.jpg"));
+        Assert.False(marks.Separates("sub/a.jpg", "c.jpg"));
+    }
 }

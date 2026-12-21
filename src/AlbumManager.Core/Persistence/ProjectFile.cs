@@ -134,6 +134,7 @@ public static partial class ProjectFile
             OutputFolder = p.Settings.OutputFolder is { Length: > 0 } output ? StoreFolder(output, projectFilePath) : null,
         },
         Images = p.Images.Select(ToDto).ToList(),
+        NotDuplicates = p.NotDuplicateGroups.Count == 0 ? null : p.NotDuplicateGroups.Select(g => g.ToList()).ToList(),
     };
 
     private static ImageDto ToDto(ProjectImage i) => new()
@@ -219,7 +220,20 @@ public static partial class ProjectFile
         }
         images.Sort((a, b) => SourcePath.Comparer.Compare(a.File, b.File));
 
-        return new Project { SourceFolder = ResolveFolder(d.SourceFolder ?? "", projectFilePath), Settings = settings, Images = images };
+        // "Not duplicates" marks (#62): paths normalized like the images; a mark of fewer than two files means nothing.
+        var notDuplicates = (d.NotDuplicates ?? [])
+            .Select(g => (IReadOnlyList<string>)(g ?? []).Where(f => !string.IsNullOrWhiteSpace(f)).Select(SourcePath.Normalize)
+                .Distinct(SourcePath.Comparer).Order(SourcePath.Comparer).ToList())
+            .Where(g => g.Count >= 2)
+            .ToList();
+
+        return new Project
+        {
+            SourceFolder = ResolveFolder(d.SourceFolder ?? "", projectFilePath),
+            Settings = settings,
+            Images = images,
+            NotDuplicateGroups = notDuplicates,
+        };
     }
 
     private static ProjectImage FromDto(ImageDto i, string file)
@@ -300,6 +314,7 @@ public static partial class ProjectFile
         public string? SourceFolder { get; set; }
         public SettingsDto? Settings { get; set; }
         public List<ImageDto>? Images { get; set; }
+        public List<List<string>>? NotDuplicates { get; set; }
     }
 
     internal sealed class SettingsDto

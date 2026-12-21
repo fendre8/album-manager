@@ -34,7 +34,7 @@ public static class ReviewFilters
         var flags = tile.Plan.Flags;
         return filter switch
         {
-            ReviewFilter.Problems => tile.Plan.HasProblem || tile.IsDuplicate || tile.IsUndated,
+            ReviewFilter.Problems => tile.Plan.HasProblem || tile.IsOpenDuplicate || tile.IsUndated,
             ReviewFilter.NoFace => flags.HasFlag(CropFlags.NoFace),
             ReviewFilter.FacesDontFit => flags.HasFlag(CropFlags.MainFacesDontFit),
             ReviewFilter.FaceAtEdge => flags.HasFlag(CropFlags.FaceAtEdge),

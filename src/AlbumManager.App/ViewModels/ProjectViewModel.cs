@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using AlbumManager.App.Services;
+using AlbumManager.Core.Duplicates;
 using AlbumManager.Core.Export;
 using AlbumManager.Core.Imaging;
 using AlbumManager.Core.Import;
@@ -306,6 +307,45 @@ public sealed partial class ProjectViewModel : ObservableObject
         UpdateStatus();
     }
 
+    // ---- Duplicate comparison (#62) ----
+
+    /// <summary>Raised after the duplicate groups may have changed (a decision, an undo, the analysis).</summary>
+    public event EventHandler? DuplicatesChanged;
+
+    /// <summary>The duplicate groups, in file order of their first member.</summary>
+    public IReadOnlyList<DuplicateGroup> DuplicateGroups => _plan.DuplicateGroups;
+
+    /// <summary>How many groups still need a decision (two or more copies exported).</summary>
+    public int OpenDuplicateCount => _plan.DuplicateGroups.Count(g => _plan.OpenDuplicates.Contains(g.Ids[0]));
+
+    public bool HasDuplicates => _plan.DuplicateGroups.Count > 0;
+
+    /// <summary>"Review duplicates (3)", for the grid's button.</summary>
+    public string ReviewDuplicatesText => _l.Format("Review_DuplicatesButton", OpenDuplicateCount);
+
+    /// <summary>Whether a group still needs a decision.</summary>
+    public bool IsOpenDuplicate(IReadOnlyList<string> group) => group.Count > 0 && _plan.OpenDuplicates.Contains(group[0]);
+
+    /// <summary>The current group of an image, or null if it has none (any more).</summary>
+    public DuplicateGroup? DuplicateGroupOf(string file) =>
+        _plan.DuplicateGroups.FirstOrDefault(g => g.Ids.Contains(file, SourcePath.Comparer));
+
+    /// <summary>Keeps one copy and excludes the others (REQ-PRJ-04). One undo step; saved.</summary>
+    public void KeepDuplicate(IReadOnlyList<string> group, string keeper) =>
+        DuplicateDecision(p => DuplicateReview.Keep(p, group, keeper));
+
+    /// <summary>Stores that the images are not duplicates, so the hint goes away for good (REQ-IMP-06). One undo step; saved.</summary>
+    public void MarkNotDuplicates(IReadOnlyList<string> group) =>
+        DuplicateDecision(p => DuplicateReview.MarkNotDuplicates(p, group));
+
+    private void DuplicateDecision(Func<Project, Project> change)
+    {
+        Commit(EditKind.Duplicates, change);
+        RefreshTiles([], hints: true);
+        ApplyFilter();
+        UpdateStatus();
+    }
+
     public string? RescanMessage { get; }
 
     public bool HasRescanMessage => RescanMessage is not null;
@@ -477,16 +517,30 @@ public sealed partial class ProjectViewModel : ObservableObject
 
     private ProjectPlan _plan = new(new Dictionary<string, ImagePlan>(), new Dictionary<string, IReadOnlyList<string>>(), new HashSet<string>());
 
+    private DuplicateHint DuplicateHintOf(string file) =>
+        _plan.OpenDuplicates.Contains(file) ? DuplicateHint.Open
+        : _plan.DuplicateOf.ContainsKey(file) ? DuplicateHint.Settled
+        : DuplicateHint.None;
+
+    private void OnDuplicatesChanged()
+    {
+        OnPropertyChanged(nameof(OpenDuplicateCount));
+        OnPropertyChanged(nameof(HasDuplicates));
+        OnPropertyChanged(nameof(ReviewDuplicatesText));
+        DuplicatesChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     private void BuildTiles()
     {
         _plan = ImagePlanner.PlanAll(_project);
+        OnDuplicatesChanged();
         _tiles.Clear();
         foreach (var image in _project.Images.Where(i => i.Status == ImageStatus.Present))
         {
             if (_plan.Plans.TryGetValue(image.File, out var plan))
             {
                 var tile = new ImageTileViewModel(image, plan, _project.SourceFolder, _l, _services.Thumbnails) { ShowFaces = ShowFaces };
-                tile.Update(image, plan, _plan.DuplicateOf.ContainsKey(image.File), _plan.Undated.Contains(image.File));
+                tile.Update(image, plan, DuplicateHintOf(image.File), _plan.Undated.Contains(image.File));
                 _tiles[image.File] = tile;
             }
         }
@@ -505,6 +559,7 @@ public sealed partial class ProjectViewModel : ObservableObject
         {
             _plan = ImagePlanner.PlanAll(_project);
             targets = _tiles.Keys.ToList();
+            OnDuplicatesChanged();
         }
         foreach (string file in targets)
         {
@@ -519,7 +574,7 @@ public sealed partial class ProjectViewModel : ObservableObject
                 var plan = hints && _plan.Plans.TryGetValue(file, out var p) ? p : ImagePlanner.Plan(image, _project.Settings);
                 if (plan is not null)
                 {
-                    tile.Update(image, plan, _plan.DuplicateOf.ContainsKey(file), _plan.Undated.Contains(file));
+                    tile.Update(image, plan, DuplicateHintOf(file), _plan.Undated.Contains(file));
                 }
             }
         }
