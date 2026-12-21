@@ -8,9 +8,12 @@ It needs Windows 11 (build 22000 or later).
 
 From the latest release, download:
 
-- `AlbumManager_<version>_x64.msix` for most PCs (Intel or AMD), or
-  `AlbumManager_<version>_arm64.msix` for Arm PCs (e.g. Snapdragon);
+- `AlbumManager_x64.appinstaller` for most PCs (Intel or AMD), or
+  `AlbumManager_arm64.appinstaller` for Arm PCs (e.g. Snapdragon);
 - `AlbumManager.cer`, the project's public signing certificate.
+
+The `.msix` packages of the release work too, but a copy installed from them
+does not update itself (see [Updates](#updates)).
 
 Not sure which PC you have? *Settings → System → About → System type*.
 
@@ -38,15 +41,24 @@ trusting it, and only use the `.cer` from the project's release page.
 
 ## 3. Install
 
-Double-click the `.msix` file and choose **Install**. Album Manager then is in
+Double-click the `.appinstaller` file and choose **Install**. App Installer
+downloads the package of the latest release, and Album Manager then is in
 the Start menu. Or in PowerShell:
 
 ```powershell
-Add-AppxPackage -Path .\AlbumManager_<version>_x64.msix
+Add-AppxPackage -AppInstallerFile -Path .\AlbumManager_x64.appinstaller
 ```
 
-A newer version installs the same way, over the old one; projects and
-settings are kept.
+## Updates
+
+Installed from the `.appinstaller` file, Album Manager looks for a newer
+release when it starts (at most once a day) and in the background, and
+offers to update; projects and settings are kept. It never updates without
+asking, and a declined update is offered again later.
+
+A copy installed from an `.msix` file does not look for updates: install the
+newer `.msix` the same way, over the old one, or install once from the
+`.appinstaller` file to get updates from then on.
 
 ## Uninstall
 

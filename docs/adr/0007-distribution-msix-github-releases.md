@@ -39,6 +39,12 @@ signing certificate. The signing options:
 - **Azure Trusted Signing** later, when the app has users beyond the
   project: only the signing step changes (signtool with the Trusted Signing
   dlib instead of the .pfx), plus the Publisher if the validated name differs.
+- Each release also carries an **App Installer file** per architecture
+  (`AlbumManager_<platform>.appinstaller`, `build/New-AppInstaller.ps1`).
+  It points to itself on the latest release, so a copy installed from it
+  checks for a newer version when it starts (at most once a day) and in the
+  background, and offers it. The release notes are the version's
+  `CHANGELOG.md` section.
 - Development keeps running unpackaged (`dotnet run`); `-p:PackageMsix=true`
   switches the build to the package.
 
@@ -55,5 +61,7 @@ signing certificate. The signing options:
 - The packages are large (about 110 MB) because they carry .NET, the Windows
   App SDK, Magick.NET and ONNX Runtime; in return there are no runtime
   prerequisites.
-- Later: a WinGet manifest, an `.appinstaller` file for automatic updates,
-  and possibly the Store.
+- Only copies installed from the `.appinstaller` file update themselves; a
+  copy installed from the `.msix` keeps its version until the next manual
+  install.
+- Later: a WinGet manifest, and possibly the Store.

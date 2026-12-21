@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Updates: every release carries an App Installer file per architecture;
+  installed from it, the app offers each new version by itself. The release
+  notes are the version's section of this changelog.
 - MSIX packages for x64 and Arm64 with app identity and icons, built and
   signed by a release workflow on version tags and published on GitHub
   Releases (self-signed for now; see `docs/INSTALL.md`). ADR-0007 accepted.
