@@ -15,7 +15,24 @@ public sealed record TileRect(double Left, double Top, double Width, double Heig
 /// <summary>A small label on a tile.</summary>
 /// <param name="Text">Localized text.</param>
 /// <param name="IsWarning">Drawn in the caution colour.</param>
-public sealed record Badge(string Text, bool IsWarning);
+/// <param name="DuplicateOf">For the duplicate badge: the image, so a click opens its comparison (#62).</param>
+/// <param name="Tip">The tooltip of a badge that is a link.</param>
+public sealed record Badge(string Text, bool IsWarning, string? DuplicateOf = null, string? Tip = null)
+{
+    public bool IsLink => DuplicateOf is not null;
+}
+
+/// <summary>Whether an image is in a duplicate group (#62).</summary>
+public enum DuplicateHint
+{
+    None,
+
+    /// <summary>Two or more copies are exported: a decision is needed.</summary>
+    Open,
+
+    /// <summary>All copies but one are excluded (or all of them).</summary>
+    Settled,
+}
 
 /// <summary>
 /// One tile of the review grid (REQ-CROP-09): the thumbnail, the print window with the
@@ -42,7 +59,7 @@ public sealed partial class ImageTileViewModel : ObservableObject
         _image = image;
         Plan = plan;
         File = image.File;
-        Update(image, plan, isDuplicate: false, isUndated: false);
+        Update(image, plan, DuplicateHint.None, isUndated: false);
     }
 
     public string File { get; }
@@ -53,7 +70,13 @@ public sealed partial class ImageTileViewModel : ObservableObject
 
     public ImagePlan Plan { get; private set; }
 
-    public bool IsDuplicate { get; private set; }
+    public DuplicateHint Duplicate { get; private set; }
+
+    /// <summary>In a duplicate group, settled or not (the <i>possible duplicates</i> filter).</summary>
+    public bool IsDuplicate => Duplicate != DuplicateHint.None;
+
+    /// <summary>In a group that still needs a decision (the <i>needs a look</i> filter).</summary>
+    public bool IsOpenDuplicate => Duplicate == DuplicateHint.Open;
 
     public bool IsUndated { get; private set; }
 
@@ -95,11 +118,11 @@ public sealed partial class ImageTileViewModel : ObservableObject
     public string AccessibleName => string.Join(", ", new[] { Name }.Concat(Badges.Select(b => b.Text)));
 
     /// <summary>Takes a new state of the image (edits, analysis) and its plan.</summary>
-    public void Update(ProjectImage image, ImagePlan plan, bool isDuplicate, bool isUndated)
+    public void Update(ProjectImage image, ImagePlan plan, DuplicateHint duplicate, bool isUndated)
     {
         _image = image;
         Plan = plan;
-        IsDuplicate = isDuplicate;
+        Duplicate = duplicate;
         IsUndated = isUndated;
         Layout();
         Badges = MakeBadges();
@@ -179,7 +202,7 @@ public sealed partial class ImageTileViewModel : ObservableObject
         if (f.HasFlag(CropFlags.LowResolution)) badges.Add(new(_l.Get("Badge_LowResolution"), true));
         if (f.HasFlag(CropFlags.Manual)) badges.Add(new(_l.Get("Badge_Manual"), false));
         if (Plan.Fit != FitMode.Crop) badges.Add(new(_l.Get(Plan.Fit == FitMode.Pad ? "Badge_Pad" : "Badge_PadTrim"), false));
-        if (IsDuplicate) badges.Add(new(_l.Get("Badge_Duplicate"), true));
+        if (IsDuplicate) badges.Add(new(_l.Get(IsOpenDuplicate ? "Badge_Duplicate" : "Badge_DuplicateSettled"), IsOpenDuplicate, File, _l.Get("Badge_DuplicateTip")));
         if (IsUndated) badges.Add(new(_l.Get("Badge_Undated"), true));
         return badges;
     }

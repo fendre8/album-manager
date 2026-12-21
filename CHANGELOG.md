@@ -8,6 +8,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Duplicate comparison (#62): a **Duplicate?** label in the grid (or U, or the context menu)
+  opens the copies of its group side by side, with pixel size, file size, format, source,
+  capture date and whether EXIF is present. **Review duplicates** steps through every group
+  that still needs a decision. A suggested keeper is highlighted: the most pixels, then a
+  capture date in the file, then camera metadata over a chat or downloaded copy. **Keep**
+  (K, or 1–9 for a chosen copy) excludes the other copies; **Not duplicates** (N) is stored in
+  the project (`notDuplicates`) and survives a rescan. Each decision is one undo step. The
+  previews zoom and pan together (Ctrl+wheel, + / −, 0, arrows). A group where all copies but
+  one are excluded no longer counts under *Needs a look*; its label says *Duplicate (decided)*.
 - Batch actions in the review grid (#61): with several images selected (Ctrl/Shift
   click, Ctrl+A), the **Selection** button and the grid's context menu exclude or
   include them, switch them to crop or pad, reset them to automatic, rotate them,

@@ -129,6 +129,7 @@ public sealed partial class ProjectPage : Page
             (VirtualKey.D, false, false) => () => _ = SetDateAsync(),
             (VirtualKey.D, false, true) => () => _ = ShiftDatesAsync(),
             (VirtualKey.N, false, false) => OpenNaming,
+            (VirtualKey.U, false, false) => CompareDuplicates,
             _ => null,
         };
     }
@@ -164,6 +165,7 @@ public sealed partial class ProjectPage : Page
         {
             item.IsEnabled = any;
         }
+        CompareDuplicatesItem.IsEnabled = DuplicateTarget() is not null;
     }
 
     private void OnBatchCrop(object sender, RoutedEventArgs e) => ViewModel.SetFit(Selected(), FitMode.Crop);
@@ -305,5 +307,56 @@ public sealed partial class ProjectPage : Page
         }
         ViewModel.NamingSelection = tiles.Select(t => t.File).ToList();
         App.Current.Services.Shell.ShowNaming();
+    }
+
+    // ---- Duplicate comparison (#62) ----
+
+    // The duplicate badge of a tile.
+    private void OnDuplicateBadgeClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is Badge { DuplicateOf: { } file })
+        {
+            OpenComparison(file);
+        }
+    }
+
+    private void OnCompareDuplicates(object sender, RoutedEventArgs e) => CompareDuplicates();
+
+    // U or the menu: the group of the focused (or first selected) image that is in one.
+    private void CompareDuplicates()
+    {
+        if (DuplicateTarget() is { } tile)
+        {
+            OpenComparison(tile.File);
+        }
+    }
+
+    private ImageTileViewModel? DuplicateTarget() =>
+        (FocusManager.GetFocusedElement(XamlRoot) as GridViewItem)?.Content is ImageTileViewModel { IsDuplicate: true } focused
+            ? focused
+            : Selected().FirstOrDefault(t => t.IsDuplicate);
+
+    // Steps through every group, starting at this image's.
+    private void OpenComparison(string file)
+    {
+        var groups = ViewModel.DuplicateGroups;
+        int index = groups.ToList().FindIndex(g => g.Ids.Contains(file, Core.Import.SourcePath.Comparer));
+        if (index >= 0)
+        {
+            ViewModel.LastEditedFile = file;
+            Frame.Navigate(typeof(DuplicateComparePage), new DuplicateCompareArgs([.. groups.Select(g => g.Ids)], index));
+        }
+    }
+
+    // "Review duplicates": the groups that still need a decision, one after another; all
+    // groups when every one is settled, to look at them again.
+    private void OnReviewDuplicates(object sender, RoutedEventArgs e)
+    {
+        var all = ViewModel.DuplicateGroups.Select(g => g.Ids).ToList();
+        var open = all.Where(ViewModel.IsOpenDuplicate).ToList();
+        if (all.Count > 0)
+        {
+            Frame.Navigate(typeof(DuplicateComparePage), new DuplicateCompareArgs(open.Count > 0 ? open : all, 0));
+        }
     }
 }

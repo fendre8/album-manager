@@ -31,7 +31,17 @@ public sealed record ImagePlan(string File, int Width, int Height, FitMode Fit, 
 /// <param name="Plans">By file, for images with metadata.</param>
 /// <param name="DuplicateOf">For images in a duplicate group: the group's other members (REQ-IMP-06).</param>
 /// <param name="Undated">Images without a capture date (REQ-NAME-04).</param>
-public sealed record ProjectPlan(IReadOnlyDictionary<string, ImagePlan> Plans, IReadOnlyDictionary<string, IReadOnlyList<string>> DuplicateOf, IReadOnlySet<string> Undated);
+public sealed record ProjectPlan(IReadOnlyDictionary<string, ImagePlan> Plans, IReadOnlyDictionary<string, IReadOnlyList<string>> DuplicateOf, IReadOnlySet<string> Undated)
+{
+    /// <summary>The duplicate groups, in file order of their first member (#62).</summary>
+    public IReadOnlyList<DuplicateGroup> DuplicateGroups { get; init; } = [];
+
+    /// <summary>
+    /// Members of groups that still need a decision: at least two of their images are
+    /// exported. A group where all copies but one are excluded is settled.
+    /// </summary>
+    public IReadOnlySet<string> OpenDuplicates { get; init; } = new HashSet<string>();
+}
 
 /// <summary>Plans each image of a project with the Core planners.</summary>
 public static class ImagePlanner
@@ -110,15 +120,22 @@ public static class ImagePlanner
             .Where(i => i.Status == ImageStatus.Present && (i.Identity.Sha256 is not null || i.Analysis?.Hash is not null))
             .Select(i => new DuplicateCandidate(i.File, i.Identity.Sha256, i.Analysis?.Hash))
             .ToList();
+        var groups = DuplicateFinder.Find(candidates, notDuplicates: new NotDuplicates(project.NotDuplicateGroups, SourcePath.Comparer));
         var duplicateOf = new Dictionary<string, IReadOnlyList<string>>(SourcePath.Comparer);
-        foreach (var group in DuplicateFinder.Find(candidates))
+        var open = new HashSet<string>(SourcePath.Comparer);
+        var exported = project.Images.Where(i => i.IsExportable).Select(i => i.File).ToHashSet(SourcePath.Comparer);
+        foreach (var group in groups)
         {
             foreach (string id in group.Ids)
             {
                 duplicateOf[id] = group.Ids.Where(other => other != id).ToList();
             }
+            if (group.Ids.Count(exported.Contains) >= 2)
+            {
+                open.UnionWith(group.Ids);
+            }
         }
 
-        return new ProjectPlan(plans, duplicateOf, undated);
+        return new ProjectPlan(plans, duplicateOf, undated) { DuplicateGroups = groups, OpenDuplicates = open };
     }
 }

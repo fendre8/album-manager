@@ -173,6 +173,33 @@ of 107 real photos without duplicates:
 Distances are always even (every hash has the same number of bits set). A 10 % crop is
 the limit of what is caught; mirrored copies are not.
 
+### Comparison (#62)
+
+`DuplicateComparePage` + `DuplicateCompareViewModel`; the logic is in Core
+(`Planning/DuplicateReview`, `Duplicates/NotDuplicates`) and unit-tested.
+
+- `ImagePlanner.PlanAll` also returns the groups (`DuplicateGroups`) and the members of
+  groups that still need a decision (`OpenDuplicates`: two or more copies exported). A
+  settled group keeps its badge (*Duplicate (decided)*) but leaves *Needs a look*.
+- `DuplicateReview.Members` gives what the view shows of each copy: upright pixel size,
+  file size, format, source category, the naming's capture date and its source, whether
+  the file has a capture date of its own (EXIF original/digitized or XMP) and any EXIF.
+- `SuggestKeeper` orders by: most pixels; a capture date in the file; source category
+  (camera, unknown, screenshot, downloaded); any EXIF; larger file; first in the group.
+- `Keep` includes the keeper and excludes the others; `MarkNotDuplicates` adds the group's
+  files to `Project.NotDuplicateGroups` (folding in earlier marks it covers). Both go through
+  `ProjectViewModel.Commit` with `EditKind.Duplicates`, so each is one undo step;
+  `EditHistory` records the marks before and after like the settings.
+- `DuplicateFinder.Find(…, notDuplicates)` never links two files of one mark, neither by
+  hash nor by SHA-256. A new look-alike of a marked image still makes a group, which may
+  then hold both marked images through it. Marks are kept by path, so they survive a
+  rescan; a removed image's mark stays with it.
+- The previews are decoded at the image's own size up to 4096 px
+  (`ThumbnailCache` with a larger long side), each in a `ScrollViewer` sized to its column,
+  so zoom 1 shows every copy whole in the same box. The viewer the pointer or focus is in
+  leads: its zoom factor and relative scroll position are copied to the others in
+  `ViewChanged`, so copies of different resolutions show the same detail.
+
 ## Capture dates and names
 
 `AlbumManager.Core.Naming`, ported from `scripts/rename/plan.py`:
@@ -267,7 +294,8 @@ left out.
         "excluded": true                // REQ-PRJ-04
       }
     }
-  ]
+  ],
+  "notDuplicates": [ ["IMG_1261.HEIC", "received_1234.jpeg"] ] // #62: never grouped together; absent when empty
 }
 ```
 

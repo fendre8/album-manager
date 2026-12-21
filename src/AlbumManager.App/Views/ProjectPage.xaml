@@ -36,6 +36,7 @@
             </MenuFlyoutItem>
             <MenuFlyoutItem x:Uid="BatchShiftDateItem" Click="OnBatchShiftDates" />
             <MenuFlyoutSeparator />
+            <MenuFlyoutItem x:Name="CompareDuplicatesItem" x:Uid="BatchCompareDuplicatesItem" Click="OnCompareDuplicates" />
             <MenuFlyoutItem x:Uid="BatchOpenNamingItem" Click="OnBatchOpenNaming">
                 <MenuFlyoutItem.Icon>
                     <SymbolIcon Symbol="Rename" />
@@ -122,6 +123,10 @@
                     </Button.KeyboardAccelerators>
                 </Button>
                 <DropDownButton x:Uid="ReviewBatchButton" Flyout="{StaticResource BatchMenu}" VerticalAlignment="Bottom" />
+                <Button x:Uid="ReviewDuplicatesButton" Click="OnReviewDuplicates" VerticalAlignment="Bottom"
+                        Visibility="{x:Bind ViewModel.HasDuplicates, Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.ReviewDuplicatesText, Mode=OneWay}" />
+                </Button>
                 <Button x:Uid="UndoButton" Command="{x:Bind ViewModel.UndoCommand}" VerticalAlignment="Bottom"
                         ToolTipService.ToolTip="{x:Bind ViewModel.UndoText, Mode=OneWay}">
                     <SymbolIcon Symbol="Undo" />
@@ -187,10 +192,19 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:Badge">
-                                        <Border CornerRadius="4" Padding="6,1" Margin="0,0,4,2"
-                                                Background="{x:Bind vm:Bool.BadgeBrush(IsWarning)}">
-                                            <TextBlock Text="{x:Bind Text}" FontSize="11" TextTrimming="CharacterEllipsis" />
-                                        </Border>
+                                        <Grid>
+                                            <Border CornerRadius="4" Padding="6,1" Margin="0,0,4,2" Visibility="{x:Bind vm:Bool.Collapsed(IsLink)}"
+                                                    Background="{x:Bind vm:Bool.BadgeBrush(IsWarning)}">
+                                                <TextBlock Text="{x:Bind Text}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                            </Border>
+                                            <!-- The duplicate badge opens the comparison of its group (#62); the keyboard way is U or the menu. -->
+                                            <Button Visibility="{x:Bind IsLink}" Click="OnDuplicateBadgeClick" IsTabStop="False"
+                                                    CornerRadius="4" Padding="6,1" Margin="0,0,4,2" MinHeight="0" MinWidth="0" BorderThickness="0"
+                                                    Background="{x:Bind vm:Bool.BadgeBrush(IsWarning)}"
+                                                    ToolTipService.ToolTip="{x:Bind Tip}">
+                                                <TextBlock Text="{x:Bind Text}" FontSize="11" TextTrimming="CharacterEllipsis" TextDecorations="Underline" />
+                                            </Button>
+                                        </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AlbumManager.App.Views.DuplicateComparePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    CharacterReceived="OnCharacterReceived">
+    <Grid Padding="24,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Uid="DuplicatesBackButton" Click="OnBack">
+                <Button.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="Escape" />
+                </Button.KeyboardAccelerators>
+                <SymbolIcon Symbol="Back" />
+            </Button>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis"
+                           AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                    <Run Text="{x:Bind ViewModel.KindText, Mode=OneWay}" />
+                    <Run Text="·" />
+                    <Run Text="{x:Bind ViewModel.StateText, Mode=OneWay}" />
+                </TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Uid="DuplicatesPreviousButton" Command="{x:Bind ViewModel.PreviousCommand}" IsEnabled="{x:Bind ViewModel.CanGoPrevious, Mode=OneWay}">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="PageUp" />
+                    </Button.KeyboardAccelerators>
+                    <SymbolIcon Symbol="Previous" />
+                </Button>
+                <Button x:Uid="DuplicatesNextButton" Command="{x:Bind ViewModel.NextCommand}" IsEnabled="{x:Bind ViewModel.CanGoNext, Mode=OneWay}">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="PageDown" />
+                    </Button.KeyboardAccelerators>
+                    <SymbolIcon Symbol="Next" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- One column per copy, built in code: the previews zoom and pan together. -->
+        <Grid x:Name="Panels" Grid.Row="1" ColumnSpacing="12" />
+
+        <StackPanel Grid.Row="2" Spacing="8">
+            <!-- Read out after a decision, so a screen reader hears what happened. -->
+            <TextBlock Text="{x:Bind ViewModel.Announcement, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="DuplicatesKeepSuggestedButton" Style="{StaticResource AccentButtonStyle}" Click="OnKeepSuggested"
+                        IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.KeepSuggestionText, Mode=OneWay}">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="K" />
+                    </Button.KeyboardAccelerators>
+                    <TextBlock Text="{x:Bind ViewModel.KeepSuggestionText, Mode=OneWay}" />
+                </Button>
+                <Button x:Uid="DuplicatesNotDuplicatesButton" Click="OnNotDuplicates" IsEnabled="{x:Bind ViewModel.CanDecide, Mode=OneWay}">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="N" />
+                    </Button.KeyboardAccelerators>
+                </Button>
+                <AppBarSeparator />
+                <Button x:Uid="DuplicatesZoomOutButton" Click="OnZoomOut">
+                    <SymbolIcon Symbol="ZoomOut" />
+                </Button>
+                <Button x:Uid="DuplicatesZoomFitButton" Click="OnZoomFit">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="Number0" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon Glyph="&#xE9A6;" />
+                </Button>
+                <Button x:Uid="DuplicatesZoomInButton" Click="OnZoomIn">
+                    <SymbolIcon Symbol="ZoomIn" />
+                </Button>
+                <AppBarSeparator />
+                <Button x:Uid="UndoButton" Command="{x:Bind ViewModel.Project.UndoCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.UndoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Undo" />
+                </Button>
+                <Button x:Uid="RedoButton" Command="{x:Bind ViewModel.Project.RedoCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.Project.RedoText, Mode=OneWay}">
+                    <SymbolIcon Symbol="Redo" />
+                </Button>
+                <TextBlock x:Uid="DuplicatesKeysHint" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxWidth="560" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

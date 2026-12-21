@@ -405,4 +405,56 @@
   <data name="Report_DateSource_ExifOriginal" xml:space="preserve"><value>EXIF (felvétel)</value></data>
   <data name="Report_DateSource_ExifDigitized" xml:space="preserve"><value>EXIF (digitalizálás)</value></data>
   <data name="Report_DateSource_Xmp" xml:space="preserve"><value>XMP</value></data>
+  <data name="Badge_DuplicateSettled" xml:space="preserve"><value>Duplikátum (eldöntve)</value></data>
+  <data name="Badge_DuplicateTip" xml:space="preserve"><value>Másolatok összevetése (U)</value></data>
+  <data name="Review_DuplicatesButton" xml:space="preserve"><value>Duplikátumok átnézése ({0})</value></data>
+  <data name="ReviewDuplicatesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Az egyes duplikátumcsoportok másolatai egymás mellett: kiválaszthatod, melyiket tartod meg. Először a még eldöntendő csoportok jönnek.</value></data>
+  <data name="BatchCompareDuplicatesItem.Text" xml:space="preserve"><value>Duplikátumok összevetése…</value></data>
+  <data name="BatchCompareDuplicatesItem.KeyboardAcceleratorTextOverride" xml:space="preserve"><value>U</value></data>
+  <data name="EditKind_Duplicates" xml:space="preserve"><value>duplikátumok</value></data>
+  <data name="DuplicatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vissza a képekhez</value></data>
+  <data name="DuplicatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vissza a képekhez</value></data>
+  <data name="DuplicatesPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Előző csoport (Page Up)</value></data>
+  <data name="DuplicatesPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Előző csoport</value></data>
+  <data name="DuplicatesNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Következő csoport (Page Down)</value></data>
+  <data name="DuplicatesNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Következő csoport</value></data>
+  <data name="DuplicatesKeepSuggestedButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>A javasolt másolat marad, a többi kimarad az exportból (K)</value></data>
+  <data name="DuplicatesNotDuplicatesButton.Content" xml:space="preserve"><value>Nem duplikátumok</value></data>
+  <data name="DuplicatesNotDuplicatesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ezek különböző képek: a jelzés eltűnik, és újraolvasás után sem jön vissza (N)</value></data>
+  <data name="DuplicatesZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kicsinyítés (−)</value></data>
+  <data name="DuplicatesZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kicsinyítés</value></data>
+  <data name="DuplicatesZoomFitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Teljes kép (0)</value></data>
+  <data name="DuplicatesZoomFitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Teljes kép</value></data>
+  <data name="DuplicatesZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nagyítás (+)</value></data>
+  <data name="DuplicatesZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="DuplicatesKeysHint.Text" xml:space="preserve"><value>Az előnézetek együtt nagyítanak és mozognak: Ctrl+görgő, + és −, 0: teljes kép, nyilak: mozgatás. K: a javaslat marad, 1–9: az a másolat marad, N: nem duplikátumok, Page Up/Down: csoportváltás, Esc: vissza.</value></data>
+  <data name="Duplicates_Title" xml:space="preserve"><value>{0}. duplikátumcsoport (összesen {1})</value></data>
+  <data name="Duplicates_None" xml:space="preserve"><value>Nincs duplikátumcsoport</value></data>
+  <data name="Duplicates_Empty" xml:space="preserve"><value>Ennek a csoportnak már nincs képe a projektben.</value></data>
+  <data name="Duplicates_NotAGroup" xml:space="preserve"><value>Már nem duplikátumcsoport</value></data>
+  <data name="Duplicates_KindIdentical" xml:space="preserve"><value>Azonos fájlok</value></data>
+  <data name="Duplicates_KindSimilar" xml:space="preserve"><value>Ugyanúgy néznek ki (eltérés: {0} / 64)</value></data>
+  <data name="Duplicates_StateOpen" xml:space="preserve"><value>{0} másolat kerül exportra: válaszd ki, melyik maradjon</value></data>
+  <data name="Duplicates_StateKept" xml:space="preserve"><value>Megtartva: {0}</value></data>
+  <data name="Duplicates_StateNoneKept" xml:space="preserve"><value>Minden másolat ki van hagyva</value></data>
+  <data name="Duplicates_KeepSuggested" xml:space="preserve"><value>A javaslat marad: {0}</value></data>
+  <data name="Duplicates_KeepSuggestedNone" xml:space="preserve"><value>A javaslat marad</value></data>
+  <data name="Duplicates_KeptAnnouncement" xml:space="preserve"><value>{0} megtartva; {1} másik másolat kihagyva.</value></data>
+  <data name="Duplicates_NotDuplicatesAnnouncement" xml:space="preserve"><value>Megjelölve: nem duplikátumok.</value></data>
+  <data name="Duplicates_Suggested" xml:space="preserve"><value>Javasolt</value></data>
+  <data name="Duplicates_Included" xml:space="preserve"><value>Exportálva</value></data>
+  <data name="Duplicates_KeepThis" xml:space="preserve"><value>Ez maradjon ({0})</value></data>
+  <data name="Duplicates_KeepThisName" xml:space="preserve"><value>{0} marad, a többi kimarad</value></data>
+  <data name="Duplicates_PreviewName" xml:space="preserve"><value>{0} előnézete. Ctrl+görgő vagy + és − nagyít, a nyilak mozgatnak; a többi előnézet követi.</value></data>
+  <data name="Duplicates_MemberName" xml:space="preserve"><value>{0}. másolat: {1}. {2}. Képméret {3}, fájlméret {4}, formátum {5}, forrás {6}, felvétel ideje {7}, EXIF {8}.</value></data>
+  <data name="Duplicates_PixelSizeLabel" xml:space="preserve"><value>Képméret</value></data>
+  <data name="Duplicates_FileSizeLabel" xml:space="preserve"><value>Fájlméret</value></data>
+  <data name="Duplicates_FormatLabel" xml:space="preserve"><value>Formátum</value></data>
+  <data name="Duplicates_SourceLabel" xml:space="preserve"><value>Forrás</value></data>
+  <data name="Duplicates_DateLabel" xml:space="preserve"><value>Felvétel ideje</value></data>
+  <data name="Duplicates_ExifLabel" xml:space="preserve"><value>EXIF</value></data>
+  <data name="Duplicates_PixelSize" xml:space="preserve"><value>{0} × {1} px ({2} MP)</value></data>
+  <data name="Duplicates_Date" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Duplicates_Yes" xml:space="preserve"><value>Van</value></data>
+  <data name="Duplicates_No" xml:space="preserve"><value>Nincs</value></data>
 </root>
