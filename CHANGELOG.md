@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - Updates: every release carries an App Installer file per architecture;
@@ -102,3 +104,6 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Reference implementation: Python/PowerShell scripts for sorting, face-aware
   2:3 cropping, padding, date-based renaming and PNG/HEIC conversion
   (`scripts/`).
+
+[Unreleased]: https://github.com/fendre8/album-manager/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fendre8/album-manager/releases/tag/v0.1.0
