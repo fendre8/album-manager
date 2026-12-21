@@ -1,6 +1,8 @@
 using AlbumManager.App.ViewModels;
+using AlbumManager.Core.Import;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Windows.System;
 
@@ -16,9 +18,38 @@ public sealed partial class NamingPage : Page
         ViewModel = new NamingViewModel(project, App.Current.Services.Localizer, App.Current.Services.Thumbnails);
         InitializeComponent();
         Unloaded += (_, _) => ViewModel.Detach();
+        Loaded += (_, _) => SelectFromGrid();
     }
 
     public NamingViewModel ViewModel { get; }
+
+    // Opened from the review grid's selection (#61): the same images are selected here, in
+    // ranges, so a large selection does not reload the editor once per row.
+    private void SelectFromGrid()
+    {
+        var project = ViewModel.Project;
+        if (project.NamingSelection is not { } files)
+        {
+            return;
+        }
+        project.NamingSelection = null;
+        var wanted = new HashSet<string>(files, SourcePath.Comparer);
+        var indices = ViewModel.Rows.Select((row, index) => (row, index)).Where(x => wanted.Contains(x.row.File)).Select(x => x.index).ToList();
+        int start = 0;
+        for (int k = 1; k <= indices.Count; k++)
+        {
+            if (k == indices.Count || indices[k] != indices[k - 1] + 1)
+            {
+                List.SelectRange(new ItemIndexRange(indices[start], (uint)(k - start)));
+                start = k;
+            }
+        }
+        if (indices.Count > 0)
+        {
+            List.ScrollIntoView(ViewModel.Rows[indices[0]]);
+            List.Focus(FocusState.Programmatic);
+        }
+    }
 
     private void OnSelectionChanged(object sender, SelectionChangedEventArgs e) =>
         ViewModel.Select(List.SelectedItems.OfType<NameRowViewModel>().ToList());

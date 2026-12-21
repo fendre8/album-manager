@@ -34,6 +34,11 @@ public sealed partial class ShellViewModel(AppServices services) : ObservableObj
         Project.StartAnalysis();
     }
 
+    /// <summary>Raised when a page asks for the naming view (the review grid's batch action, #61).</summary>
+    public event EventHandler? NamingRequested;
+
+    public void ShowNaming() => NamingRequested?.Invoke(this, EventArgs.Empty);
+
     /// <summary>Stops the analysis and saves; called when the window closes.</summary>
     public Task CloseAsync() => Project?.CloseAsync() ?? Task.CompletedTask;
 }

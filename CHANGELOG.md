@@ -8,6 +8,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Batch actions in the review grid (#61): with several images selected (Ctrl/Shift
+  click, Ctrl+A), the **Selection** button and the grid's context menu exclude or
+  include them, switch them to crop or pad, reset them to automatic, rotate them,
+  set or shift their dates, or open them in the naming view. Keys: X, C, P,
+  Ctrl+0, Ctrl+L, Ctrl+R, D, Shift+D, N. The number selected is shown (and read
+  out by screen readers). Each action is one undo step and is saved right away.
 - Incremental re-export (#64): the export remembers what it wrote into the
   folder (`export-manifest.json`), with a fingerprint of each output's inputs
   (source file, crop, rotation, fit, name and the profile settings that change

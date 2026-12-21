@@ -98,6 +98,26 @@ Use the lists above the grid to narrow it down:
 - **Exclude / include** (or the **X** key) leaves the selected images out of the export, or
   takes them back. Nothing is deleted.
 
+### Change many images at once
+
+Select several images with **Ctrl+click** and **Shift+click**, or press **Ctrl+A** for every
+image shown. The number selected appears next to the filters. **Selection** (or a right
+click on the grid) then acts on all of them:
+
+| Action | Key | What it does |
+|---|---|---|
+| **Exclude / include** | X | Leaves the images out of the export, or takes them back. |
+| **Fit: crop** / **Fit: pad** | C / P | Crops them, or keeps each whole image with bands in the profile's colour. |
+| **Reset to automatic** | Ctrl+0 | Drops the manual crops and fit; rotations stay. |
+| **Rotate left / right** | Ctrl+L / Ctrl+R | Turns every image by 90°. |
+| **Set date…** | D | Gives every image the same date (a day, and optionally a time). |
+| **Shift dates…** | Shift+D | Adds the same amount to each image's date, e.g. +1:00 for a camera an hour behind. Images without a date are left alone. |
+| **Open in the naming view** | N | Shows the names and dates of the selected images. |
+
+The keys work while the grid has the focus. Filters and selection go together: for example,
+choose **Show: No face**, press **Ctrl+A**, then **P** to pad all of them. Each action is a
+single step for **Ctrl+Z**, however many images it changed.
+
 ### Fix a crop
 
 Double-click an image (or select it and press **Enter**) to open the crop editor.
