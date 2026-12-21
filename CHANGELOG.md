@@ -6,6 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The crop editor shows the largest print the crop is sharp for at the export
+  profile's DPI, and the DPI it gets at the profile's print size (#63).
+- The Export page says how many included images are below the profile's DPI at
+  its print size, with a link that opens the grid filtered to them; the grid has
+  a new *Low resolution* filter (#63).
+- The export report has a *DPI at print size* column (#63).
+
 ### Changed
 
 - The crop editor's low-resolution warning names the export profile's print size

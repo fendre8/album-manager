@@ -42,6 +42,7 @@ public sealed partial class MainWindow : Window
                 NavView.SelectedItem = NavProject;
             }
         };
+        _shell.GridRequested += (_, _) => NavView.SelectedItem = NavProject;
         AppWindow.Closing += OnClosing;
         RestoreWindowState();
 

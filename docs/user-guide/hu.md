@@ -122,7 +122,9 @@ megnyitásához.
 - A **Vissza automatikusra** elveti a képen végzett módosításaidat.
 
 A sárga **Kis felbontás** sáv jelzi, ha a kivágás túl kicsi az éles nyomathoz az exportprofil
-nyomatméretén és DPI-jén, és meg is nevezi mindkettőt.
+nyomatméretén és DPI-jén, és meg is nevezi mindkettőt. A fájlnév alatt a szerkesztő azt is
+mutatja, mekkora nyomatig éles a kivágás ezen a DPI-n, és hány DPI-t kap a profil
+nyomatméretén.
 
 ### Visszavonás
 
@@ -212,7 +214,9 @@ saját profilként** alatt, és kattints a **Mentés** gombra.
 1. **Kimeneti mappa**: alapból a fotómappán belüli `_album-manager\export`. A
    **Tallózás…** gombbal másikat választhatsz (a fotómappán kívül), a **Megnyitás** a Fájlkezelőben
    mutatja meg.
-2. Olvasd el az összegzést: hány kép kerül exportálásra, melyek maradnak ki, és miért.
+2. Olvasd el az összegzést: hány kép kerül exportálásra, melyek maradnak ki, és miért. Ha
+   némelyik a profil nyomatméretén nem éri el a profil DPI-jét, az összegzés megmondja,
+   hány ilyen van, a **Megmutatás** pedig a *Kis felbontás* szűrővel nyitja meg a rácsot.
 3. Kattints az **Exportálás indítása** gombra. A háttérben fut; a **Megszakítás**
    leállítja, félig megírt fájlok nélkül.
 
@@ -223,7 +227,7 @@ megtartsa-e őket (akkor azokat a képeket kihagyja), vagy felülírja.
 
 Az exportálás után minden fájlt ellenőriz: az arányt, a tájolást és a méretet. Az eredmény
 az oldalon látszik, és bekerül a kimeneti mappában lévő `export-report.csv` fájlba (Excelben
-megnyitható), képenként egy sorral. Az **Ellenőrzés** később újra átnézi a mappát, a
+megnyitható), képenként egy sorral, benne azzal is, hány DPI-t kap a kép a nyomatméreten. Az **Ellenőrzés** később újra átnézi a mappát, a
 **Riport megnyitása** megnyitja a CSV-t.
 
 ### A fájlok elküldése a laborba

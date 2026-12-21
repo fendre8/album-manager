@@ -118,7 +118,9 @@ Double-click an image (or select it and press **Enter**) to open the crop editor
 - **Reset to automatic** drops your changes to this image.
 
 A yellow **Low resolution** bar tells you when the crop is too small for a sharp print at the
-export profile's print size and DPI, and names both.
+export profile's print size and DPI, and names both. Under the file name, the editor also
+shows the largest print the crop is sharp for at that DPI, and the DPI it gets at the
+profile's print size.
 
 ### Undo
 
@@ -202,7 +204,9 @@ profile** and choose **Save**.
 1. **Output folder**: the default is `_album-manager\export` inside the photo folder.
    **Browse…** chooses another one (not inside the photo folder), **Open** shows it in File
    Explorer.
-2. Read the summary: how many images will be exported, and which are left out and why.
+2. Read the summary: how many images will be exported, and which are left out and why. If
+   some are below the profile's DPI at its print size, the summary says how many, and
+   **Show them** opens the grid filtered to *Low resolution*.
 3. Choose **Start export**. It runs in the background; **Cancel** stops it without leaving
    half-written files.
 
@@ -213,7 +217,7 @@ images are skipped) or replace them.
 
 After the export, every file is checked: the ratio, the orientation and the size. The result
 is shown on the page and written to `export-report.csv` in the output folder (it opens in
-Excel), with a row for every image. **Verify** checks the folder again later, **Open report**
+Excel), with a row for every image, including the DPI it gets at the print size. **Verify** checks the folder again later, **Open report**
 opens the CSV.
 
 ### Send the files to the lab

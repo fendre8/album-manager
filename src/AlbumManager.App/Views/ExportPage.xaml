@@ -57,6 +57,11 @@
                     <TextBlock Text="{x:Bind ViewModel.BatchText, Mode=OneWay}" TextWrapping="Wrap" />
                     <TextBlock Text="{x:Bind ViewModel.BatchWarning, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                Visibility="{x:Bind ViewModel.HasBatchWarning, Mode=OneWay}" />
+                    <StackPanel Orientation="Horizontal" Spacing="4" Visibility="{x:Bind ViewModel.HasLowResolution, Mode=OneWay}">
+                        <TextBlock Text="{x:Bind ViewModel.LowResolutionText, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <HyperlinkButton x:Uid="ExportLowResolutionLink" Command="{x:Bind ViewModel.ShowLowResolutionCommand}" Padding="4,0" />
+                    </StackPanel>
                     <TextBlock Text="{x:Bind ViewModel.UnappliedHint, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                Visibility="{x:Bind ViewModel.HasUnappliedHint, Mode=OneWay}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">

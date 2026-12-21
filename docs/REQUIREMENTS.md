@@ -61,7 +61,7 @@ scripts, the source is noted.
 | REQ-EXP-01 | Export profiles, chosen and edited interactively, with built-in presets: target aspect ratio; print size and DPI (drive the low-resolution warning); output format (JPEG with quality and chroma subsampling, or keep PNG); colour space (convert to sRGB — default — or keep the embedded profile); padding colour (black, white, custom); metadata (keep EXIF with orientation reset, optionally strip GPS). | Must |
 | REQ-EXP-02 | Export writes to a separate output folder. Existing files are never overwritten without explicit confirmation. | Must |
 | REQ-EXP-03 | Output files keep the source modification time. | Should |
-| REQ-EXP-04 | Export writes a report (CSV, Excel-compatible: `;`-separated, UTF-8 with BOM): source, output, sizes, fit mode, crop, flags, date source. | Must |
+| REQ-EXP-04 | Export writes a report (CSV, Excel-compatible: `;`-separated, UTF-8 with BOM): source, output, sizes, fit mode, crop, DPI at the print size, flags, date source. | Must |
 | REQ-EXP-05 | After export the result is verified: every included image has an output, the ratio is exact, the orientation is right, no output is smaller than the planned crop. | Should |
 | REQ-EXP-06 | Export runs in the background with progress and can be cancelled; a cancelled export leaves no half-written files. | Must |
 

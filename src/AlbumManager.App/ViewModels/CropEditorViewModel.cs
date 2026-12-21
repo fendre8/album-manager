@@ -78,6 +78,10 @@ public sealed partial class CropEditorViewModel : ObservableObject
     [ObservableProperty]
     public partial string Details { get; set; } = "";
 
+    /// <summary>The largest sharp print of the crop at the profile's DPI, and the DPI it gets at the profile's print size.</summary>
+    [ObservableProperty]
+    public partial string PrintSize { get; set; } = "";
+
     public bool HasResolutionWarning => ResolutionWarning is not null;
 
     public bool CanGoPrevious => _index > 0;
@@ -182,13 +186,22 @@ public sealed partial class CropEditorViewModel : ObservableObject
         Details = Image.Edits.Crop is not null && IsCrop ? fit + " · " + _l.Get("Editor_Manual") : fit;
 
         ResolutionWarning = null;
+        PrintSize = "";
         // A padded canvas is printed at the print size too, so it is checked the same way.
-        if ((IsCrop ? crop : Plan.Pad?.Window) is { } c && ImageEditing.Resolution(c, Settings) is { IsLow: true } r)
+        // The print size and DPI come from the export profile, which also sets the needed pixels.
+        var profile = Settings.Export;
+        var area = IsCrop ? crop : Plan.Pad?.Window;
+        if (area is { } c && ImageEditing.Resolution(c, Settings) is { IsLow: true } r)
         {
-            // The print size and DPI come from the export profile, which also sets the needed pixels.
-            var profile = Settings.Export;
             ResolutionWarning = _l.Format(IsCrop ? "Editor_LowResolution" : "Editor_LowResolutionPad", r.Width, r.Height, r.NeededWidth, r.NeededHeight,
                 ExportViewModel.Cm(profile.PrintShortMm), ExportViewModel.Cm(profile.PrintLongMm), profile.Dpi);
+        }
+        if (area is { Width: > 0, Height: > 0 } a)
+        {
+            var (longMm, shortMm) = PrintResolution.LargestPrint(a.Width, a.Height, profile);
+            double dpi = Math.Round(PrintResolution.EffectiveDpi(a.Width, a.Height, profile));
+            PrintSize = _l.Format("Editor_PrintSize", ExportViewModel.Cm(shortMm), ExportViewModel.Cm(longMm), profile.Dpi,
+                ExportViewModel.Cm(profile.PrintShortMm), ExportViewModel.Cm(profile.PrintLongMm), dpi);
         }
     }
 
