@@ -7,6 +7,7 @@
     <RootNamespace>AlbumManager.App</RootNamespace>
     <AssemblyName>AlbumManager</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <UseWinUI>true</UseWinUI>
 
     <Platforms>x64;ARM64</Platforms>
@@ -16,13 +17,40 @@
 
     <!--
       Development runs unpackaged with the Windows App SDK bundled, so `dotnet run` works
-      without deploying a package. MSIX packaging for distribution is #24 (ADR-0007).
+      without deploying a package. -p:PackageMsix=true builds the MSIX for distribution
+      (ADR-0007, build/New-MsixPackage.ps1): self-contained .NET and Windows App SDK, so the
+      package needs nothing else installed.
     -->
-    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsPackageType Condition="'$(PackageMsix)' != 'true'">None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <EnableMsixTooling>true</EnableMsixTooling>
     <DefaultLanguage>en-US</DefaultLanguage>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageMsix)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxBundle>Never</AppxBundle>
+    <!-- Signed afterwards with signtool, so the signing step can change without a rebuild. -->
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts\msix\</AppxPackageDir>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <AppxPackageTestDir>$(AppxPackageDir)</AppxPackageTestDir>
+    <!-- Embedded symbols keep stack traces readable without a separate symbols package. -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <!--
+    Native import libraries (e.g. ONNX Runtime's, 24 MB) are for linking, not for running, and
+    the packages' .pdb files are never packaged; dropping them early also stops the
+    symbols-package warning.
+  -->
+  <Target Name="TrimPackagePayload" AfterTargets="_ComputeAppxPackagePayload" Condition="'$(PackageMsix)' == 'true'">
+    <ItemGroup>
+      <AppxPackagePayload Remove="@(AppxPackagePayload)" Condition="'%(Extension)' == '.lib' or '%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <Content Include="Assets\**\*.png;Assets\AppIcon.ico" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <PackageReference Include="CommunityToolkit.Mvvm" />

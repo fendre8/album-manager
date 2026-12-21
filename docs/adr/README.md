@@ -15,7 +15,7 @@ Statuses: **Proposed** (open, being validated), **Accepted**, **Superseded by AD
 | [0004](0004-imaging-and-face-detection-libraries.md) | Imaging and face-detection libraries | Accepted |
 | [0005](0005-localization-from-day-one.md) | Localization from day one | Accepted |
 | [0006](0006-export-defaults.md) | Export defaults: sRGB JPEG, interactive profiles | Accepted |
-| [0007](0007-distribution-msix-github-releases.md) | Distribution as signed MSIX via GitHub Releases | Proposed |
+| [0007](0007-distribution-msix-github-releases.md) | Distribution as signed MSIX via GitHub Releases | Accepted |
 | [0008](0008-english-repository.md) | English in the repository, Hungarian and English in the app | Accepted |
 
 New record: copy the newest one, take the next number, open it as

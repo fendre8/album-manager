@@ -60,3 +60,27 @@ jobs:
           name: test-results
           path: TestResults/
           if-no-files-found: warn
+
+  package:
+    # Catches MSIX packaging breakage before a release tag does (ADR-0007). Not signed.
+    name: Package (MSIX x64)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up .NET (version from global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', 'nuget.config', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build the MSIX
+        shell: pwsh
+        run: ./build/New-MsixPackage.ps1 -Platform x64 -Version 0.0.0
