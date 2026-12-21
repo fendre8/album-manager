@@ -23,6 +23,8 @@ Messenger, downloads, screenshots — into a clean, print-ready set for a photo 
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Solution structure, project file, processing pipeline |
 | [docs/algorithms/crop.md](docs/algorithms/crop.md) | The face-aware crop algorithm, language-independent |
 | [docs/adr/](docs/adr/README.md) | Architecture decision records |
+| [docs/INSTALL.md](docs/INSTALL.md) | Installing the app from GitHub Releases |
+| [docs/RELEASING.md](docs/RELEASING.md) | Signing certificate and cutting a release |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, pull requests, building |
 | [scripts/README.md](scripts/README.md) | The reference Python/PowerShell scripts |
 | [scripts/WORKFLOW.md](scripts/WORKFLOW.md) | How the process ran on a real 1500-photo folder (in Hungarian) |

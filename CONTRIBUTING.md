@@ -37,12 +37,16 @@ Notes:
 - Tests use xUnit v3 on Microsoft.Testing.Platform (configured in `global.json`).
 - The app runs **unpackaged** in development (the Windows App SDK is bundled
   with the build), so no package deployment is needed. Release packaging is
-  MSIX ([ADR-0007](docs/adr/0007-distribution-msix-github-releases.md)).
+  MSIX ([ADR-0007](docs/adr/0007-distribution-msix-github-releases.md)):
+  `pwsh build/New-MsixPackage.ps1 -Platform x64 -Version 0.1.0` builds one,
+  and [docs/RELEASING.md](docs/RELEASING.md) describes signing and releases.
 - Warnings are errors. Code style: `.editorconfig`.
 - CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same
   build and tests in Release on every pull request, plus
   `pwsh build/Test-ResourceKeys.ps1`, which fails when a locale is missing a
   resource key. *Build and test* is a required check for merging into `main`.
+  A second job, *Package (MSIX x64)*, builds an unsigned package so packaging
+  problems show up before a release.
 
 The reference scripts in `scripts/` need Python 3.12 — see
 [scripts/README.md](scripts/README.md).

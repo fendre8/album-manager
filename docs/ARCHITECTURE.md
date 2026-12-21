@@ -41,7 +41,8 @@ src/
     Export/                     crop/pad render, colour conversion, encode, metadata write
     Analysis/                   background analysis queue (progress, cancellation, cache)
   AlbumManager.App/             WinUI 3 (Windows App SDK 2.x), MVVM (CommunityToolkit.Mvvm)
-                                runs unpackaged in development; MSIX for releases (#24)
+                                runs unpackaged in development; MSIX for releases (ADR-0007)
+    Assets/                     app icons (drawn by build/assets/New-AppIcons.py)
     Views/ ViewModels/ Services/ Strings/hu-HU, Strings/en-US (.resw)
 tests/
   AlbumManager.Core.Tests/      unit + golden tests of the planners

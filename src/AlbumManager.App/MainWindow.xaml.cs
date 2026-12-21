@@ -21,6 +21,8 @@ public sealed partial class MainWindow : Window
         Title = App.Current.Services.Localizer.Get("AppDisplayName");
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        // Title bar and taskbar icon; a package takes it from the manifest, an unpackaged run from here.
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
         App.Current.Services.Pickers.Owner = AppWindow.Id;
 
         _shell.ProjectShown += (_, _) =>

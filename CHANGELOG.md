@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- MSIX packages for x64 and Arm64 with app identity and icons, built and
+  signed by a release workflow on version tags and published on GitHub
+  Releases (self-signed for now; see `docs/INSTALL.md`). ADR-0007 accepted.
 - Export report and verification: every export writes `export-report.csv`
   (Excel-ready) and checks each output for its ratio, orientation and planned
   size; the Export page shows the summary, checks the folder again on

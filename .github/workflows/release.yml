@@ -1,0 +1,135 @@
+name: Release
+
+# Builds the signed MSIX packages (x64, Arm64) and publishes them on GitHub Releases
+# (ADR-0007, docs/RELEASING.md). A version tag (v1.2.3) makes a release; a manual run builds
+# the packages as workflow artifacts only, unsigned if the signing secrets are missing.
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version (MAJOR.MINOR.PATCH) for a test build; no release is made
+        required: true
+        default: 0.0.1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  VERSION: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+
+jobs:
+  package:
+    name: Package (${{ matrix.platform }})
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        platform: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up .NET (version from global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', 'nuget.config', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Test
+        run: dotnet test --configuration Release
+
+      - name: Write the signing certificate
+        id: cert
+        shell: pwsh
+        env:
+          SIGNING_CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+        run: |
+          if (-not $env:SIGNING_CERTIFICATE) {
+            if ('${{ github.event_name }}' -eq 'push') { throw 'The SIGNING_CERTIFICATE secret is not set: a release must be signed (docs/RELEASING.md).' }
+            Write-Warning 'No signing secrets: building unsigned test packages.'
+            return
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGNING_CERTIFICATE))
+          "path=$pfx" >> $env:GITHUB_OUTPUT
+
+      - name: Build the MSIX
+        shell: pwsh
+        env:
+          SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: >
+          ./build/New-MsixPackage.ps1 -Platform ${{ matrix.platform }} -Version $env:VERSION
+          -OutputDir artifacts/release
+          ${{ steps.cert.outputs.path && format('-CertificatePath "{0}"', steps.cert.outputs.path) || '' }}
+
+      - name: Export the public certificate
+        if: ${{ steps.cert.outputs.path && matrix.platform == 'x64' }}
+        shell: pwsh
+        env:
+          SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            '${{ steps.cert.outputs.path }}', $env:SIGNING_CERTIFICATE_PASSWORD)
+          [IO.File]::WriteAllBytes('artifacts/release/AlbumManager.cer', $cert.Export('Cert'))
+
+      - name: Remove the signing certificate
+        if: ${{ always() && steps.cert.outputs.path }}
+        shell: pwsh
+        run: Remove-Item -LiteralPath '${{ steps.cert.outputs.path }}' -Force -ErrorAction SilentlyContinue
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: msix-${{ matrix.platform }}
+          path: artifacts/release/
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    if: ${{ github.event_name == 'push' }}
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: msix-*
+          path: release
+          merge-multiple: true
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## Install"
+            echo
+            echo "Download the package for your PC (\`x64\` for most PCs, \`arm64\` for Arm PCs) and \`AlbumManager.cer\`."
+            echo "The packages are signed with the project's own certificate, which Windows has to trust once:"
+            echo "see [docs/INSTALL.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/docs/INSTALL.md)."
+            echo
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --title "Album Manager ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md --generate-notes --verify-tag

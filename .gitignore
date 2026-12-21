@@ -10,6 +10,9 @@ venv/
 *.JPEG
 *.png
 *.PNG
+
+# App icons are drawn by build/assets/New-AppIcons.py and committed
+!src/AlbumManager.App/Assets/**
 *.heic
 *.HEIC
 
@@ -26,3 +29,4 @@ TestResults/
 AppPackages/
 BundleArtifacts/
 *.pfx
+artifacts/
