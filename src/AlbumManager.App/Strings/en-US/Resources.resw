@@ -291,7 +291,6 @@
   <data name="ExportProvisional" xml:space="preserve"><value>{0} images are not analysed yet: their crop is centred, not placed by the faces.</value></data>
   <data name="ExportLowResolution" xml:space="preserve"><value>{0} of {1} images are below {2} DPI at {3}×{4} cm: they may look soft.</value></data>
   <data name="ExportLowResolutionLink.Content" xml:space="preserve"><value>Show them</value></data>
-  <data name="ExportExistingNote" xml:space="preserve"><value>{0} output files already exist in the folder.</value></data>
   <data name="ExportUnapplied" xml:space="preserve"><value>The profile has changes that are not applied: apply or discard them before exporting.</value></data>
   <data name="ExportProgress" xml:space="preserve"><value>{0} of {1} images done</value></data>
   <data name="ExportCancelling" xml:space="preserve"><value>Cancelling… half-written files are removed.</value></data>
@@ -300,10 +299,27 @@
   <data name="ExportResult_Kept" xml:space="preserve"><value>{0} existing files were left as they were.</value></data>
   <data name="ExportResult_Failed" xml:space="preserve"><value>{0} images could not be exported:</value></data>
   <data name="ExportFailedFolder" xml:space="preserve"><value>The output folder could not be written: {0}</value></data>
-  <data name="ExportExisting_Title" xml:space="preserve"><value>Existing files</value></data>
-  <data name="ExportExisting_Text" xml:space="preserve"><value>{0} output files already exist in the folder. Keep them (those images are skipped) or replace them?</value></data>
-  <data name="ExportExisting_Keep" xml:space="preserve"><value>Keep them</value></data>
-  <data name="ExportExisting_Replace" xml:space="preserve"><value>Replace them</value></data>
+  <data name="ExportPlan" xml:space="preserve"><value>Since the last export into this folder: {0} new, {1} changed, {2} unchanged, {3} obsolete.</value></data>
+  <data name="ExportUnrecordedNote" xml:space="preserve"><value>{0} files of the same name are already in the folder, but no earlier export recorded them.</value></data>
+  <data name="ExportPlan_Title" xml:space="preserve"><value>Update the export</value></data>
+  <data name="ExportPlan_Text" xml:space="preserve"><value>This folder was exported to before. {0} images are new and {1} changed (their source, crop, rotation, fit, name or profile, or the file was edited or deleted in the folder); {2} are unchanged and are left as they are.</value></data>
+  <data name="ExportPlan_ReplaceUnrecorded" xml:space="preserve"><value>Replace the {0} files of the same name that no export recorded (otherwise they are kept and those images skipped)</value></data>
+  <data name="ExportPlan_Obsolete" xml:space="preserve"><value>{0} files of an earlier export are no longer part of it (excluded, renamed or removed images): {1}</value></data>
+  <data name="ExportPlan_ObsoleteKeep" xml:space="preserve"><value>Keep them in the folder</value></data>
+  <data name="ExportPlan_ObsoleteMove" xml:space="preserve"><value>Move them to an “obsolete” subfolder</value></data>
+  <data name="ExportPlan_ObsoleteDelete" xml:space="preserve"><value>Delete them</value></data>
+  <data name="ExportPlan_CopyChanges" xml:space="preserve"><value>Also copy the new and changed files to a dated “changes” subfolder, to send them to the lab on their own</value></data>
+  <data name="ExportPlan_WriteChanges" xml:space="preserve"><value>Write {0} changes</value></data>
+  <data name="ExportPlan_RewriteAll" xml:space="preserve"><value>Rewrite all</value></data>
+  <data name="ExportResult_Unchanged" xml:space="preserve"><value>{0} unchanged files were left as they were.</value></data>
+  <data name="ExportResult_ObsoleteMoved" xml:space="preserve"><value>{0} obsolete files moved to {1}.</value></data>
+  <data name="ExportResult_ObsoleteDeleted" xml:space="preserve"><value>{0} obsolete files deleted.</value></data>
+  <data name="ExportResult_ObsoleteKept" xml:space="preserve"><value>{0} obsolete files are still in the folder.</value></data>
+  <data name="ExportResult_ObsoleteFailed" xml:space="preserve"><value>{0} obsolete files could not be removed: {1}</value></data>
+  <data name="ExportResult_Changes" xml:space="preserve"><value>New and changed files copied to {0}.</value></data>
+  <data name="ExportResult_ChangesFailed" xml:space="preserve"><value>The new and changed files could not be copied: {0}</value></data>
+  <data name="ExportManifestFailed" xml:space="preserve"><value>The export record could not be saved, so the next export will not know these files: {0}</value></data>
+  <data name="Report_Status_Unchanged" xml:space="preserve"><value>unchanged</value></data>
   <data name="ExportVerifyButton.Content" xml:space="preserve"><value>Verify</value></data>
   <data name="ExportOpenReportButton.Content" xml:space="preserve"><value>Open report</value></data>
   <data name="ExportVerifying" xml:space="preserve"><value>Checking the outputs…</value></data>

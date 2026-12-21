@@ -18,7 +18,7 @@ public sealed partial class ExportPage : Page
         ViewModel.AskAboutManualCrops = AskAboutManualCropsAsync;
         ViewModel.ConfirmReplace = name => ConfirmAsync("ExportReplace_Title", "ExportReplace_Text", "ExportReplace_Replace", name);
         ViewModel.ConfirmDelete = name => ConfirmAsync("ExportDelete_Title", "ExportDelete_Text", "ExportDelete_Delete", name);
-        ViewModel.AskAboutExisting = AskAboutExistingAsync;
+        ViewModel.AskAboutPlan = AskAboutPlanAsync;
         ViewModel.PickFolder = () => App.Current.Services.Pickers.PickFolderAsync();
         InitializeComponent();
         // Names, dates and exclusions may have changed on the other pages.
@@ -62,26 +62,67 @@ public sealed partial class ExportPage : Page
         };
     }
 
-    // REQ-EXP-02: an existing output is never replaced without a yes.
-    private async Task<ExistingChoice> AskAboutExistingAsync(int count)
+    // #64: the plan of a re-export before it runs. REQ-EXP-02: a file no export recorded is
+    // replaced, and an obsolete output deleted or moved, only when the user says so here.
+    private async Task<ExportPlanChoice?> AskAboutPlanAsync(ExportChangeSet changes)
     {
         var l = App.Current.Services.Localizer;
+        var panel = new StackPanel { Spacing = 12 };
+        panel.Children.Add(new TextBlock
+        {
+            Text = l.Format("ExportPlan_Text", changes.NewCount, changes.ChangedCount, changes.UnchangedCount),
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        CheckBox? replaceUnrecorded = null;
+        if (changes.UnrecordedCount > 0)
+        {
+            replaceUnrecorded = new CheckBox { Content = l.Format("ExportPlan_ReplaceUnrecorded", changes.UnrecordedCount) };
+            panel.Children.Add(replaceUnrecorded);
+        }
+
+        RadioButtons? obsolete = null;
+        if (changes.Obsolete.Count > 0)
+        {
+            var names = changes.Obsolete.Select(e => e.Output).ToList();
+            obsolete = new RadioButtons
+            {
+                Header = l.Format("ExportPlan_Obsolete", names.Count, string.Join(", ", names.Take(5)) + (names.Count > 5 ? ", …" : "")),
+                ItemsSource = new[] { l.Get("ExportPlan_ObsoleteKeep"), l.Get("ExportPlan_ObsoleteMove"), l.Get("ExportPlan_ObsoleteDelete") },
+                SelectedIndex = 0,
+            };
+            panel.Children.Add(obsolete);
+        }
+
+        var copyChanges = new CheckBox { Content = l.Get("ExportPlan_CopyChanges") };
+        panel.Children.Add(copyChanges);
+
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = l.Get("ExportExisting_Title"),
-            Content = new TextBlock { Text = l.Format("ExportExisting_Text", count), TextWrapping = TextWrapping.Wrap },
-            PrimaryButtonText = l.Get("ExportExisting_Keep"),
-            SecondaryButtonText = l.Get("ExportExisting_Replace"),
+            Title = l.Get("ExportPlan_Title"),
+            Content = new ScrollViewer { Content = panel },
+            PrimaryButtonText = l.Format("ExportPlan_WriteChanges", changes.NewCount + changes.ChangedCount),
+            SecondaryButtonText = l.Get("ExportPlan_RewriteAll"),
             CloseButtonText = l.Get("Dialog_Cancel"),
             DefaultButton = ContentDialogButton.Primary,
         };
-        return await dialog.ShowAsync() switch
+        var answer = await dialog.ShowAsync();
+        if (answer == ContentDialogResult.None)
         {
-            ContentDialogResult.Primary => ExistingChoice.Keep,
-            ContentDialogResult.Secondary => ExistingChoice.Replace,
-            _ => ExistingChoice.Cancel,
+            return null;
+        }
+        var obsoleteAction = obsolete?.SelectedIndex switch
+        {
+            1 => ObsoleteAction.Move,
+            2 => ObsoleteAction.Delete,
+            _ => ObsoleteAction.Keep,
         };
+        return new ExportPlanChoice(
+            answer == ContentDialogResult.Primary ? ExportMode.Changes : ExportMode.RewriteAll,
+            replaceUnrecorded?.IsChecked == true,
+            obsoleteAction,
+            copyChanges.IsChecked == true);
     }
 
     private async Task<bool> ConfirmAsync(string titleKey, string textKey, string buttonKey, string name)

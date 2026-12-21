@@ -30,6 +30,9 @@ public enum ExportItemStatus
     /// <summary>An output of this name was there and the user did not let it be replaced.</summary>
     KeptExisting,
 
+    /// <summary>An earlier export wrote it from the same inputs and it was not touched since: left as it is (#64).</summary>
+    Unchanged,
+
     Failed,
 }
 

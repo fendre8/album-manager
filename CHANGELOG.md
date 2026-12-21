@@ -8,6 +8,18 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Incremental re-export (#64): the export remembers what it wrote into the
+  folder (`export-manifest.json`), with a fingerprint of each output's inputs
+  (source file, crop, rotation, fit, name and the profile settings that change
+  the file). Exporting into the same folder again writes only new and changed
+  images, and outputs changed or deleted by hand; unchanged files are not
+  touched. The Export page shows the plan (new, changed, unchanged, obsolete)
+  and, before it runs, asks whether to write the changes or rewrite all, what
+  to do with outputs of excluded, renamed or removed images (keep, move to an
+  `obsolete-<date>` subfolder, or delete), and whether to copy the new and
+  changed files to a dated `changes-<date>` subfolder for the lab. Files of the
+  same name that no export recorded are still replaced only on a yes. The
+  verification and the report cover the whole folder.
 - The crop editor shows the largest print the crop is sharp for at the export
   profile's DPI, and the DPI it gets at the profile's print size (#63).
 - The Export page says how many included images are below the profile's DPI at
