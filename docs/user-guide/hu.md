@@ -149,6 +149,12 @@ Az exportált fájlok neve `ééééhhnn_óóppmm.jpg`, így a labor vagy egy k�
 készítés sorrendjében mutatja őket. Az egy másodpercben készült fotók `_2`, `_3`
 végződést kapnak.
 
+Minden sorban látszik a kép kicsiben, a jobb oldali panelen pedig a kijelölt kép nagyobban,
+mindkettő úgy, ahogy exportálva lesz (elforgatva, ha elforgattad). A kép nagy nézetéhez
+nyomd meg a **Szóközt**, kattints duplán a sorára, vagy kattints a képre a panelen. A
+nyilakkal az előző vagy a következő képre léphetsz, az **Esc** vagy a **Szóköz** bezárja a
+nagy nézetet.
+
 A **dátum nélküli képek** (ilyenek jellemzően a csevegőből mentett képek) megtartják az
 eredeti nevüket, így a nyomatok között rossz helyre kerülnének. Dátumot így adhatsz nekik:
 

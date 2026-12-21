@@ -180,6 +180,17 @@
   <data name="NamingSetNameButton.Content" xml:space="preserve"><value>Név beállítása</value></data>
   <data name="NamingClearNameButton.Content" xml:space="preserve"><value>Automatikus név</value></data>
   <data name="NamingNameManyHint.Text" xml:space="preserve"><value>Nevet egyszerre egy képnek adhatsz.</value></data>
+  <data name="NamingPreviewHint.Text" xml:space="preserve"><value>Szóköz, dupla kattintás a listában vagy kattintás a képre: nagy nézet; a nyilakkal lapozhatsz a képek között.</value></data>
+  <data name="Naming_PreviewName" xml:space="preserve"><value>{0} előnézete</value></data>
+  <data name="Naming_PreviewMany" xml:space="preserve"><value>{0} és még {1}</value></data>
+  <data name="Naming_ViewerDetail" xml:space="preserve"><value>Új név: {0} · {1}</value></data>
+  <data name="NamingViewer.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nagy előnézet</value></data>
+  <data name="NamingViewerCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bezárás (Esc)</value></data>
+  <data name="NamingViewerCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>A nagy előnézet bezárása</value></data>
+  <data name="NamingViewerPreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Előző kép (←)</value></data>
+  <data name="NamingViewerPreviousButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Előző kép</value></data>
+  <data name="NamingViewerNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Következő kép (→)</value></data>
+  <data name="NamingViewerNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Következő kép</value></data>
   <data name="UndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visszavonás</value></data>
   <data name="RedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mégis</value></data>
   <data name="Undo_Tooltip" xml:space="preserve"><value>Visszavonás: {0} (Ctrl+Z)</value></data>

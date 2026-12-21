@@ -85,18 +85,20 @@
                 <!-- Column headings; the same columns and padding as the rows below. -->
                 <Grid Padding="16,0,12,0" ColumnSpacing="12">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="48" />
                         <ColumnDefinition Width="5*" />
                         <ColumnDefinition Width="5*" />
                         <ColumnDefinition Width="4*" />
                         <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Uid="NamingColumnSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock Grid.Column="1" x:Uid="NamingColumnName" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock Grid.Column="2" x:Uid="NamingColumnDate" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock Grid.Column="3" x:Uid="NamingColumnDateSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" x:Uid="NamingColumnSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" x:Uid="NamingColumnName" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" x:Uid="NamingColumnDate" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="4" x:Uid="NamingColumnDateSource" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </Grid>
                 <ListView x:Name="List" Grid.Row="1" x:Uid="NamingList" ItemsSource="{x:Bind ViewModel.Rows}" SelectionMode="Extended"
-                          SelectionChanged="OnSelectionChanged">
+                          SelectionChanged="OnSelectionChanged" ContainerContentChanging="OnContainerContentChanging"
+                          PreviewKeyDown="OnListPreviewKeyDown" DoubleTapped="OnListDoubleTapped">
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -107,22 +109,26 @@
                         <DataTemplate x:DataType="vm:NameRowViewModel">
                             <Grid ColumnSpacing="12" Padding="0,4" AutomationProperties.Name="{x:Bind File}">
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
                                     <ColumnDefinition Width="5*" />
                                     <ColumnDefinition Width="5*" />
                                     <ColumnDefinition Width="4*" />
                                     <ColumnDefinition Width="4*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="{x:Bind File}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <!-- Decorative: the row is named by its file. -->
+                                <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Width="48" Height="48" Stretch="Uniform"
+                                       AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind File}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                     <TextBlock Text="{x:Bind PlannedName, Mode=OneWay}" TextTrimming="CharacterEllipsis"
                                                FontWeight="{x:Bind vm:Bool.Weight(IsManualName), Mode=OneWay}" />
                                     <TextBlock Text="{x:Bind Problem, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
                                                Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind HasProblem, Mode=OneWay}" />
                                 </StackPanel>
-                                <TextBlock Grid.Column="2" Text="{x:Bind DateText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                <TextBlock Grid.Column="3" Text="{x:Bind DateText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                            Foreground="{x:Bind vm:Bool.CautionText(IsUndated), Mode=OneWay}"
                                            FontWeight="{x:Bind vm:Bool.Weight(IsManualDate), Mode=OneWay}" />
-                                <TextBlock Grid.Column="3" Text="{x:Bind SourceText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                <TextBlock Grid.Column="4" Text="{x:Bind SourceText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </Grid>
                         </DataTemplate>
@@ -137,6 +143,20 @@
                                Visibility="{x:Bind vm:Bool.Collapsed(ViewModel.HasSelection), Mode=OneWay}" />
 
                     <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                        <!-- The first selected image as it will be exported; a click shows it large (#46). -->
+                        <StackPanel Spacing="4">
+                            <Button x:Name="PreviewButton" Padding="0" BorderThickness="0" Background="Transparent" HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center" Click="OnPreviewClick"
+                                    AutomationProperties.Name="{x:Bind ViewModel.SelectionPreviewName, Mode=OneWay}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.SelectionPreviewName, Mode=OneWay}">
+                                <Image Source="{x:Bind ViewModel.SelectionPreview, Mode=OneWay}" MaxHeight="270" Stretch="Uniform" />
+                            </Button>
+                            <TextBlock Text="{x:Bind ViewModel.SelectionPreviewCaption, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind ViewModel.HasSelectionPreviewCaption, Mode=OneWay}" />
+                            <TextBlock x:Uid="NamingPreviewHint" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+
                         <StackPanel Spacing="2">
                             <TextBlock Text="{x:Bind ViewModel.SelectionTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind ViewModel.SelectionDetail, Mode=OneWay}" TextWrapping="Wrap"
@@ -186,6 +206,55 @@
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
+        </Grid>
+
+        <!--
+          The large view (#46): over the whole page, the selected image as it will be exported.
+          Esc, Space, the close button or a click beside the image close it; the arrows step
+          through the list, and the list selection follows.
+        -->
+        <Grid x:Name="Viewer" x:Uid="NamingViewer" Grid.RowSpan="5" Margin="-32,-24"
+              Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+              Visibility="{x:Bind ViewModel.IsViewerOpen, Mode=OneWay}"
+              PreviewKeyDown="OnViewerPreviewKeyDown" Tapped="OnViewerTapped">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.ColumnSpan="3" Padding="24,16" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{x:Bind ViewModel.ViewerTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind ViewModel.ViewerDetail, Mode=OneWay}" TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.ViewerPosition, Mode=OneWay}" VerticalAlignment="Center" />
+                <Button x:Name="ViewerCloseButton" Grid.Column="2" x:Uid="NamingViewerCloseButton" Click="OnViewerCloseClick">
+                    <SymbolIcon Symbol="Cancel" />
+                </Button>
+            </Grid>
+
+            <Button Grid.Row="1" x:Uid="NamingViewerPreviousButton" Margin="16" VerticalAlignment="Center" Height="96"
+                    IsEnabled="{x:Bind ViewModel.CanViewPrevious, Mode=OneWay}" Click="OnViewerPreviousClick">
+                <SymbolIcon Symbol="Back" />
+            </Button>
+            <Image x:Name="ViewerImage" Grid.Row="1" Grid.Column="1" Margin="0,0,0,24" Stretch="Uniform"
+                   Source="{x:Bind ViewModel.ViewerImage, Mode=OneWay}"
+                   AutomationProperties.Name="{x:Bind ViewModel.ViewerTitle, Mode=OneWay}" />
+            <Button Grid.Row="1" Grid.Column="2" x:Uid="NamingViewerNextButton" Margin="16" VerticalAlignment="Center" Height="96"
+                    IsEnabled="{x:Bind ViewModel.CanViewNext, Mode=OneWay}" Click="OnViewerNextClick">
+                <SymbolIcon Symbol="Forward" />
+            </Button>
         </Grid>
     </Grid>
 </Page>
