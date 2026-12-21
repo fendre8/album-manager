@@ -1,8 +1,9 @@
 name: Release
 
-# Builds the signed MSIX packages (x64, Arm64) and publishes them on GitHub Releases
-# (ADR-0007, docs/RELEASING.md). A version tag (v1.2.3) makes a release; a manual run builds
-# the packages as workflow artifacts only, unsigned if the signing secrets are missing.
+# Builds the signed MSIX packages (x64, Arm64) with their App Installer files and publishes
+# them on GitHub Releases, with the version's CHANGELOG.md section as the notes (ADR-0007,
+# docs/RELEASING.md). A version tag (v1.2.3) makes a release; a manual run builds the packages
+# as workflow artifacts only, unsigned if the signing secrets are missing.
 
 on:
   push:
@@ -39,6 +40,12 @@ jobs:
         platform: [x64, arm64]
     steps:
       - uses: actions/checkout@v7
+
+      - name: Check the release notes
+        # Fails before the long build when CHANGELOG.md has no section for the tag.
+        if: ${{ github.event_name == 'push' }}
+        shell: pwsh
+        run: ./build/Get-ReleaseNotes.ps1 -Version $env:VERSION | Out-Null
 
       - name: Set up .NET (version from global.json)
         uses: actions/setup-dotnet@v6
@@ -79,6 +86,12 @@ jobs:
           -OutputDir artifacts/release
           ${{ steps.cert.outputs.path && format('-CertificatePath "{0}"', steps.cert.outputs.path) || '' }}
 
+      - name: Write the App Installer file
+        shell: pwsh
+        run: >
+          ./build/New-AppInstaller.ps1 -Platform ${{ matrix.platform }} -Version $env:VERSION
+          -Repository '${{ github.repository }}' -OutputDir artifacts/release
+
       - name: Export the public certificate
         if: ${{ steps.cert.outputs.path && matrix.platform == 'x64' }}
         shell: pwsh
@@ -118,18 +131,26 @@ jobs:
           path: release
           merge-multiple: true
 
+      - name: Write the release notes
+        shell: pwsh
+        run: |
+          $install = @(
+            '## Install'
+            ''
+            'Trust `AlbumManager.cer` once, then open the App Installer file for your PC: `AlbumManager_x64.appinstaller` for most PCs, `AlbumManager_arm64.appinstaller` for Arm PCs.'
+            'Installed that way, Album Manager offers each new version by itself. The `.msix` files install without updates.'
+            "See [docs/INSTALL.md](https://github.com/$env:GITHUB_REPOSITORY/blob/$env:GITHUB_REF_NAME/docs/INSTALL.md)."
+            ''
+            '## Changes'
+            ''
+          ) -join "`n"
+          $changes = ./build/Get-ReleaseNotes.ps1 -Version $env:VERSION
+          Set-Content -LiteralPath notes.md -Value ($install + "`n" + $changes) -Encoding utf8NoBOM
+
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          {
-            echo "## Install"
-            echo
-            echo "Download the package for your PC (\`x64\` for most PCs, \`arm64\` for Arm PCs) and \`AlbumManager.cer\`."
-            echo "The packages are signed with the project's own certificate, which Windows has to trust once:"
-            echo "see [docs/INSTALL.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/docs/INSTALL.md)."
-            echo
-          } > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --title "Album Manager ${GITHUB_REF_NAME#v}" \
-            --notes-file notes.md --generate-notes --verify-tag
+            --notes-file notes.md --verify-tag

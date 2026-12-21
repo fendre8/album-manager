@@ -35,7 +35,14 @@ new `.cer` once ([INSTALL.md](INSTALL.md)).
 ## Cutting a release
 
 1. Make sure `main` is green and `CHANGELOG.md` is up to date: move the
-   *Unreleased* entries under a new `## [x.y.z] - YYYY-MM-DD` heading.
+   *Unreleased* entries under a new `## [x.y.z] - YYYY-MM-DD` heading, in a
+   pull request. That section becomes the release notes; a tag without it
+   fails at the first step. Check it with:
+
+   ```powershell
+   pwsh build/Get-ReleaseNotes.ps1 -Version 0.1.0
+   ```
+
 2. Tag the commit and push the tag:
 
    ```powershell
@@ -47,9 +54,15 @@ new `.cer` once ([INSTALL.md](INSTALL.md)).
    ```
 
 3. The **Release** workflow runs the tests, builds and signs the x64 and
-   Arm64 packages, and creates the GitHub release with both packages,
-   `AlbumManager.cer`, the install note and the generated change list. Edit
-   the release notes on GitHub if needed.
+   Arm64 packages, writes an App Installer file for each, and creates the
+   GitHub release with the packages, the `.appinstaller` files,
+   `AlbumManager.cer`, and notes made of an install note and the CHANGELOG
+   section. Edit the release notes on GitHub if needed.
+
+The release must stay the *latest* release (not a pre-release or draft):
+installed copies look for updates at
+`releases/latest/download/AlbumManager_<platform>.appinstaller`, and find the
+new version within a day.
 
 A tag must be `vMAJOR.MINOR.PATCH` (numbers only, each at most 65535): it
 becomes package version `MAJOR.MINOR.PATCH.0`, and a newer version must have a
