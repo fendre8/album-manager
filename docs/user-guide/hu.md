@@ -215,8 +215,22 @@ saját profilként** alatt, és kattints a **Mentés** gombra.
 3. Kattints az **Exportálás indítása** gombra. A háttérben fut; a **Megszakítás**
    leállítja, félig megírt fájlok nélkül.
 
-Ha egy korábbi export fájljai már a mappában vannak, az alkalmazás megkérdezi, hogy
-megtartsa-e őket (akkor azokat a képeket kihagyja), vagy felülírja.
+#### Újraexportálás javítások után
+
+Az alkalmazás megjegyzi, mit írt a mappába (az `export-manifest.json` fájlban). Ha újra
+ugyanabba a mappába exportálsz, az oldal megmutatja, hány kép új, módosult, változatlan és
+elavult, az **Exportálás indítása** pedig megkérdezi, hogyan folytassa:
+
+- **Változások írása**: csak az új és a módosult képeket írja meg (más a forrásfájl, a
+  kivágás, a forgatás, az illesztés, a név vagy a profil, vagy a fájlt a mappában szerkesztették
+  vagy törölték). A változatlan fájlokhoz nem nyúl. A **Mind újraírása** minden képet újra megír.
+- Az azonos nevű fájlokat, amelyeket nem az alkalmazás exportja írt, megtartja (azokat a
+  képeket kihagyja), hacsak be nem jelölöd a **felülírást**.
+- Azoknak a képeknek a fájljai, amelyeket azóta kizártál, átneveztél vagy eltávolítottál,
+  *elavultak*: megtarthatod, áthelyezheted egy `obsolete-<dátum>` almappába, vagy törölheted
+  őket. Semmi nem törlődik, csak ha így választasz.
+- Ha bejelölöd **az új és módosult fájlok másolását**, egy `changes-<dátum>` almappába is
+  bekerülnek, így csak azokat küldheted el a laborba.
 
 ![Egy exportálás eredménye](images/hu/07-export-done.png)
 

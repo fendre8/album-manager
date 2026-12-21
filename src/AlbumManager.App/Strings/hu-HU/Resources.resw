@@ -287,7 +287,6 @@
   <data name="ExportSkip_InvalidName" xml:space="preserve"><value>{0} hibás nevű</value></data>
   <data name="ExportSkip_NotPlanned" xml:space="preserve"><value>{0} olvashatatlan</value></data>
   <data name="ExportProvisional" xml:space="preserve"><value>{0} kép elemzése még nem készült el: a kivágásuk középre igazított, nem az arcokhoz.</value></data>
-  <data name="ExportExistingNote" xml:space="preserve"><value>{0} kimeneti fájl már létezik a mappában.</value></data>
   <data name="ExportUnapplied" xml:space="preserve"><value>A profilnak alkalmazatlan módosításai vannak: alkalmazd vagy vesd el őket az exportálás előtt.</value></data>
   <data name="ExportProgress" xml:space="preserve"><value>{0} / {1} kép kész</value></data>
   <data name="ExportCancelling" xml:space="preserve"><value>Megszakítás… a félkész fájlok törlődnek.</value></data>
@@ -296,10 +295,27 @@
   <data name="ExportResult_Kept" xml:space="preserve"><value>{0} meglévő fájl változatlan maradt.</value></data>
   <data name="ExportResult_Failed" xml:space="preserve"><value>{0} képet nem sikerült exportálni:</value></data>
   <data name="ExportFailedFolder" xml:space="preserve"><value>A kimeneti mappába nem sikerült írni: {0}</value></data>
-  <data name="ExportExisting_Title" xml:space="preserve"><value>Meglévő fájlok</value></data>
-  <data name="ExportExisting_Text" xml:space="preserve"><value>{0} kimeneti fájl már létezik a mappában. Megtartod őket (azokat a képeket kihagyom), vagy felülírod?</value></data>
-  <data name="ExportExisting_Keep" xml:space="preserve"><value>Megtartás</value></data>
-  <data name="ExportExisting_Replace" xml:space="preserve"><value>Felülírás</value></data>
+  <data name="ExportPlan" xml:space="preserve"><value>A mappába legutóbbi export óta: {0} új, {1} módosult, {2} változatlan, {3} elavult.</value></data>
+  <data name="ExportUnrecordedNote" xml:space="preserve"><value>{0} azonos nevű fájl már van a mappában, de egyik korábbi export sem jegyezte fel őket.</value></data>
+  <data name="ExportPlan_Title" xml:space="preserve"><value>Az export frissítése</value></data>
+  <data name="ExportPlan_Text" xml:space="preserve"><value>Ebbe a mappába már exportáltál. {0} kép új, {1} módosult (a forrása, kivágása, forgatása, illesztése, neve vagy a profil, vagy a fájlt a mappában szerkesztették vagy törölték); {2} változatlan, ezekhez nem nyúlok.</value></data>
+  <data name="ExportPlan_ReplaceUnrecorded" xml:space="preserve"><value>A(z) {0} azonos nevű, egyik export által sem feljegyzett fájl felülírása (különben megmaradnak, és azokat a képeket kihagyom)</value></data>
+  <data name="ExportPlan_Obsolete" xml:space="preserve"><value>Egy korábbi export {0} fájlja már nem része az exportnak (kizárt, átnevezett vagy eltávolított képek): {1}</value></data>
+  <data name="ExportPlan_ObsoleteKeep" xml:space="preserve"><value>Maradjanak a mappában</value></data>
+  <data name="ExportPlan_ObsoleteMove" xml:space="preserve"><value>Áthelyezés egy „obsolete” almappába</value></data>
+  <data name="ExportPlan_ObsoleteDelete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="ExportPlan_CopyChanges" xml:space="preserve"><value>Az új és módosult fájlok másolása egy dátumozott „changes” almappába is, hogy külön elküldhesd őket a laborba</value></data>
+  <data name="ExportPlan_WriteChanges" xml:space="preserve"><value>{0} változás írása</value></data>
+  <data name="ExportPlan_RewriteAll" xml:space="preserve"><value>Mind újraírása</value></data>
+  <data name="ExportResult_Unchanged" xml:space="preserve"><value>{0} változatlan fájlhoz nem nyúltam.</value></data>
+  <data name="ExportResult_ObsoleteMoved" xml:space="preserve"><value>{0} elavult fájl áthelyezve ide: {1}.</value></data>
+  <data name="ExportResult_ObsoleteDeleted" xml:space="preserve"><value>{0} elavult fájl törölve.</value></data>
+  <data name="ExportResult_ObsoleteKept" xml:space="preserve"><value>{0} elavult fájl még a mappában van.</value></data>
+  <data name="ExportResult_ObsoleteFailed" xml:space="preserve"><value>{0} elavult fájlt nem sikerült eltávolítani: {1}</value></data>
+  <data name="ExportResult_Changes" xml:space="preserve"><value>Az új és módosult fájlok átmásolva ide: {0}.</value></data>
+  <data name="ExportResult_ChangesFailed" xml:space="preserve"><value>Az új és módosult fájlokat nem sikerült átmásolni: {0}</value></data>
+  <data name="ExportManifestFailed" xml:space="preserve"><value>Az export nyilvántartását nem sikerült menteni, így a következő export nem ismeri ezeket a fájlokat: {0}</value></data>
+  <data name="Report_Status_Unchanged" xml:space="preserve"><value>változatlan</value></data>
   <data name="ExportVerifyButton.Content" xml:space="preserve"><value>Ellenőrzés</value></data>
   <data name="ExportOpenReportButton.Content" xml:space="preserve"><value>Riport megnyitása</value></data>
   <data name="ExportVerifying" xml:space="preserve"><value>Kimenetek ellenőrzése…</value></data>

@@ -65,7 +65,7 @@ public static class ExportVerifier
 {
     /// <summary>
     /// The size the output must have: the crop, the pad canvas, or for pad-trim (decided at export
-    /// from the pixels) the written size if known; null when only the ratio can be checked.
+    /// from the pixels) the written (or recorded) size if known; null when only the ratio can be checked.
     /// </summary>
     public static (int Width, int Height)? ExpectedSize(ExportJob job, ExportOutcome? outcome)
     {
@@ -73,7 +73,7 @@ public static class ExportVerifier
         var plan = job.Plan;
         if (plan.Fit == FitMode.PadTrim)
         {
-            return outcome is { Status: ExportItemStatus.Written, Width: > 0 } o ? (o.Width, o.Height) : null;
+            return outcome is { Status: ExportItemStatus.Written or ExportItemStatus.Unchanged, Width: > 0 } o ? (o.Width, o.Height) : null;
         }
         if (plan.Fit == FitMode.Pad && plan.Pad is { } pad)
         {

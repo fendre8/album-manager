@@ -55,6 +55,9 @@
                     <TextBlock Text="{x:Bind ViewModel.FolderProblem, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                Visibility="{x:Bind ViewModel.HasFolderProblem, Mode=OneWay}" />
                     <TextBlock Text="{x:Bind ViewModel.BatchText, Mode=OneWay}" TextWrapping="Wrap" />
+                    <!-- A re-export into the same folder writes only new and changed images (#64). -->
+                    <TextBlock Text="{x:Bind ViewModel.PlanText, Mode=OneWay}" TextWrapping="Wrap"
+                               Visibility="{x:Bind ViewModel.HasPlanText, Mode=OneWay}" />
                     <TextBlock Text="{x:Bind ViewModel.BatchWarning, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                Visibility="{x:Bind ViewModel.HasBatchWarning, Mode=OneWay}" />
                     <TextBlock Text="{x:Bind ViewModel.UnappliedHint, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
