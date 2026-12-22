@@ -146,6 +146,18 @@ largest corner difference 1.9 %, same face count in 101 files. The Windows
 boxes differ a little because the script scales with WinRT and the app with
 ImageMagick. Cost: about 0.45 s more per photo than YuNet alone.
 
+### Recognizing people (proposed)
+
+Not implemented: [ADR-0009](adr/0009-local-face-recognition.md) proposes it and a
+[spike](../spikes/FaceRecognitionSpike/README.md) decides. The planned steps, run
+only when the user has turned the feature on:
+
+1. YuNet's five landmarks, which the detector ignores today, align each face.
+2. SFace on ONNX Runtime turns the aligned face into an embedding (Imaging).
+3. Grouping and name suggestions are pure functions of the embeddings (Core).
+4. People, confirmed faces and embeddings are stored in the user's local app
+   data, never in the `.albumproj`.
+
 ## Duplicates
 
 Only hints; the user decides what to exclude (REQ-IMP-06).
