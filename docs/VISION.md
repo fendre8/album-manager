@@ -56,6 +56,13 @@ anyone can use repeatedly.
   not regenerated or reported as an error.
 - **Offline and private.** Family photos never leave the machine. No telemetry.
 
+## Under consideration
+
+- **Recognizing people**: the user names a face once and the app suggests the
+  name on other photos, to filter and export by person. It would run only
+  on the user's machine and be off by default. Whether it is built depends on an
+  experiment ([ADR-0009](adr/0009-local-face-recognition.md)).
+
 ## Non-goals
 
 These are deliberately out of scope (they can be revisited later):

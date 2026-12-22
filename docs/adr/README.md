@@ -17,6 +17,7 @@ Statuses: **Proposed** (open, being validated), **Accepted**, **Superseded by AD
 | [0006](0006-export-defaults.md) | Export defaults: sRGB JPEG, interactive profiles | Accepted |
 | [0007](0007-distribution-msix-github-releases.md) | Distribution as signed MSIX via GitHub Releases | Accepted |
 | [0008](0008-english-repository.md) | English in the repository, Hungarian and English in the app | Accepted |
+| [0009](0009-local-face-recognition.md) | Recognizing people locally, opt-in | Proposed |
 
 New record: copy the newest one, take the next number, open it as
 **Proposed** in a pull request.

@@ -65,6 +65,21 @@ scripts, the source is noted.
 | REQ-EXP-05 | After export the result is verified: every included image has an output, the ratio is exact, the orientation is right, no output is smaller than the planned crop. | Should |
 | REQ-EXP-06 | Export runs in the background with progress and can be cancelled; a cancelled export leaves no half-written files. | Must |
 
+## People (`PPL`)
+
+Proposed in [ADR-0009](adr/0009-local-face-recognition.md) and not implemented;
+these apply only if its spike succeeds.
+
+| ID | Requirement | Priority |
+|---|---|---|
+| REQ-PPL-01 | Recognizing people is off by default. Before it is turned on, the app explains what is computed and where it is stored; nothing is computed until then. | Could |
+| REQ-PPL-02 | Similar faces are grouped, and the user can name, merge and split groups and take a face out of a group. | Could |
+| REQ-PPL-03 | The app suggests names for new faces from the confirmed ones. A name counts only after the user confirms it; an uncertain face stays unnamed. | Could |
+| REQ-PPL-04 | The review view can filter by person, including images with unnamed faces, and an export can be limited to chosen people. | Could |
+| REQ-PPL-05 | People and face embeddings are stored only in the user's local app data, never in the project file, the export, the report or logs. | Could |
+| REQ-PPL-06 | The user can delete one person or all people data, including the embeddings. | Could |
+| REQ-PPL-07 | Recognition runs in the background after the normal analysis, with progress and cancel, and does not change the automatic crops. | Could |
+
 ## Non-functional (`NF`)
 
 | ID | Requirement | Priority |
